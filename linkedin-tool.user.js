@@ -1892,7 +1892,7 @@
      * @type {string}
      */
     static get selectorIsNavbarProfileItem() {
-      return this.#selectorNavbarProfileItemString;
+      return this.#is(this.#selectorNavbarProfileItemString);
     }
 
     /**
