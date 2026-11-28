@@ -1829,7 +1829,7 @@
      * @type {string}
      */
     static get floatingUiPortalSelector() {
-      return this.#floatingUiPortalSelector;
+      return this.#selectorFloatingUiPortalString;
     }
 
     /**
@@ -1838,7 +1838,7 @@
      * @type {string[]}
      */
     static get menuSelectorArray() {
-      return this.#menuSelectorArray;
+      return this.#selectorMenuArray;
     }
 
     /**
@@ -1847,7 +1847,7 @@
      * @type {string}
      */
     static get pageReadySelector() {
-      return this.#pageReadySelector;
+      return this.#selectorPageReadyString;
     }
 
     /**
@@ -1856,7 +1856,7 @@
      * @type {string}
      */
     static get primaryNavSelector() {
-      return this.#primaryNavSelector;
+      return this.#selectorPrimaryNavString;
     }
 
     /**
@@ -1887,12 +1887,30 @@
     }
 
     /**
+   * LinkedIn's common floating menu.
+   *
+   * @type {string}
+   */
+    static get selectorIsFloatingUiPortalSelector() {
+      return this.#is(this.#selectorFloatingUiPortalString);
+    }
+
+    /**
      * LinkedIn's profile in the navbar (:is(...) variant).
      *
      * @type {string}
      */
     static get selectorIsNavbarProfileItem() {
       return this.#is(this.#selectorNavbarProfileItemString);
+    }
+
+    /**
+     * LinkedIn's common page ready selector.
+     *
+     * @type {string}
+     */
+    static get selectorIsPageReadySelector() {
+      return this.#is(this.#selectorPageReadyString);
     }
 
     /**
@@ -1911,6 +1929,15 @@
      */
     static get selectorIsSidebar() {
       return this.#is(this.#selectorSidebarString);
+    }
+
+    /**
+     * LinkedIn's common menu selectors.
+     *
+     * @type {string[]}
+     */
+    static get selectorMenuArray() {
+      return this.#selectorMenuArray;
     }
 
     /**
@@ -2211,7 +2238,6 @@
       Object.freeze(LinkedIn.#FetchState);
     }
 
-    static #floatingUiPortalSelector = '[data-floating-ui-portal]';
     static #icon =
       '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"' +
       ' fill="currentColor"' +
@@ -2233,22 +2259,6 @@
       '<circle cx="18" cy="6" r="5" mask="url(#b)"/>' +
       '</svg>';
 
-    static #menuSelectorArray = [':has(> * > svg[id^="ellipses"]'];
-
-    static #pageReadySelector = [
-      // Style 1
-      'footer.global-footer-compact',
-      // Style 2
-      '#linkedin-logo-xxsmall',
-    ].join(', ');
-
-    static #primaryNavSelector = [
-      // Style 1
-      '#global-nav',
-      // Style 2 (#dialog-header is an ad container)
-      '#root header:not(#dialog-header)',
-    ].join(', ');
-
     static #scrollerPrimaryClassName = 'lit-scroller-primary';
     static #scrollerSecondaryClassName = 'lit-scroller-secondary';
 
@@ -2262,7 +2272,18 @@
     ];
 
     static #selectorAsideString = this.#selectorAsideArray.join(', ');
+    static #selectorFloatingUiPortalString = '[data-floating-ui-portal]';
+    static #selectorMenuArray = [':has(> * > svg[id^="ellipses"]'];
     static #selectorNavbarProfileItemString = '#meMenuV2WideComponentRef';
+
+    static #selectorPageReadyArray = [
+      // Style 1
+      'footer.global-footer-compact',
+      // Style 2
+      '#linkedin-logo-xxsmall',
+    ];
+
+    static #selectorPageReadyString = this.#selectorPageReadyArray.join(', ');
 
     static #selectorPrimaryContentArray = [
       // Style 1 (WIP?)
@@ -2275,6 +2296,16 @@
 
     static #selectorPrimaryContentString = this.#selectorPrimaryContentArray
       .join(', ');
+
+    static #selectorPrimaryNavArray = [
+      // Style 1
+      '#global-nav',
+      // Style 2 (#dialog-header is an ad container)
+      '#root header:not(#dialog-header)',
+    ];
+
+    static #selectorPrimaryNavString = this
+      .#selectorPrimaryNavArray.join(', ');
 
     static #selectorSidebarArray = [
       // Style 1
