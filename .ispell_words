@@ -1243,6 +1243,7 @@ TabContent
 TabDefinition
 TabEntry
 tabindex
+tabIndex
 tabItem
 TabItem
 tabItems
