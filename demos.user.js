@@ -33,8 +33,10 @@
 (async () => {
   'use strict';
 
-  document.body.append('Generated: ', new Date()
-    .toLocaleString('sv'));
+  (() => {
+    document.body.innerHTML += `<div>Generated:<br>${new Date()
+      .toLocaleString('sv')}</div>`;
+  })();
 
   const NH = window.NexusHoratio.base.ensure([
     {name: 'xunit'},
