@@ -1883,7 +1883,7 @@
      * @type {string}
      */
     static get selectorIsAside() {
-      return `:is(${this.#selectorAsideString})`;
+      return this.#is(this.#selectorAsideString);
     }
 
     /**
@@ -1901,7 +1901,7 @@
      * @type {string}
      */
     static get selectorIsPrimaryContent() {
-      return `:is(${this.#selectorPrimaryContentString})`;
+      return this.#is(this.#selectorPrimaryContentString);
     }
 
     /**
@@ -1910,7 +1910,7 @@
      * @type {string}
      */
     static get selectorIsSidebar() {
-      return `:is(${this.#selectorSidebarString})`;
+      return this.#is(this.#selectorSidebarString);
     }
 
     /**
@@ -2321,6 +2321,17 @@
     static #ghIssue = (issue) => {
       const url = this.#ghUrl(`issues/${issue}`);
       return url;
+    }
+
+    /**
+     * Wrap a CSS selector in `:is(...)`.
+     *
+     * @param {string} selector - CSS selector.
+     * @returns {string} The wrapped variant.
+     */
+    static #is = (selector) => {
+      const res = `:is(${selector})`;
+      return res;
     }
 
     #badgeErrorResultsStyle2
