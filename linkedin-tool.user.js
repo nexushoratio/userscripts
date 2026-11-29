@@ -196,7 +196,7 @@
       'Capturing the `Enter` key causes as much harm as good.',
       '2026-09-29'
     ),
-    ish('386', 'Support **Games** pages', '2026-10-29'),
+    ish('386', 'Support **Games** pages', '2026-11-29'),
     ish('260', 'Support **Job tracker** page', '2026-11-03'),
     ish(
       '396',
@@ -226,7 +226,6 @@
     ish('424', '**Notifications**: Updated to a Style-2 page', '2026-10-22'),
     ish('425', 'Make more use of `LinkedIn` selectors', '2026-10-25'),
     ish('428', 'Support **Profile Viewers** page', '2026-11-25'),
-    ish('433', '**Feed**: menu icons have changed', '2026-10-28'),
     ish(
       '429',
       '**Feed**: <kbd><kbd>c</kbd></kbd>omment no longer works',
@@ -337,6 +336,21 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-11-28',
+      issues: ['449'],
+      subject: 'Create `:is(...)` variants for the rest of the selectors',
+    },
+    {
+      date: '2026-11-28',
+      issues: ['449'],
+      subject: 'Correct a missing `:is(...)` in a selector',
+    },
+    {
+      date: '2026-11-28',
+      issues: ['449'],
+      subject: 'Factor out the template literals into a function',
+    },
     {
       date: '2026-11-27',
       issues: ['436'],
@@ -899,73 +913,6 @@
       date: '2026-10-31',
       issues: ['437', '438', '439', '440'],
       subject: 'Acknowledge a number of new pages to support',
-    },
-    {
-      date: '2026-10-30',
-      issues: ['293'],
-      subject: 'Migrate `EventsSpecific` to `nav.Scroller`',
-    },
-    {
-      date: '2026-10-30',
-      issues: ['293'],
-      subject: 'Migrate `Notifications` to `nav.Scroller`',
-    },
-    {
-      date: '2026-10-30',
-      issues: ['427'],
-      subject: 'Rename properties for consistency',
-    },
-    {
-      date: '2026-10-30',
-      issues: ['427'],
-      subject: 'Mark **Events** as a Style-2 page and remove' +
-        ' `readySelectorTimeout`',
-    },
-    {
-      date: '2026-10-30',
-      issues: ['425'],
-      subject: 'Migrate most `readySelector`s to a shared value',
-    },
-    {
-      date: '2026-10-30',
-      issues: ['424'],
-      subject: 'Document that a couple of features are going to take a bit',
-    },
-    {
-      date: '2026-10-29',
-      issues: ['436'],
-      subject: 'Update **Profile**\'s `readySelector`',
-    },
-    {
-      date: '2026-10-29',
-      issues: ['293'],
-      subject: 'Migrate `Profile` to `nav.Scroller`',
-    },
-    {
-      date: '2026-10-29',
-      issues: ['424', '425', '433'],
-      subject: 'Factor out a common selector for the menu button' +
-        ' and migrate others',
-    },
-    {
-      date: '2026-10-29',
-      issues: ['429'],
-      subject: 'Only proceed if comment counts exist and non-zero',
-    },
-    {
-      date: '2026-10-29',
-      issues: ['429'],
-      subject: 'Only process command when on a post',
-    },
-    {
-      date: '2026-10-29',
-      issues: [''],
-      subject: 'Include the "Start a post" URL as part of **Feed**',
-    },
-    {
-      date: '2026-10-29',
-      issues: ['429'],
-      subject: 'Defeat the new UI moving focus into the comment text box',
     },
   ];
 
