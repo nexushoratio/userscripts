@@ -337,6 +337,21 @@
 
   const globalNewsContent = [
     {
+      date: '2026-11-29',
+      issues: ['464'],
+      subject: 'Update to latest `lib/nav`',
+    },
+    {
+      date: '2026-11-29',
+      issues: ['449'],
+      subject: 'Fix the names of some properties introduced with 3ed5ee8',
+    },
+    {
+      date: '2026-11-29',
+      issues: [''],
+      subject: 'Update stale shortcut descriptions',
+    },
+    {
       date: '2026-11-28',
       issues: ['449'],
       subject: 'Create `:is(...)` variants for the rest of the selectors',
