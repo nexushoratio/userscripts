@@ -1143,9 +1143,9 @@ selectorAsideString
 SelectorEmptyString
 selectorFloatingUiPortalString
 selectorIsAside
-selectorIsFloatingUiPortalSelector
+selectorIsFloatingUiPortal
 selectorIsNavbarProfileItem
-selectorIsPageReadySelector
+selectorIsPageReady
 selectorIsPrimaryContent
 selectorIsSidebar
 selectorMenuArray

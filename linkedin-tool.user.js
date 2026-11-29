@@ -1838,7 +1838,7 @@
    *
    * @type {string}
    */
-    static get selectorIsFloatingUiPortalSelector() {
+    static get selectorIsFloatingUiPortal() {
       return this.#is(this.#selectorFloatingUiPortalString);
     }
 
@@ -1856,7 +1856,7 @@
      *
      * @type {string}
      */
-    static get selectorIsPageReadySelector() {
+    static get selectorIsPageReady() {
       return this.#is(this.#selectorPageReadyString);
     }
 
