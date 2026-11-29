@@ -9838,7 +9838,7 @@
 
     firstItem = new Shortcut(
       '<',
-      'Go to the first section',
+      'Go to the first section or entry',
       () => {
         this.#lastScroller.first();
       }
@@ -9846,7 +9846,7 @@
 
     lastItem = new Shortcut(
       '>',
-      'Go to the last section',
+      'Go to the last section or entry',
       () => {
         this.#lastScroller.last();
       }
@@ -9902,7 +9902,6 @@
     }
 
     #initEntriesScroller = () => {
-      this.logger.log('init entries');
       const what = {
         name: `${this.name} entries`,
         base: this.sections.item,
