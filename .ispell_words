@@ -7,6 +7,7 @@ aC
 acceptInvite
 AccordionTableWidget
 activateMenuItem
+activationMode
 activeCenter
 activeElement
 activeFirst
@@ -534,9 +535,11 @@ groupName
 groupStack
 grp
 guessPageStyle
+handleAutomaticActivation
 handleDuck
 handleDucked
 handleEvent
+handleManualActivation
 handleRunJump
 hasDivCheckbox
 hasOwn
@@ -617,6 +620,7 @@ instanceCalls
 instanceName
 instanceof
 intervalId
+InvalidActivationMode
 InvitationManager
 inviteScroller
 ipsum
@@ -1166,6 +1170,7 @@ sendPost
 sendToggle
 sendToggleSelector
 ServiceTestCase
+setActivationMode
 setAttribute
 setAutoManageLoggerConfigs
 setContext
@@ -1273,6 +1278,7 @@ td
 tearDown
 testAbstract
 testAccumulatesResults
+testActivationMode
 testAddEqualFunc
 testAddError
 testAddFailure
@@ -1619,6 +1625,7 @@ validateWhat
 valueChangeListener
 valueOf
 vclId
+verifyActivationMode
 verifyLabelledbyOrLabel
 VERYComplicated
 viewBox
