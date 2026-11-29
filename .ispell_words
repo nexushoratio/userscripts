@@ -44,6 +44,7 @@ allowedStyles
 allowReactivation
 AlreadySet
 alsoNotATest
+altKey
 amet
 AnalyticsCreatorContent
 AnalyticsSearchAppearances
@@ -63,7 +64,9 @@ applyToJob
 args
 ariaLabel
 ariaOrientation
+ArrowLeft
 arrowRight
+ArrowRight
 arrowRightNot
 artdeco
 asdf
@@ -239,6 +242,7 @@ cssClassName
 cta
 ctor
 CtorPage
+ctrlKey
 currentColor
 currentIndex
 currentItem
@@ -473,6 +477,7 @@ getItemFooter
 getItemHeader
 getItems
 getItemStatusBar
+getModifierState
 getOwnPropertyNames
 getPostFooter
 getPostHeader
@@ -742,6 +747,7 @@ messageScroller
 messagingFilterSelector
 messagingOptions
 messagingOptionsSelector
+metaKey
 methodName
 MethodResult
 minVersion
@@ -931,6 +937,7 @@ onSectionsOutOfRange
 onShow
 onSpaActivated
 onTabClick
+onTabKeydown
 onTablistChange
 onurlchange
 onUrlChange
@@ -998,6 +1005,7 @@ prevCollection
 prevComment
 prevConvo
 prevDetail
+preventDefault
 prevEntry
 prevEvent
 prevIndividual
@@ -1180,6 +1188,7 @@ setValue
 shadowRoot
 shareboxProfilePictureComponentRef
 shareItem
+shiftKey
 shortcutOptions
 shortcutsTab
 shortcutsWidget
