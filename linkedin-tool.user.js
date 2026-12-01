@@ -1786,15 +1786,6 @@
     static errorMarker = '---';
 
     /**
-     * LinkedIn's common floating menu.
-     *
-     * @type {string}
-     */
-    static get floatingUiPortalSelector() {
-      return this.#selectorFloatingUiPortalString;
-    }
-
-    /**
      * LinkedIn's common menu selectors.
      *
      * @type {string[]}
@@ -3943,12 +3934,12 @@
 
     dismissFloatingUiPortal = async () => {
       const timeout = 2000;
-      if (document.querySelector(LinkedIn.floatingUiPortalSelector)) {
+      if (document.querySelector(LinkedIn.selectorIsFloatingUiPortal)) {
         document.dispatchEvent(
           new KeyboardEvent('keydown', {key: 'Escape'})
         );
         await this.waitForSelectorToBeGone(
-          LinkedIn.floatingUiPortalSelector, timeout
+          LinkedIn.selectorIsFloatingUiPortal, timeout
         );
       }
     }
@@ -3983,7 +3974,7 @@
           try {
             const timeout = 2000;
             const ui = await NH.web.waitForSelector(
-              LinkedIn.floatingUiPortalSelector, timeout
+              LinkedIn.selectorIsFloatingUiPortal, timeout
             );
             await NH.web.waitForSelector(
               selectors, timeout, ui
