@@ -210,13 +210,7 @@
       'The stock navbar was redesigned, breaking many things',
       '2026-10-11'
     ),
-    ish(
-      '416',
-      '**Global**: Sometimes triggers *unsupported style*',
-      '2026-10-13'
-    ),
     ish('418', 'Support **Manage Event** pages', '2026-11-18'),
-    ish('255', 'Support **Analytics Search Appearances** page', '2026-10-20'),
     ish('422', 'Support **Jobs Search Results** page', '2026-11-20'),
     ish(
       '313',
@@ -232,16 +226,15 @@
       '2026-10-28'
     ),
     ish('436', 'Many icons have changed names', '2026-10-29'),
-    ish('427', '**Events**: Updated to a Style-2 page', '2026-10-30'),
-    ish('437', 'Support **Recruiter Views** page', '2026-10-31'),
+    ish('437', 'Support **Recruiter Views** page', '2026-11-30'),
     ish(
       '438',
       'Support **Profile key skill suggestions** page',
-      '2026-10-31'
+      '2026-11-29'
     ),
-    ish('439', 'Support **Explorer Career Insights** page', '2026-10-31'),
-    ish('440', 'Support **Resumes and application data** page', '2026-10-31'),
-    ish('443', 'Support **Manage events** page', '2026-11-01'),
+    ish('439', 'Support **Explorer Career Insights** page', '2026-11-28'),
+    ish('440', 'Support **Resumes and application data** page', '2026-11-27'),
+    ish('443', 'Support **Manage events** page', '2026-12-01'),
     ish(
       '307',
       '`InvitationManager`: Improve stability of' +
@@ -336,6 +329,11 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-01',
+      issues: ['449'],
+      subject: 'Migrate all users to `floatingUiPortalSelector`',
+    },
     {
       date: '2026-11-29',
       issues: ['464'],
@@ -837,97 +835,6 @@
       date: '2026-11-02',
       issues: ['425'],
       subject: 'Migrate `EventsSpecific` to `navbarAndFriends*`',
-    },
-    {
-      date: '2026-11-01',
-      issues: ['427'],
-      subject: 'Update the <kbd><kbd>S</kbd></kbd>hare selector',
-    },
-    {
-      date: '2026-11-01',
-      issues: ['427'],
-      subject: 'Update selectors and friends for the secondary scroller',
-    },
-    {
-      date: '2026-11-01',
-      issues: ['443'],
-      subject: 'Acknowledge the **Manage events** page',
-    },
-    {
-      date: '2026-11-01',
-      issues: ['425'],
-      subject: 'Migrate `InvitationManager` to `navbarAndFriends*`',
-    },
-    {
-      date: '2026-11-01',
-      issues: ['293'],
-      subject: 'Migrate `SearchResultsPeople` to `nav.Scroller`',
-    },
-    {
-      date: '2026-11-01',
-      issues: ['255'],
-      subject: 'Remove WIP items',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['427'],
-      subject: 'Update `uidCallback` for the primary scroller',
-    },
-    {
-      date: '2026-10-31',
-      issues: [''],
-      subject: 'Add missing `logger.entered()`;',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['427'],
-      subject: 'Switch to the new common finder and process',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['427'],
-      subject: 'Update primary scroller selectors',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['293'],
-      subject: 'Normalize property names to plural *results*',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['293'],
-      subject: 'Normalize property names to *paginator*',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['209'],
-      subject: 'Factor out a reused selector',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['425'],
-      subject: 'Factor out the selector for finding the profile menu item',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['424'],
-      subject: 'Reimplement <kbd><kbd>X</kbd></kbd> toggle deleting' +
-        ' notification',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['416'],
-      subject: 'Fine-tune the new Style-2 `#primaryNavSelector`',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['255'],
-      subject: 'Implement the <kbd><kbd>E</kbd></kbd>ngage shortcut',
-    },
-    {
-      date: '2026-10-31',
-      issues: ['437', '438', '439', '440'],
-      subject: 'Acknowledge a number of new pages to support',
     },
   ];
 
