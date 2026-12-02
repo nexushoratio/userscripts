@@ -1698,7 +1698,7 @@
      * @type {string[]}
      */
     static get menuSelectorArray() {
-      return this.#selectorMenuArray;
+      return [this.#selectorMenuString];
     }
 
     /**
@@ -1747,12 +1747,21 @@
     }
 
     /**
-   * LinkedIn's common floating menu.
-   *
-   * @type {string}
-   */
+     * LinkedIn's common floating menu.
+     *
+     * @type {string}
+     */
     static get selectorIsFloatingUiPortal() {
       return this.#is(this.#selectorFloatingUiPortalString);
+    }
+
+    /**
+     * LinkedIn's common menu selectors (:is(...) variant).
+     *
+     * @type {string}
+     */
+    static get selectorIsMenu() {
+      return this.#is(this.#selectorMenuString);
     }
 
     /**
@@ -1789,15 +1798,6 @@
      */
     static get selectorIsSidebar() {
       return this.#is(this.#selectorSidebarString);
-    }
-
-    /**
-     * LinkedIn's common menu selectors.
-     *
-     * @type {string[]}
-     */
-    static get selectorMenuArray() {
-      return this.#selectorMenuArray;
     }
 
     /**
@@ -2133,7 +2133,7 @@
 
     static #selectorAsideString = this.#selectorAsideArray.join(', ');
     static #selectorFloatingUiPortalString = '[data-floating-ui-portal]';
-    static #selectorMenuArray = [':has(> * > svg[id^="ellipses"]'];
+    static #selectorMenuString = [':has(> * > svg[id^="ellipses"]'];
     static #selectorNavbarProfileItemString = '#meMenuV2WideComponentRef';
 
     static #selectorPageReadyArray = [

@@ -1148,11 +1148,13 @@ SelectorEmptyString
 selectorFloatingUiPortalString
 selectorIsAside
 selectorIsFloatingUiPortal
+selectorIsMenu
 selectorIsNavbarProfileItem
 selectorIsPageReady
 selectorIsPrimaryContent
 selectorIsSidebar
 selectorMenuArray
+selectorMenuString
 selectorNavbarProfileItemString
 selectorPageReadyArray
 selectorPageReadyString
