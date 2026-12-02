@@ -236,13 +236,6 @@
     ish('440', 'Support **Resumes and application data** page', '2026-11-27'),
     ish('443', 'Support **Manage events** page', '2026-12-01'),
     ish(
-      '307',
-      '`InvitationManager`: Improve stability of' +
-        ' `uniqueInvitationIdentifier()`',
-      '2026-11-02'
-    ),
-    ish('442', '**Invitation Manager**: Scrolling is broken', '2026-11-02'),
-    ish(
       '312',
       '`Notifications`: Support delete+navigate hotkeys',
       '2026-11-03'
@@ -329,6 +322,16 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-02',
+      issues: ['449'],
+      subject: 'Migrate the common menu to an `:is(...)` selector after all',
+    },
+    {
+      date: '2026-12-01',
+      issues: ['464'],
+      subject: 'Update to latest `lib/nav` to pick up a fix',
+    },
     {
       date: '2026-12-01',
       issues: ['449'],
@@ -815,26 +818,6 @@
       date: '2026-11-03',
       issues: ['441'],
       subject: 'Remove `clickConfig` from `MyNetwork`',
-    },
-    {
-      date: '2026-11-02',
-      issues: ['293'],
-      subject: 'Migrate `Events` to `nav.Scroller`',
-    },
-    {
-      date: '2026-11-02',
-      issues: ['307'],
-      subject: 'Use the profile link as the UID',
-    },
-    {
-      date: '2026-11-02',
-      issues: ['442'],
-      subject: 'Tune the *Suggestions for you* selector',
-    },
-    {
-      date: '2026-11-02',
-      issues: ['425'],
-      subject: 'Migrate `EventsSpecific` to `navbarAndFriends*`',
     },
   ];
 
