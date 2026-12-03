@@ -190,7 +190,7 @@
       '2026-11-06'
     ),
     ish('303', 'Keys are captured while editing text', '2026-11-21'),
-    ish('360', 'Support **Search Results All** page', '2026-11-03'),
+    ish('360', 'Support **Search Results All** page', '2026-12-03'),
     ish(
       '385',
       'Capturing the `Enter` key causes as much harm as good.',
@@ -201,7 +201,7 @@
     ish(
       '396',
       '**Profile**: *Suggested for You* scroller is failing',
-      '2026-11-03'
+      '2026-12-03'
     ),
     ish('408', 'Support **Connections** pages', '2026-11-08'),
     ish('293', '`Navigation` library', '2026-09-24'),
@@ -235,16 +235,6 @@
     ish('439', 'Support **Explorer Career Insights** page', '2026-11-28'),
     ish('440', 'Support **Resumes and application data** page', '2026-11-27'),
     ish('443', 'Support **Manage events** page', '2026-12-01'),
-    ish(
-      '312',
-      '`Notifications`: Support delete+navigate hotkeys',
-      '2026-11-03'
-    ),
-    ish(
-      '441',
-      '`Scroller`: Remove `click()` and associated config',
-      '2026-11-03'
-    ),
     ish('445', '**Profile**: *Dashboard* section is skipped', '2026-11-04'),
     ish(
       '257',
@@ -322,6 +312,11 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-03',
+      issues: ['449'],
+      subject: 'Migrate `openCommonMenu()` to using `selectorIsMenu`',
+    },
     {
       date: '2026-12-02',
       issues: ['449'],
@@ -798,26 +793,6 @@
       date: '2026-11-04',
       issues: ['444'],
       subject: 'Add new "Style 2.1" content and aside selectors',
-    },
-    {
-      date: '2026-11-03',
-      issues: ['312'],
-      subject: 'Implement delete+navigate shortcuts',
-    },
-    {
-      date: '2026-11-03',
-      issues: ['312'],
-      subject: 'Rename a shortcut for consistency',
-    },
-    {
-      date: '2026-11-03',
-      issues: ['293'],
-      subject: 'JSDoc: Update types',
-    },
-    {
-      date: '2026-11-03',
-      issues: ['441'],
-      subject: 'Remove `clickConfig` from `MyNetwork`',
     },
   ];
 
