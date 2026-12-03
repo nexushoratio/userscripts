@@ -7,6 +7,7 @@ aC
 acceptInvite
 AccordionTableWidget
 activateMenuItem
+activateTab
 activationMode
 activeCenter
 activeElement
@@ -472,7 +473,6 @@ getCommentFooter
 getCommentHeader
 getCommentStatusBar
 getComputedStyle
-getDismissElement
 getElementById
 getEqualFunc
 getHandlers
