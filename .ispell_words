@@ -6,6 +6,7 @@ abxd
 aC
 acceptInvite
 AccordionTableWidget
+activateFocusedTab
 activateMenuItem
 activateTab
 activationMode
@@ -848,7 +849,6 @@ nextSection
 nextTab
 nexushoratio
 NexusHoratio
-ngage
 nh
 NHFoo
 NHWeb
