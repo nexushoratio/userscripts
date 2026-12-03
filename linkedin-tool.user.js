@@ -3842,7 +3842,7 @@
      * @returns {boolean} Whether the menu was found and clicked.
      */
     openCommonMenu = (el) => {
-      const rc = NH.web.clickElement(el, LinkedIn.menuSelectorArray);
+      const rc = NH.web.clickElement(el, [LinkedIn.selectorIsMenu]);
       return rc;
     }
 
