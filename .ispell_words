@@ -245,6 +245,7 @@ ctor
 CtorPage
 ctrlKey
 currentColor
+currentFocusedIndex
 currentIndex
 currentItem
 currentItemId
@@ -252,6 +253,7 @@ currentItemWatcher
 currentJobId
 currentMethod
 currentSection
+currentSelectedIndex
 currHeight
 CustomEvent
 cx
@@ -1153,7 +1155,6 @@ selectorIsNavbarProfileItem
 selectorIsPageReady
 selectorIsPrimaryContent
 selectorIsSidebar
-selectorMenuArray
 selectorMenuString
 selectorNavbarProfileItemString
 selectorPageReadyArray
