@@ -4347,7 +4347,7 @@
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/(?:feed|sharing/compose)/?', 'u'),
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -5119,7 +5119,7 @@
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/mynetwork(?:/(?:grow/|catch-up/.*)|$)', 'u'),
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -5495,7 +5495,7 @@
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/mynetwork/invitation-manager/.*', 'u'),
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -5758,7 +5758,7 @@
       super({
         spa: spa,
         pathname: '/mynetwork/network-manager/events/',
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -5935,7 +5935,7 @@
       super({
         spa: spa,
         pathname: '/jobs/',
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -6304,7 +6304,7 @@
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/jobs/(?:collections|search)/.*', 'u'),
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -7425,7 +7425,7 @@
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/messaging/.*', 'u'),
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -7915,7 +7915,7 @@
       super({
         spa: spa,
         pathname: '/notifications/',
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -9639,7 +9639,7 @@
         name: 'Creator Dashboard: Performance',
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/(?:dashboard|creator/grow/performance)/', 'u'),
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -9913,7 +9913,7 @@
       super({
         spa: spa,
         pathname: '/analytics/search-appearances/',
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -10195,7 +10195,7 @@
         spa: spa,
         name: 'Content analytics',
         pathname: '/analytics/creator/content/',
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -10366,7 +10366,7 @@
       super({
         spa: spa,
         pathname: '/events/',
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -10654,7 +10654,7 @@
         name: 'Specific Event',
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/events/\\d*/', 'u'),
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
@@ -11127,7 +11127,7 @@
         spa: spa,
         name: 'Search Results: People',
         pathname: '/search/results/people/?',
-        readySelector: LinkedIn.pageReadySelector,
+        readySelector: LinkedIn.selectorIsPageReady,
       });
 
       this.addService(LinkedInStyleService)
