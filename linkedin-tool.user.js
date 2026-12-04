@@ -1651,15 +1651,6 @@
     static errorMarker = '---';
 
     /**
-     * LinkedIn's common menu selectors.
-     *
-     * @type {string[]}
-     */
-    static get menuSelectorArray() {
-      return [this.#selectorMenuString];
-    }
-
-    /**
      * LinkedIn's common page ready selector.
      *
      * @type {string}
