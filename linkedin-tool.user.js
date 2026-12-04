@@ -313,6 +313,28 @@
 
   const globalNewsContent = [
     {
+      date: '2026-12-04',
+      issues: ['262'],
+      subject: 'Work around issue caused by *highcharts*',
+    },
+    {
+      date: '2026-12-04',
+      issues: ['449'],
+      subject: 'Migrate all from `pageReadySelector` to' +
+        ' `selectorIsPageReady`',
+    },
+    {
+      date: '2026-12-04',
+      issues: ['449'],
+      subject: 'Retire now unused `menuSelectorArray`',
+    },
+    {
+      date: '2026-12-04',
+      issues: ['464'],
+      subject: 'Update to latest `lib/nav` to pick up implementation' +
+        ' improvements',
+    },
+    {
       date: '2026-12-03',
       issues: ['449'],
       subject: 'Migrate `openCommonMenu()` to using `selectorIsMenu`',
@@ -758,41 +780,6 @@
       date: '2026-11-05',
       issues: ['293'],
       subject: 'Retire original `Scroller` code (in preference to `lib/nav`)',
-    },
-    {
-      date: '2026-11-04',
-      issues: ['445'],
-      subject: 'Add a new selector for *Analytics* (aka, *Dashboard*)',
-    },
-    {
-      date: '2026-11-04',
-      issues: ['257'],
-      subject: 'Acknowledge that a page now redirects and changed name',
-    },
-    {
-      date: '2026-11-04',
-      issues: ['444'],
-      subject: 'Change how paginator handles scrolling during activation',
-    },
-    {
-      date: '2026-11-04',
-      issues: ['444'],
-      subject: 'Update finder and processor for the `ScrollerService`',
-    },
-    {
-      date: '2026-11-04',
-      issues: ['425', '444'],
-      subject: 'Factor out a selector for reuse (and migrate to "Style 2.1")',
-    },
-    {
-      date: '2026-11-04',
-      issues: ['425'],
-      subject: 'Migrate a selector to the new "Style 2.1" variant',
-    },
-    {
-      date: '2026-11-04',
-      issues: ['444'],
-      subject: 'Add new "Style 2.1" content and aside selectors',
     },
   ];
 
