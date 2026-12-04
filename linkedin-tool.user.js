@@ -10218,7 +10218,7 @@
       'j',
       'Next section',
       () => {
-        this.sections.next();
+        this.#cautiousSectionsMove('next');
       }
     );
 
@@ -10226,7 +10226,7 @@
       'k',
       'Prev section',
       () => {
-        this.sections.prev();
+        this.#cautiousSectionsMove('prev');
       }
     );
 
@@ -10347,6 +10347,28 @@
 
       this.logger.leaving(me, content);
       return content;
+    }
+
+    /**
+     * A hack to dismiss a chart's selected point.
+     *
+     * If a chart's point has been selected (either via tabbing or secondary
+     * scroller), it becomes sticky.  The removal of the border seems to
+     * trigger some handler that, after a delay, will move focus to the point.
+     * This not only moves the focus to a different section, but can also
+     * cause scrolling.
+     *
+     * @param {string} method - Which method on `this.sections` to call.
+     */
+    #cautiousSectionsMove = (method) => {
+      const point = this.sections.item
+        ?.querySelector('.highcharts-point-hover');
+      if (point) {
+        point.dispatchEvent(
+          new KeyboardEvent('keydown', {keyCode: 9, bubbles: true})
+        );
+      }
+      this.sections[method]();
     }
 
   }
