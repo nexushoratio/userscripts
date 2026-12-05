@@ -4131,7 +4131,11 @@
       'g m',
       'Go to Messaging',
       () => {
-        this.#gotoNavLink('messaging');
+        if (this.spa.details.pageStyle === LinkedIn.Style.ONE) {
+          this.#gotoNavLink('messaging');
+        } else {
+          this.#gotoNavIcon('message');
+        }
       }
     );
 
