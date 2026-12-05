@@ -3,7 +3,7 @@
 // @namespace   https://github.com/nexushoratio/userscripts
 // @match       http://localhost:8000/*
 // @noframes
-// @version     2
+// @version     3
 // @author      Mike Castle
 // @description Demos and testing.
 // @license     GPL-3.0-or-later; https://www.gnu.org/licenses/gpl-3.0-standalone.html
@@ -25,7 +25,7 @@
  * @file This exists to run library tests and serve as a demonstration
  * infrastructure.
  * @module demos
- * @version 2
+ * @version 3
  * @license [GPL-3.0-or-later]{@link https://www.gnu.org/licenses/gpl-3.0-standalone.html}
  */
 
@@ -144,6 +144,63 @@
     w.build();
 
     document.body.append(w.container);
+  }
+
+  /**
+   * Create a tabs widget with a title.
+   *
+   * @function genTabs
+   * @param {NexusHoratio.widget.Tabs.Activation} mode - Activation mode for
+   * this widget.
+   * @returns {NexusHoratio.widget.Widget} Generated widget.
+   */
+  function genTabs(mode) {
+    const desc = mode.description;
+    const numTabs = 4;
+    const w = new NH.widget.Tabs(`Tabby Cat - ${desc}`)
+      .setActivationMode(mode)
+      .attrText('aria-label', `A ${desc} tab demo widget`)
+      .on('built', (evt, me) => {
+        logger.log(evt, me);
+      })
+      .on('verified', (evt, me) => {
+        logger.log(evt, me);
+      })
+      .on('hidden', (evt, me) => {
+        logger.log(evt, me);
+      });
+
+    for (let idx = 1; idx <= numTabs; idx++) {
+      w.tabItems.push(new NH.widget.TabItem()
+        .setTab(`Tab #${idx}`)
+        .setPanel(`Content ${desc} #${idx}`));
+    }
+
+    w.installStyle(w.id, [
+      `#${w.container.id} {border: 1px solid black;}`,
+      `#${w.container.id} [role="tab"]::before {content: "[";}`,
+      `#${w.container.id} [role="tab"]::after {content: "]";}`,
+      `#${w.container.id} [role="tab"][aria-selected="true"] {color: red;}`,
+    ]);
+
+    return new NH.widget.Layout(`Tabby Cat Layout - ${desc}`)
+      .set(NH.widget.Layout.Panel.TOP, desc)
+      .set(NH.widget.Layout.Panel.MAIN, w);
+  }
+
+  /**
+   * Demonstrate populated tabs widgets.
+   *
+   * @function demoTabs
+   */
+  function demoTabs() {
+    const w = new NH.widget.Layout('Tabby Cats')
+      .set(NH.widget.Layout.Panel.LEFT,
+        genTabs(NH.widget.Tabs.Activation.AUTOMATIC))
+      .set(NH.widget.Layout.Panel.RIGHT,
+        genTabs(NH.widget.Tabs.Activation.MANUAL));
+    document.body.append(w.container);
+    w.build();
   }
 
   /**
@@ -403,6 +460,7 @@
    */
   const demos = [
     {enabled: false, demo: demoGrid},
+    {enabled: false, demo: demoTabs},
     {enabled: false, demo: demoSpa},
   ];
 

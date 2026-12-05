@@ -283,6 +283,7 @@ defineProperty
 DemoDetails
 demoGrid
 demoSpa
+demoTabs
 deref
 describedby
 detailsContainerClassName
@@ -467,6 +468,7 @@ forceSectionsFocus
 fourFive
 fromPojo
 func
+genTabs
 gentlyScrollIntoView
 getAttribute
 getBoundingClientRect
@@ -542,7 +544,6 @@ handleAutomaticActivation
 handleDuck
 handleDucked
 handleEvent
-handleManualActivation
 handleRunJump
 hasDivCheckbox
 hasOwn
@@ -875,6 +876,7 @@ NullTest
 NullTestSelectorTypeInvalid
 NumberOp
 NumberOpTestCase
+numTabs
 nunya
 objectBoundingBox
 observeAttributes
