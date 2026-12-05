@@ -1638,15 +1638,6 @@
     static errorMarker = '---';
 
     /**
-     * LinkedIn's common page ready selector.
-     *
-     * @type {string}
-     */
-    static get pageReadySelector() {
-      return this.#selectorPageReadyString;
-    }
-
-    /**
      * LinkedIn's common navigation bar.
      *
      * @type {string}
