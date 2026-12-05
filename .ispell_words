@@ -540,7 +540,6 @@ groupName
 groupStack
 grp
 guessPageStyle
-handleAutomaticActivation
 handleDuck
 handleDucked
 handleEvent
@@ -1158,6 +1157,7 @@ selectorIsMenu
 selectorIsNavbarProfileItem
 selectorIsPageReady
 selectorIsPrimaryContent
+selectorIsPrimaryNav
 selectorIsSidebar
 selectorMenuString
 selectorNavbarProfileItemString
@@ -1320,7 +1320,6 @@ testBadRenderFunc
 testBadRowClasses
 testBaseInvalidSelectors
 testBaseIsElement
-testBaseNeedsSelector
 testBaseNeedsSelectors
 testBaseWithSelectorIsFine
 testBaseWithSelectorsIsFine

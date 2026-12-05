@@ -1719,6 +1719,15 @@
     }
 
     /**
+     * LinkedIn's common navigation bar (:is(...) variant).
+     *
+     * @type {string}
+     */
+    static get selectorIsPrimaryNav() {
+      return this.#is(this.#selectorPrimaryNavString);
+    }
+
+    /**
      * LinkedIn's common sidebar used in many layouts (:is(...) variant).
      *
      * @type {string}
