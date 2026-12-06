@@ -4219,7 +4219,7 @@
      * Click on the requested link in the global nav bar.
      *
      * @method
-     * @param {string} item - Portion of the link to match.
+     * @param {string} item - A portion of the target link.
      */
     #gotoNavLink = (item) => {
       const me = this.#gotoNavLink.name;
@@ -4241,7 +4241,7 @@
      * Click on the requested button in the global nav bar.
      *
      * @method
-     * @param {string} item - Text on the button to look for.
+     * @param {string} item - Text on the target button.
      */
     #gotoNavButton = (item) => {
       const me = this.#gotoNavButton.name;
@@ -4262,7 +4262,7 @@
      * This uses the `svg.id` for selection.
      *
      * @method
-     * @param {string} item - Text on the button to look for.
+     * @param {string} item - The prefix of the target icon name.
      */
     #gotoNavIcon = (item) => {
       const me = this.#gotoNavIcon.name;
