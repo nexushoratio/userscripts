@@ -183,19 +183,13 @@
   const globalIssues = [
     ish('', 'Minor internal improvements', '9999'),
     ish('167', 'Refactor into libraries', '2026-11-25'),
-    ish('209', 'Support **Search Results People** view', '2026-08-09'),
     ish(
       '295',
       'Navigating from *Style-2* page to *Style-1* page breaks LIT',
-      '2026-11-06'
+      '2026-12-06'
     ),
     ish('303', 'Keys are captured while editing text', '2026-11-21'),
     ish('360', 'Support **Search Results All** page', '2026-12-03'),
-    ish(
-      '385',
-      'Capturing the `Enter` key causes as much harm as good.',
-      '2026-09-29'
-    ),
     ish('386', 'Support **Games** pages', '2026-11-29'),
     ish('260', 'Support **Job tracker** page', '2026-11-03'),
     ish(
@@ -204,7 +198,6 @@
       '2026-12-03'
     ),
     ish('408', 'Support **Connections** pages', '2026-11-08'),
-    ish('293', '`Navigation` library', '2026-09-24'),
     ish(
       '414',
       'The stock navbar was redesigned, breaking many things',
@@ -246,8 +239,8 @@
       '**Search Results People**: finder and aside do not work',
       '2026-11-04'
     ),
-    ish('446', 'Support **Creator Dashboard: Content** page', '2026-11-05'),
-    ish('447', 'Support **Creator: Monetization** page', '2026-11-05'),
+    ish('446', 'Support **Creator Dashboard: Content** page', '2026-12-05'),
+    ish('447', 'Support **Creator: Monetization** page', '2026-12-05'),
     ish('448', 'Support **Analytics: Audience** page', '2026-11-08'),
     ish(
       '449',
@@ -309,9 +302,25 @@
     ish('262', 'Support **Content analytics** Page', '2026-11-26'),
     ish('469', '**Notifications**: Computing duplicate UIDs', '2026-11-26'),
     ish('464', '`Scroller`: Move selectors into `#containers`', '2026-11-27'),
+    ish('473', 'Some global navigation is not working', '2026-12-06'),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-05',
+      issues: ['473'],
+      subject: 'Update how to find the *Message* target on the navbar',
+    },
+    {
+      date: '2026-12-05',
+      issues: ['449'],
+      subject: 'Create the `:is(...)` variant for the common navigation bar',
+    },
+    {
+      date: '2026-12-05',
+      issues: ['449'],
+      subject: 'Retire the now unused `pageReadySelector`',
+    },
     {
       date: '2026-12-04',
       issues: ['262'],
@@ -749,37 +758,6 @@
       date: '2026-11-07',
       issues: ['257'],
       subject: 'Implement the secondary scroller',
-    },
-    {
-      date: '2026-11-06',
-      issues: ['257'],
-      subject: 'Implement the primary scroller',
-    },
-    {
-      date: '2026-11-05',
-      issues: ['209'],
-      subject: 'Update `name:` (and use it) to **Search Results: People**',
-    },
-    {
-      date: '2026-11-05',
-      issues: ['257'],
-      subject: 'Initial support for the **Creator Dashboard: Performance**' +
-        ' page',
-    },
-    {
-      date: '2026-11-05',
-      issues: ['446', '447'],
-      subject: 'Acknowledge a couple of new pages to support',
-    },
-    {
-      date: '2026-11-05',
-      issues: ['385'],
-      subject: 'Retire explicit `Enter` key support from **Jobs**',
-    },
-    {
-      date: '2026-11-05',
-      issues: ['293'],
-      subject: 'Retire original `Scroller` code (in preference to `lib/nav`)',
     },
   ];
 
