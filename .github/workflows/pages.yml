@@ -55,7 +55,7 @@ jobs:
 
             [All userscript doc variants](..)
 
-            GitHub ${{ github.workflow }} generation:${{ github.run_number }}
+            GitHub ${{ github.workflow }} iteration: ${{ github.run_number }}
             EOF
 
         - name: Prep workspace (main)
