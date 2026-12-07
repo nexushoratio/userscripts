@@ -2262,7 +2262,7 @@
 
       // Wait for page to hopefully settle.
       await NH.web.waitForSelector(
-        `${LinkedIn.primaryNavSelector} svg`
+        `${LinkedIn.selectorIsPrimaryNav} svg`
       );
 
       this.#finishConstruction();
@@ -3237,9 +3237,9 @@
       let doObserve = !this.#navbar?.isConnected;
 
       const navbar = document.querySelector(
-        LinkedIn.primaryNavSelector
+        LinkedIn.selectorIsPrimaryNav
       ) || this.#iframeDoc
-        ?.querySelector(LinkedIn.primaryNavSelector);
+        ?.querySelector(LinkedIn.selectorIsPrimaryNav);
 
       if (navbar) {
         const pageStyle = this.#guessPageStyle(navbar);
