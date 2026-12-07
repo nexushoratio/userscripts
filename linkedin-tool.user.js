@@ -307,6 +307,17 @@
 
   const globalNewsContent = [
     {
+      date: '2026-12-07',
+      issues: ['449'],
+      subject: 'Migrate all from `primaryNavSelector` to' +
+        ' `selectorIsPrimaryNav`',
+    },
+    {
+      date: '2026-12-07',
+      issues: ['262'],
+      subject: 'Implement a basic secondary scroller',
+    },
+    {
       date: '2026-12-05',
       issues: ['473'],
       subject: 'Update how to find the *Message* target on the navbar',
@@ -738,26 +749,6 @@
       date: '2026-11-09',
       issues: ['257'],
       subject: 'Remove TODO',
-    },
-    {
-      date: '2026-11-07',
-      issues: ['449'],
-      subject: 'Make an `:is(...)` variant of `primaryContentSelector`',
-    },
-    {
-      date: '2026-11-07',
-      issues: ['449'],
-      subject: 'Break up `#primaryContentSelector` into component parts',
-    },
-    {
-      date: '2026-11-07',
-      issues: ['448'],
-      subject: 'Acknowledge the **Analytics: Audience** page',
-    },
-    {
-      date: '2026-11-07',
-      issues: ['257'],
-      subject: 'Implement the secondary scroller',
     },
   ];
 
