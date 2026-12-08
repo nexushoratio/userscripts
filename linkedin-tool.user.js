@@ -197,7 +197,7 @@
       '**Profile**: *Suggested for You* scroller is failing',
       '2026-12-03'
     ),
-    ish('408', 'Support **Connections** pages', '2026-11-08'),
+    ish('408', 'Support **Connections** pages', '2026-12-08'),
     ish(
       '414',
       'The stock navbar was redesigned, breaking many things',
@@ -241,7 +241,7 @@
     ),
     ish('446', 'Support **Creator Dashboard: Content** page', '2026-12-05'),
     ish('447', 'Support **Creator: Monetization** page', '2026-12-05'),
-    ish('448', 'Support **Analytics: Audience** page', '2026-11-08'),
+    ish('448', 'Support **Analytics: Audience** page', '2026-12-08'),
     ish(
       '449',
       '`LinkedIn.CONSTANTS`: Fix up and migrate users',
@@ -306,6 +306,21 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-08',
+      issues: ['449'],
+      subject: 'Remove unnecessary space from `.join(\', \')` in selectors',
+    },
+    {
+      date: '2026-12-08',
+      issues: ['449'],
+      subject: 'Retire the now unused `primaryNavSelector`',
+    },
+    {
+      date: '2026-12-08',
+      issues: ['262'],
+      subject: 'Allow `h1` as a UID source',
+    },
     {
       date: '2026-12-07',
       issues: ['449'],
