@@ -2027,7 +2027,7 @@
       '#workspace > div > div > div > div > div > section + aside',
     ];
 
-    static #selectorAsideString = this.#selectorAsideArray.join(', ');
+    static #selectorAsideString = this.#selectorAsideArray.join(',');
     static #selectorFloatingUiPortalString = '[data-floating-ui-portal]';
     static #selectorMenuString = [':has(> * > svg[id^="ellipses"]'];
     static #selectorNavbarProfileItemString = '#meMenuV2WideComponentRef';
@@ -2039,7 +2039,7 @@
       '#linkedin-logo-xxsmall',
     ];
 
-    static #selectorPageReadyString = this.#selectorPageReadyArray.join(', ');
+    static #selectorPageReadyString = this.#selectorPageReadyArray.join(',');
 
     static #selectorPrimaryContentArray = [
       // Style 1 (WIP?)
@@ -2051,7 +2051,7 @@
     ];
 
     static #selectorPrimaryContentString = this.#selectorPrimaryContentArray
-      .join(', ');
+      .join(',');
 
     static #selectorPrimaryNavArray = [
       // Style 1
@@ -2061,7 +2061,7 @@
     ];
 
     static #selectorPrimaryNavString = this
-      .#selectorPrimaryNavArray.join(', ');
+      .#selectorPrimaryNavArray.join(',');
 
     static #selectorSidebarArray = [
       // Style 1
@@ -2070,7 +2070,7 @@
       '#workspace > div > div > aside:has(+ section)',
     ];
 
-    static #selectorSidebarString = this.#selectorSidebarArray.join(', ');
+    static #selectorSidebarString = this.#selectorSidebarArray.join(',');
 
     /**
      * Create a Greasy Fork project URL.
