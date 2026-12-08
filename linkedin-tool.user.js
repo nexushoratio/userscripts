@@ -1607,15 +1607,6 @@
     static errorMarker = '---';
 
     /**
-     * LinkedIn's common navigation bar.
-     *
-     * @type {string}
-     */
-    static get primaryNavSelector() {
-      return this.#selectorPrimaryNavString;
-    }
-
-    /**
      * CSS class name common for primary scrollers.
      *
      * @type {string}
