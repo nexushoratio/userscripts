@@ -10357,9 +10357,13 @@
 
       let content = '';
       const p = element.querySelector('p');
+      const h1 = LinkedIn.h1(element);
 
       if (p) {
         content = scroller.defaultUid(p);
+      }
+      if (h1) {
+        content = h1;
       }
       if (!content) {
         content = scroller.defaultUid(element);
