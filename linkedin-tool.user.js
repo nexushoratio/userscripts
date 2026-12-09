@@ -10316,19 +10316,47 @@
       }
     }
 
-    #initEntriesScroller = () => {
+    #initEntriesScroller = () => {  // eslint-disable-line max-lines-per-function
       const me = this.#initEntriesScroller.name;
-      this.logger.entered(me, 'current section', this.sections.itemUid);
+      this.logger.entered(me, this.sections.itemUid);
+
+      // Each section has a different layout, so finding the best selectors
+      // for each can be tricky.
+      const section = this.sections.item;
+      const uid = this.sections.itemUid;
+      let selector = ':scope > div' +
+          ' > div:not(:has(> div > div > div > button))';
+
+      // First do the ones with UIDs not likely to be translated.
+      if (uid === 'post_performance_card_table') {
+        selector = [
+          // Rows
+          'tbody > tr',
+          // Section footer
+          'div[id] > div > div > a > span',
+        ].join(',');
+      } else if (uid === 'demographicsFeatureCA') {
+        // So far have only seen the "Demographics not available yet" variant
+        selector = 'div[id] > div';
+      } else if (section.querySelector('h1')) {
+        // Content analytics
+        selector = 'div:has(> h1)';
+      } else if (section.querySelector('[role="button"]')) {
+        // Content performance (matched the *Impressions* button)
+        selector = ':scope > div > div > div' +
+          ' > div:not(:has(> div > button))';
+      } else if (section.querySelector('#topPostFeature')) {
+        // Top performing posts
+        selector = 'div:has(> a[href*="/analytics"])';
+      } else if (section.querySelector('button')) {
+        // Discover and Engagement sections
+        selector = ':scope > div > div > div:not(:has(> div > div > button))';
+      }
 
       const what = {
         name: `${this.name} entries`,
-        base: this.sections.item,
-        selectors: [
-          [
-            // Placeholder
-            ':scope > div > div',
-          ].join(','),
-        ],
+        base: section,
+        selectors: [selector],
       };
 
       const how = {
@@ -10346,7 +10374,7 @@
         .on('changed', this.#onEntriesChanged)
         .on('out-of-range', this.#returnToSections);
 
-      this.logger.leaving(me);
+      this.logger.leaving(me, selector);
     }
 
     /**
