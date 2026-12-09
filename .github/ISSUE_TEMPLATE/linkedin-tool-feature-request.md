@@ -2,7 +2,8 @@
 name: LinkedIn Tool feature request
 about: Suggest an idea for the LinkedIn Tool
 title: ''
-labels: enhancement, linkedin-tool
+labels: linkedin-tool
+type: feature
 assignees: ''
 
 ---

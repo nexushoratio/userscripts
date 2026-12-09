@@ -1,9 +1,10 @@
 ---
 name: LinkedIn Tool bug
-about: Create a report against the LinkedIn Tool
+about: Create a bug report against the LinkedIn Tool
 title: ''
-labels: bug, linkedin-tool
-assignees: ''
+labels: linkedin-tool
+type: bug
+assignees: nexushoratio
 
 ---
 
