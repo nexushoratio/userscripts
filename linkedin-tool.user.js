@@ -230,11 +230,6 @@
     ish('443', 'Support **Manage events** page', '2026-12-01'),
     ish('445', '**Profile**: *Dashboard* section is skipped', '2026-11-04'),
     ish(
-      '257',
-      'Support **Creator Dashboard: Performance** page',
-      '2026-11-04'
-    ),
-    ish(
       '444',
       '**Search Results People**: finder and aside do not work',
       '2026-11-04'
@@ -306,6 +301,27 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-09',
+      issues: ['425'],
+      subject: 'Migrate **Feed**\'s primary scroller to' +
+        ' `selectorIsPrimaryContent`',
+    },
+    {
+      date: '2026-12-09',
+      issues: ['262'],
+      subject: 'Implement per-section selectors',
+    },
+    {
+      date: '2026-12-09',
+      issues: ['262'],
+      subject: 'Actually call `last()` instead of `next()`',
+    },
+    {
+      date: '2026-12-09',
+      issues: ['262'],
+      subject: 'Mix in certain `div`s with `id`s',
+    },
     {
       date: '2026-12-08',
       issues: ['449'],
@@ -748,22 +764,6 @@
       date: '2026-11-10',
       issues: ['436'],
       subject: 'Update selector for <kbd><kbd>l</kbd></kbd>oad more icon',
-    },
-    {
-      date: '2026-11-09',
-      issues: ['449'],
-      subject: 'Migrate **My Networks**\'s primary scroller to `:is(...)`' +
-        ' selector',
-    },
-    {
-      date: '2026-11-09',
-      issues: ['449'],
-      subject: 'Rename property so they start sorting together',
-    },
-    {
-      date: '2026-11-09',
-      issues: ['257'],
-      subject: 'Remove TODO',
     },
   ];
 
