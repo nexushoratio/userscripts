@@ -10233,7 +10233,7 @@
       '>',
       'Go to last section or entry',
       () => {
-        this.#lastScroller.next();
+        this.#lastScroller.last();
       }
     );
 
