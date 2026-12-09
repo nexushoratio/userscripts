@@ -10364,12 +10364,16 @@
       let content = '';
       const p = element.querySelector('p');
       const h1 = LinkedIn.h1(element);
+      const divIds = element.querySelectorAll('div[id]');
 
       if (p) {
         content = scroller.defaultUid(p);
       }
       if (h1) {
         content = h1;
+      }
+      if (divIds.length === 1) {
+        content = divIds[0].id;
       }
       if (!content) {
         content = scroller.defaultUid(element);
