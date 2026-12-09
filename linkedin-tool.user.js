@@ -4661,7 +4661,9 @@
     #commentScroller
     #lastScroller
     #postScroller
-    #postScrollerContainerSelector = 'main [data-testid="mainFeed"]';
+    #postScrollerContainerSelector = `${LinkedIn.selectorIsPrimaryContent}` +
+      ' [data-testid="mainFeed"]';
+
     #uidCommentRE =
     /^(?:replaceableComment_urn:li:comment:\()?(?<body>.*)\)/u;
 
