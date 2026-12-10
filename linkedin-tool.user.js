@@ -210,14 +210,8 @@
       'Consistent way to navigate to filters / tablists',
       '2026-11-22'
     ),
-    ish('424', '**Notifications**: Updated to a Style-2 page', '2026-10-22'),
     ish('425', 'Make more use of `LinkedIn` selectors', '2026-10-25'),
     ish('428', 'Support **Profile Viewers** page', '2026-11-25'),
-    ish(
-      '429',
-      '**Feed**: <kbd><kbd>c</kbd></kbd>omment no longer works',
-      '2026-10-28'
-    ),
     ish('436', 'Many icons have changed names', '2026-10-29'),
     ish('437', 'Support **Recruiter Views** page', '2026-11-30'),
     ish(
@@ -241,17 +235,6 @@
       '449',
       '`LinkedIn.CONSTANTS`: Fix up and migrate users',
       '2026-11-08'
-    ),
-    ish(
-      '450',
-      '*Keyboard Shortcuts*: Implement a less invasive way to enhance title',
-      '2026-11-10'
-    ),
-    ish(
-      '451',
-      '**Feed**: <kbd><kbd>l</kbd></kbd>oad more pages always jumps to' +
-        ' first item',
-      '2026-11-10'
     ),
     ish(
       '453',
@@ -298,9 +281,15 @@
     ish('469', '**Notifications**: Computing duplicate UIDs', '2026-11-26'),
     ish('464', '`Scroller`: Move selectors into `#containers`', '2026-11-27'),
     ish('473', 'Some global navigation is not working', '2026-12-06'),
+    ish('474', '**Event**: Secondary scroller it not working', '2026-12-10'),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-10',
+      issues: ['474', '464'],
+      subject: 'Rollback recent update of `lib/nav`',
+    },
     {
       date: '2026-12-09',
       issues: ['425'],
@@ -728,42 +717,6 @@
       date: '2026-11-11',
       issues: ['420'],
       subject: 'Update to latest `lib/base` to pick up `Logger` fix',
-    },
-    {
-      date: '2026-11-10',
-      issues: ['450'],
-      subject: 'Implement a way to create a note for keyboard help',
-    },
-    {
-      date: '2026-11-10',
-      issues: ['429'],
-      subject: 'Retire legacy comment selectors',
-    },
-    {
-      date: '2026-11-10',
-      issues: ['424'],
-      subject: 'Reimplement <kbd><kbd>l</kbd></kbd>oad more notifications',
-    },
-    {
-      date: '2026-11-10',
-      issues: ['424'],
-      subject: 'Factor out a selector for reuse',
-    },
-    {
-      date: '2026-11-10',
-      issues: ['425'],
-      subject: 'Reuse an existing property version of a selector',
-    },
-    {
-      date: '2026-11-10',
-      issues: ['451'],
-      subject: 'Only move to the first item if <kbd><kbd>l</kbd></kbd>oad' +
-        ' more actually clicked',
-    },
-    {
-      date: '2026-11-10',
-      issues: ['436'],
-      subject: 'Update selector for <kbd><kbd>l</kbd></kbd>oad more icon',
     },
   ];
 
