@@ -1993,6 +1993,8 @@
       '#workspace > div > div > section + aside',
       // Style 2.1
       '#workspace > div > div > div > div > div > section + aside',
+      // Style 2.2 (Single Event)
+      '#workspace > div > div > div > div > div > div > div > div > aside',
     ];
 
     static #selectorAsideString = this.#selectorAsideArray.join(',');
@@ -2010,12 +2012,14 @@
     static #selectorPageReadyString = this.#selectorPageReadyArray.join(',');
 
     static #selectorPrimaryContentArray = [
-      // Style 1 (WIP?)
+      // Style 1
       '.scaffold-layout main',
       // Style 2
       '#workspace > div > div > section',
       // Style 2.1
       '#workspace > div > div > div > div > div > section',
+      // Style 2.2 (Single Event)
+      '#workspace > div > div > div > div > div > div > div > section',
     ];
 
     static #selectorPrimaryContentString = this.#selectorPrimaryContentArray
