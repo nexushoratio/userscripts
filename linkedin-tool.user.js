@@ -10609,7 +10609,8 @@
             // Events buttons container
             ':scope > div > div > p ~ div',
             // Your events
-            ':scope > div > div > div > div > div > div > a:has(a)',
+            ':scope > div > div > div > div > div' +
+              ' > div[data-display-contents] > a',
             // Your events "Show all" footer
             ':scope > div > div > div > a[href*="/all-events/"]',
             // Actual events
