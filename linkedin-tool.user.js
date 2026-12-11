@@ -5683,7 +5683,7 @@
       });
 
       this.addService(LinkedInStyleService)
-        .addStyles(LinkedIn.Style.ONE);
+        .addStyles(LinkedIn.Style.TWO);
 
       this.addService(VMKeyboardService)
         .addInstance(this);
@@ -5774,12 +5774,12 @@
         name: `${this.name} cards`,
         containerItems: [
           {
-            container: 'main',
+            container: LinkedIn.selectorIsPrimaryContent,
             items: [
               // Create
-              'div:has(> h1)',
+              'div:has(> h2)',
               // Events
-              'ul > li',
+              '[data-testid="lazy-column"] > div > a',
             ].join(','),
           },
         ],
@@ -5814,20 +5814,20 @@
       this.logger.entered(me, element);
 
       let content = '';
-      const label = element
-        .querySelector('[aria-label]')
-        ?.getAttribute('aria-label');
-      const urn = element.querySelector('[data-chameleon-result-urn]')
-        ?.dataset.chameleonResultUrn;
+      const href = element.href;
+      const h2 = LinkedIn.h2(element);
 
-      if (label) {
-        content = label;
+      if (href) {
+        content = new URL(href).pathname;
       }
-      if (urn) {
-        content = urn;
+      if (h2) {
+        content = h2;
       }
       if (!content) {
-        content = scroller.defaultUid(element);
+        content = [
+          'default',
+          scroller.defaultUid(element),
+        ].join('-');
       }
 
       this.logger.leaving(me, content);
