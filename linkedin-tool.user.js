@@ -10631,6 +10631,7 @@
           LinkedIn.scrollerSecondaryClassName,
           this.scrollerClassName,
         ],
+        autoActivate: true,
         snapToTop: false,
       };
 
