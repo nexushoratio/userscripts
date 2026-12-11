@@ -10719,11 +10719,11 @@
   }
 
   /**
-   * Class for handling the Specific Event pages.
+   * Class for handling the Single Event pages.
    *
    * @extends module:linkedin-tool~Page
    */
-  class EventsSpecific extends Page {
+  class SingleEvent extends Page {
 
     /**
      * @param {NexusHoratio.spa.SPA} spa - SPA instance that manages this
@@ -10732,7 +10732,6 @@
     constructor(spa) {
       super({
         spa: spa,
-        name: 'Specific Event',
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/events/\\d*/', 'u'),
         readySelector: LinkedIn.selectorIsPageReady,
@@ -10742,7 +10741,6 @@
         .addStyles(LinkedIn.Style.ONE);
 
       this.addService(VMKeyboardService)
-        .setShortName(this.name)
         .addInstance(this);
 
       this.#initScrollers();
@@ -11713,7 +11711,7 @@
   spa.register(AnalyticsSearchAppearances);
   spa.register(AnalyticsCreatorContent);
   spa.register(Events);
-  spa.register(EventsSpecific);
+  spa.register(SingleEvent);
   spa.register(SearchResultsPeople);
   spa.register(PagesToDo);
 
