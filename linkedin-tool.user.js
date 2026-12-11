@@ -281,10 +281,62 @@
     ish('469', '**Notifications**: Computing duplicate UIDs', '2026-11-26'),
     ish('464', '`Scroller`: Move selectors into `#containers`', '2026-11-27'),
     ish('473', 'Some global navigation is not working', '2026-12-06'),
-    ish('474', '**Event**: Secondary scroller it not working', '2026-12-10'),
+    ish('474', '**Events**: Secondary scroller it not working', '2026-12-10'),
+    ish('476', '**Manage Events** is now Style-2', '2026-12-11'),
+    ish('477', '**Specific Event** is now Style-2', '2026-12-11'),
+    ish(
+      '478',
+      '**Events**: Unable to navigate through *Your events*',
+      '2026-12-11'
+    ),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-11',
+      issues: ['478'],
+      subject: 'Update selector for *Your events*',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['459'],
+      subject: 'Retire old selector',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['474'],
+      subject: 'Revert "Rollback recent update of `lib/nav`."',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['474'],
+      subject: 'Enable `autoActivate` for the secondary `Scroller`',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['477'],
+      subject: 'Update the primary scroller',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['477'],
+      subject: 'Mark **Single Event** as a Style-2 page',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['477'],
+      subject: 'Rename page to **Single Event**',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['477'],
+      subject: 'Introduce Style-2.2 selectors for content and aside',
+    },
+    {
+      date: '2026-12-11',
+      issues: ['476'],
+      subject: 'Migrate **Manage Events** to Style-2',
+    },
     {
       date: '2026-12-10',
       issues: ['474', '464'],
@@ -702,21 +754,6 @@
       date: '2026-11-12',
       issues: ['260'],
       subject: 'Initial support for the **Job tracker** page',
-    },
-    {
-      date: '2026-11-11',
-      issues: ['456'],
-      subject: 'Additional logging',
-    },
-    {
-      date: '2026-11-11',
-      issues: ['452'],
-      subject: 'Pick up latest `lib/nav`',
-    },
-    {
-      date: '2026-11-11',
-      issues: ['420'],
-      subject: 'Update to latest `lib/base` to pick up `Logger` fix',
     },
   ];
 
