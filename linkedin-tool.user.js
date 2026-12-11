@@ -10891,11 +10891,12 @@
       }
     );
 
+    #container
     #entriesScroller
     #entriesScrollerConfigs = new Map();
     #lastScroller
-    #sectionsContainer = 'main:has(> section)'
     #sectionsScroller
+    #selectorTopcard = ':scope > div > div > div > div > div:first-child';
 
     #initScrollers = () => {
       this.#initEntriesScrollerConfigs();
@@ -10993,16 +10994,12 @@
         name: `${this.name} sections`,
         containerItems: [
           {
-            container: this.#sectionsContainer,
+            container: LinkedIn.selectorIsPrimaryContent,
             items: [
-              // Topcard
-              ':scope > section',
-              // Details
-              ':scope > div > div > section',
-              // Comments
-              ':scope > div > div [role="article"]',
-              // Networking
-              ':scope > div > section',
+              // Top card
+              this.#selectorTopcard,
+              // Everything else
+              ':scope > div > div > div > div > div:not(:first-child) > div',
             ].join(','),
           },
         ],
@@ -11021,6 +11018,7 @@
       this.addService(NH.nav.ScrollerService)
         .setScroller(this.#sectionsScroller);
       this.#sectionsScroller.dispatcher
+        .on('activated', this.#onSectionsActivated)
         .on('changed', this.#onSectionsChanged);
 
       this.#lastScroller = this.sections;
@@ -11034,46 +11032,37 @@
      * @param {external:Element} element - Element to examine.
      * @returns {string} A value unique to this element.
      */
-    #uniqueSectionIdentifier = (scroller, element) => {  // eslint-disable-line max-statements
+    #uniqueSectionIdentifier = (scroller, element) => {
       const me = this.#uniqueSectionIdentifier.name;
       this.logger.entered(me, element);
 
-      const idSelector = '[id]:not([id^="ember"])';
-      const prefix = 'events-';
-
       let content = '';
-      const id = element.matches(idSelector)
-        ? element
-        : element.querySelector(idSelector);
-      const header = element.querySelector('header');
-      const cohorts = element.querySelector('.events-cohort-item');
-      const urn = element.dataset.urn;
+      const hintTopcard = this.#container.querySelector(this.#selectorTopcard)
+        .isSameNode(element);
+      const hintPerson = element.querySelector('a[href*="/in/"]');
+      const hintEvent = element.querySelector(
+        ':scope > div > div > div[id*="EVENT"]'
+      );
+      const h2 = LinkedIn.h2(element);
 
-      if (id) {
-        content = id.id;
+      if (h2) {
+        // Subject to translation.
+        content = h2;
       }
-      if (header) {
-        content = header.classList.values()
-          .find(x => x.startsWith(prefix));
+      if (h2 && hintPerson) {
+        content = 'live-speaker-list';
       }
-      if (cohorts) {
-        const scratch = [COHORTS];
-        if (header) {
-          scratch.push(header.innerText);
-        } else {
-          scratch.push(scroller.defaultUid(element));
-        }
-        content = scratch.join('-');
+      if (hintEvent) {
+        content = 'event-post';
       }
-      if (urn) {
-        content = urn;
+      if (hintTopcard) {
+        content = 'top-card';
       }
       if (!content) {
-        content = scroller.defaultUid(element);
-      } else if (content.startsWith(prefix)) {
-        content = content
-          .slice(prefix.length)
-          .split('__')[0];
+        content = [
+          'default',
+          scroller.defaultUid(element),
+        ].join('-');
       }
 
       this.logger.leaving(me, content);
@@ -11163,6 +11152,12 @@
 
       this.logger.leaving(me, content);
       return content;
+    }
+
+    #onSectionsActivated = () => {
+      this.#container = document.querySelector(
+        LinkedIn.selectorIsPrimaryContent
+      );
     }
 
     #onSectionsChanged = () => {

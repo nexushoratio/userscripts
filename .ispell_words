@@ -551,6 +551,9 @@ hasOwn
 helpTabDefinition
 hideconstructor
 highcharts
+hintEvent
+hintPerson
+hintTopcard
 historicalIdToIndex
 hN
 homepageURL
@@ -942,6 +945,7 @@ onPostChanged
 onResultsChanged
 onScrollerHandler
 onSectionChanged
+onSectionsActivated
 onSectionsChanged
 onSectionsFocused
 onSectionsOutOfRange
@@ -1172,6 +1176,7 @@ selectorPrimaryNavString
 selectorSidebarArray
 selectorSidebarString
 SelectorsWithoutBase
+selectorTopcard
 SelectorTypeInvalid
 selfHref
 SemVer
