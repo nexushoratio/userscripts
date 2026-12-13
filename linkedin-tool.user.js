@@ -10942,7 +10942,12 @@
       this.#entriesScrollerConfigs.set(
         'top-card', {
           uidCallback: this.#uniqueEntriesIdTopcard,
-          selectors: [':scope > div > div'],
+          selectors: [
+            [
+              ':scope > div > div > div',
+              ':scope > div > div > div[data-display-contents] > *',
+            ].join(','),
+          ],
         }
       );
       this.#entriesScrollerConfigs.set(
@@ -11141,21 +11146,23 @@
       const me = this.#uniqueEntriesIdTopcard.name;
       this.logger.entered(me, element);
 
-      const prefix = 'events-';
-
       let content = '';
-      const cssClass = element.classList.values()
-        .find(x => x.startsWith(prefix));
 
-      if (cssClass) {
-        content = cssClass;
+      // Mostly the video, which seems to have a stable id.
+      const id = element.querySelector('[id]:not([id*="-"])')?.id;
+      const a = element.matches('a') ? element : element.querySelector('a');
+
+      if (a) {
+        this.logger.log('magic', a);
+      }
+      if (id) {
+        content = id;
       }
       if (!content) {
-        content = scroller.defaultUid(element);
-      } else if (content.startsWith(prefix)) {
-        content = content
-          .slice(prefix.length)
-          .split('__')[0];
+        content = [
+          'default',
+          scroller.defaultUid(element),
+        ].join('-');
       }
 
       this.logger.leaving(me, content);
