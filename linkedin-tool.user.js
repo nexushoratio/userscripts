@@ -6012,8 +6012,8 @@
     #jobScroller
     #lastScroller
     #sectionScroller
-    #sectionsContainer =
-      '[data-testid="JobsHomeFeedModuleListCollection"]';
+    #sectionsContainer = `${LinkedIn.selectorIsPrimaryContent}` +
+      ' [data-testid="JobsHomeFeedModuleListCollection"]';
 
     #initScrollers = () => {
       this.#initScrollerStyleService();
@@ -6977,7 +6977,9 @@
     );
 
     #cardScroller
-    #cardsContainer = '[data-testid="lazy-column"]';
+    #cardsContainer = `${LinkedIn.selectorIsPrimaryContent}` +
+      ' [data-testid="lazy-column"]';
+
     #entryScroller
     #jobCardSelector = `${this.#cardsContainer} > div:first-child`;
     #lastScroller
@@ -7595,7 +7597,8 @@
       }
     );
 
-    static #messageBoxSelector = 'main div.msg-form__contenteditable';
+    static #messageBoxSelector = `${LinkedIn.selectorIsPrimaryContent}` +
+      ' div.msg-form__contenteditable';
 
     static #messagingFilterSelector =
       '.msg-cross-pillar-inbox-filters-v3__container';
@@ -7607,7 +7610,7 @@
 
     #activator
     #convoCardScroller
-    #convoCardsList = 'main' +
+    #convoCardsList = `${LinkedIn.selectorIsPrimaryContent}` +
       ' ul.msg-conversations-container__conversations-list';
 
     #lastScroller
@@ -8020,8 +8023,9 @@
     );
 
     #notificationScroller
-    #notificationsScrollerContainerSelector = 'main section > div' +
-      ` > div:not([${CKEY}])`;
+    #notificationsScrollerContainerSelector =
+      `${LinkedIn.selectorIsPrimaryContent}` +
+      ` div > div:not([${CKEY}])`;
 
     #initScrollers = () => {
       this.#initScrollerStyleService();
@@ -8753,7 +8757,8 @@
         name: `${this.name} sections`,
         containerItems: [
           {
-            container: '[data-testid="lazy-column"]',
+            container: `${LinkedIn.selectorIsPrimaryContent}` +
+              ' [data-testid="lazy-column"]',
             items: [
               // Most sections
               `:scope div[${CKEY}^="com.linkedin.sdui.profile.card."]`,
