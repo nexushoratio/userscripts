@@ -5037,10 +5037,8 @@
      * @method
      */
     #resetComments = () => {
-      if (this.#commentScroller) {
-        this.#commentScroller.destroy();
-        this.#commentScroller = null;
-      }
+      this.#commentScroller?.destroy();
+      this.#commentScroller = null;
       this.comments;
     }
 
@@ -5412,10 +5410,8 @@
     }
 
     #resetIndividuals = () => {
-      if (this.#individualScroller) {
-        this.#individualScroller.destroy();
-        this.#individualScroller = null;
-      }
+      this.#individualScroller?.destroy();
+      this.#individualScroller = null;
       this.individuals;
     }
 
@@ -6203,16 +6199,9 @@
     }
 
     #resetJobs = () => {
-      const me = this.#resetJobs.name;
-      this.logger.entered(me, this.#jobScroller);
-
-      if (this.#jobScroller) {
-        this.#jobScroller.destroy();
-        this.#jobScroller = null;
-      }
+      this.#jobScroller?.destroy();
+      this.#jobScroller = null;
       this.jobs;
-
-      this.logger.leaving(me);
     }
 
     /**
@@ -7141,10 +7130,8 @@
     }
 
     #resetEntries = () => {
-      if (this.#entryScroller) {
-        this.#entryScroller.destroy();
-        this.#entryScroller = null;
-      }
+      this.#entryScroller?.destroy();
+      this.#entryScroller = null;
       this.entries;
     }
 
@@ -7827,10 +7814,8 @@
     }
 
     #resetMessages = () => {
-      if (this.#messageScroller) {
-        this.#messageScroller.destroy();
-        this.#messageScroller = null;
-      }
+      this.#messageScroller?.destroy();
+      this.#messageScroller = null;
       this.messages;
     }
 
@@ -9460,10 +9445,8 @@
     }
 
     #resetEntries = () => {
-      if (this.#entryScroller) {
-        this.#entryScroller.destroy();
-        this.#entryScroller = null;
-      }
+      this.#entryScroller?.destroy();
+      this.#entryScroller = null;
       this.entries;
     }
 
@@ -9830,10 +9813,8 @@
     }
 
     #resetEntries = () => {
-      if (this.#entriesScroller) {
-        this.#entriesScroller.destroy();
-        this.#entriesScroller = null;
-      }
+      this.#entriesScroller?.destroy();
+      this.#entriesScroller = null;
       this.entries;
     }
 
@@ -10454,10 +10435,8 @@
     }
 
     #resetEntries = () => {
-      if (this.#entriesScroller) {
-        this.#entriesScroller.destroy();
-        this.#entriesScroller = null;
-      }
+      this.#entriesScroller?.destroy();
+      this.#entriesScroller = null;
       this.entries;
     }
 
