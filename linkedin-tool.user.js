@@ -6825,7 +6825,7 @@
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/jobs/view/\\d+.*', 'u'),
-        readySelector: '#add-small',
+        readySelector: '[id^="gear"]',
       });
 
       this.addService(LinkedInStyleService)
