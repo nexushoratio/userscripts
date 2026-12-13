@@ -3626,10 +3626,6 @@
      * module:linkedin-tool~Page.navbarAndFriendsElementsProcessor
      * navbarAndFriendsElementsProcessor}.
      *
-     * The current Style-2 pages seem to be working by accident, not design.
-     * Specifically, the content?.parentElement does not work on something
-     * like **Feed**.
-     *
      * @method
      * @implements {NexusHoratio.web.StyleService~Finder}
      * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
@@ -3637,14 +3633,15 @@
      */
     navbarAndFriendsFinder = () => {
       const me = this.navbarAndFriendsFinder.name;
-      this.logger.entered(me);
+      this.logger.entered(me, this.spa.details.pageStyle);
 
       const elements = new Map();
-      elements.set(
-        'content',
-        document.querySelector(LinkedIn.selectorIsPrimaryContent)
-          ?.parentElement
-      );
+      let content = document.querySelector(LinkedIn.selectorIsPrimaryContent)
+        ?.parentElement;
+      if (this.spa.details.pageStyle === LinkedIn.Style.TWO) {
+        content = content?.parentElement;
+      }
+      elements.set('content', content);
       elements.set('navbar', this.spa.details.navbar);
 
       this.logger.leaving(me, elements);
@@ -3676,7 +3673,7 @@
       for (const [key, value] of elements.entries()) {
         switch (key) {
           case 'navbar':
-            if (value) {
+            if (value && this.spa.details.pageStyle === LinkedIn.Style.ONE) {
               tops.push(`${value.offsetHeight}px`);
             }
             break;
