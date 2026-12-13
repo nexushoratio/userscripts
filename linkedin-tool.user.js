@@ -236,27 +236,11 @@
       '`LinkedIn.CONSTANTS`: Fix up and migrate users',
       '2026-11-08'
     ),
-    ish(
-      '453',
-      '**Feed**: The scroller `StyleService` does not work well after' +
-        ' navigating to page',
-      '2026-11-12'
-    ),
     ish('456', '*Tampermonkey*: Does not work well', '2026-11-12'),
     ish(
       '452',
       '**Profile**: Try out the `click`/`clicked` scroller events',
-      '2026-11-12'
-    ),
-    ish(
-      '420',
-      '`Logger`: Change "group mismatch" error detection',
-      '2026-11-12'
-    ),
-    ish(
-      '457',
-      '**Invitation Manager**: Navigation is not working',
-      '2026-11-13'
+      '2026-12-12'
     ),
     ish(
       '455',
@@ -289,9 +273,42 @@
       '**Events**: Unable to navigate through *Your events*',
       '2026-12-11'
     ),
+    ish('479', '**Jobs View**: page ready selector is stale', '2026-12-13'),
+    ish(
+      '471',
+      '`navbarAndFriends`: Make work with Style-2 pages',
+      '2026-12-13'
+    ),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-13',
+      issues: ['479'],
+      subject: 'Update **Jobs View** unique `pageReadySelector`',
+    },
+    {
+      date: '2026-12-13',
+      issues: [''],
+      subject: 'Migrate all `#resetScroller()` methods to use optional' +
+        ' chaining',
+    },
+    {
+      date: '2026-12-12',
+      issues: ['471'],
+      subject: 'Make `navbarAndFriends*` work with Style-2 pages',
+    },
+    {
+      date: '2026-12-12',
+      issues: ['425'],
+      subject: 'Migrate remaining page-aware scrollers to' +
+        ' `selectorIsPrimaryNav`',
+    },
+    {
+      date: '2026-12-12',
+      issues: ['477'],
+      subject: 'Update handling of the top card section',
+    },
     {
       date: '2026-12-11',
       issues: ['478'],
@@ -718,42 +735,6 @@
       date: '2026-11-14',
       issues: ['449'],
       subject: 'Migrate a couple of pages to `selectorIsPrimaryContent`',
-    },
-    {
-      date: '2026-11-13',
-      issues: ['260'],
-      subject: 'Implement primary scroller',
-    },
-    {
-      date: '2026-11-13',
-      issues: ['449', '457'],
-      subject: 'Update the `container` selector',
-    },
-    {
-      date: '2026-11-13',
-      issues: [''],
-      subject: 'Sync error badge CSS to site',
-    },
-    {
-      date: '2026-11-12',
-      issues: ['425'],
-      subject: 'Update opinion on `navbarAndFriends*` and Style-2 pages',
-    },
-    {
-      date: '2026-11-12',
-      issues: ['453'],
-      subject: 'Have `#scrollerFinder()` wait for the selector',
-    },
-    {
-      date: '2026-11-12',
-      issues: ['449'],
-      subject: 'Migrate `navbarAndFriendsFinder()` to' +
-        ' `selectorIsPrimaryContent`',
-    },
-    {
-      date: '2026-11-12',
-      issues: ['260'],
-      subject: 'Initial support for the **Job tracker** page',
     },
   ];
 

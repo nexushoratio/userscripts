@@ -418,7 +418,6 @@ eslintrc
 EventData
 eventHref
 eventsScroller
-EventsSpecific
 eventType
 EventType
 eventTypes
@@ -569,7 +568,6 @@ HtmlRenderer
 HTMLStyleElement
 HTMLUnknownElement
 idName
-idSelector
 idx
 iframe
 iframeDoc
@@ -1094,6 +1092,7 @@ resetIndividuals
 resetJobs
 resetLoggerConfigs
 resetMessages
+resetScroller
 resetScrollers
 ResizeAction
 resizeObserver
