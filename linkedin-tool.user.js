@@ -3945,6 +3945,7 @@
             'iframe',
             'img',
             'figure',
+            '[class*="highcharts"]',
           ];
 
           // Eliminate element ids used more than once.
