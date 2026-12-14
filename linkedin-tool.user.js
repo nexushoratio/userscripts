@@ -3767,6 +3767,16 @@
       return properties;
     }
 
+    /** Configure a StyleService that works on most pages. */
+    initNavbarAndFriendsStyleService() {
+      const styleConfig = {
+        className: this.scrollerClassName,
+        finder: this.navbarAndFriendsFinder,
+        elementsProcessor: this.navbarAndFriendsElementsProcessor,
+      };
+      this.addService(NH.web.StyleService, styleConfig);
+    }
+
     /**
      * Wait for matching selector to disappear.
      *
@@ -4733,17 +4743,8 @@
     /^(?:expanded|collapsed|update-card-focus)?(?<body>.*)FeedType/u;
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initPostScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.elementsHeightProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initPostScroller = () => {
@@ -4809,33 +4810,6 @@
       this.#commentScroller.dispatcher
         .on('changed', this.#onCommentChanged)
         .on('out-of-range', this.#returnToPost);
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = async () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const timeout = 4000;
-      const elements = new Map();
-
-      try {
-        // We want the element with the listener, which happens to be the one
-        // with the "aria-expanded".
-        elements.set('chevron', await NH.web.waitForSelector(
-          '[aria-expanded]:has([id^="chevron-down"])', timeout
-        ));
-      } catch (e) {
-        NH.base.issues.post(`${this.name}.${me}: "Sort by:" chevron`, e);
-      }
-
-      this.logger.leaving(me, elements);
-      return elements;
     }
 
     /**
@@ -5306,17 +5280,8 @@
     #lastScroller
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initCollectionScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.elementsHeightProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initCollectionScroller = () => {
@@ -5449,24 +5414,6 @@
 
       this.logger.leaving(me, content);
       return content;
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const elements = new Map();
-      elements.set('tablist',
-        document.querySelector(this.ctor.#tablistSelector));
-
-      this.logger.leaving(me, elements);
-      return elements;
     }
 
     #onCollectionChanged = () => {
@@ -5693,17 +5640,8 @@
     #inviteScroller
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initInviteScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.navbarAndFriendsFinder,
-        elementsProcessor: this.navbarAndFriendsElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initInviteScroller = () => {
@@ -5843,34 +5781,8 @@
     #cardsScroller
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initCardsScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.elementsHeightProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const elements = new Map();
-      elements.set('aside', document.querySelector(LinkedIn.selectorIsAside));
-
-      this.logger.leaving(me, elements);
-      return elements;
     }
 
     #initCardsScroller = () => {
@@ -6079,17 +5991,8 @@
       ' [data-testid="JobsHomeFeedModuleListCollection"]';
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initSectionScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.#scrollerElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initSectionScroller = () => {
@@ -6164,56 +6067,6 @@
       this.#jobScroller.dispatcher
         .on('changed', this.#onJobChanged)
         .on('out-of-range', this.#returnToSection);
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const elements = new Map();
-      elements.set('div', document.querySelector('main > div'));
-
-      this.logger.leaving(me, elements);
-      return elements;
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~ElementsProcessor}
-     * @param {NexusHoratio.web.StyleService~ElementMap} elements - Elements
-     * to examine.
-     * @returns {NexusHoratio.web.StyleService~StyleProperties} Style
-     * properties for to contribute.
-     */
-    #scrollerElementsProcessor = (elements) => {
-      const me = this.#scrollerElementsProcessor.name;
-      this.logger.entered(me, elements);
-
-      const properties = new Map();
-
-      for (const [key, value] of elements.entries()) {
-        switch (key) {
-          case 'div':
-            if (value) {
-              const style = getComputedStyle(value);
-              properties.set('scroll-margin-top', style.marginTop);
-            }
-            break;
-          default:
-            NH.base.issues.post(
-              this.name, me, 'Unsupported element key:', key
-            );
-        }
-      }
-
-      this.logger.leaving(me, properties);
-      return properties;
     }
 
     /**
@@ -8080,17 +7933,8 @@
       ` div > div:not([${CKEY}])`;
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initNotificationScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.#scrollerElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initNotificationScroller = () => {
@@ -8124,56 +7968,6 @@
       this.#notificationScroller.dispatcher
         .on('focused', this.#onNotificationsFocused)
         .on('out-of-range', this.spa.details.focusOnSidebar);
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const elements = new Map();
-      elements.set('div', document.querySelector('main > div'));
-
-      this.logger.leaving(me, elements);
-      return elements;
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~ElementsProcessor}
-     * @param {NexusHoratio.web.StyleService~ElementMap} elements - Elements
-     * to examine.
-     * @returns {NexusHoratio.web.StyleService~StyleProperties} Style
-     * properties for to contribute.
-     */
-    #scrollerElementsProcessor = (elements) => {
-      const me = this.#scrollerElementsProcessor.name;
-      this.logger.entered(me, elements);
-
-      const properties = new Map();
-
-      for (const [key, value] of elements.entries()) {
-        switch (key) {
-          case 'div':
-            if (value) {
-              const style = getComputedStyle(value);
-              properties.set('scroll-margin-top', style.marginTop);
-            }
-            break;
-          default:
-            NH.base.issues.post(
-              this.name, me, 'Unsupported element key:', key
-            );
-        }
-      }
-
-      this.logger.leaving(me, properties);
-      return properties;
     }
 
     /**
@@ -10025,17 +9819,8 @@
     #sectionsScroller
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initSectionsScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.navbarAndFriendsFinder,
-        elementsProcessor: this.navbarAndFriendsElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initSectionsScroller = () => {
@@ -10295,17 +10080,8 @@
     #sectionsScroller
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initSectionsScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.navbarAndFriendsFinder,
-        elementsProcessor: this.navbarAndFriendsElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initSectionsScroller = () => {
@@ -10636,17 +10412,8 @@
     #lastScroller
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initCollectionsScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.navbarAndFriendsFinder,
-        elementsProcessor: this.navbarAndFriendsElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initCollectionsScroller = () => {
@@ -10981,7 +10748,7 @@
 
     #initScrollers = () => {
       this.#initEntriesScrollerConfigs();
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initSectionsScroller();
     }
 
@@ -11028,15 +10795,6 @@
           ],
         }
       );
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.navbarAndFriendsFinder,
-        elementsProcessor: this.navbarAndFriendsElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initEntriesScroller = () => {
@@ -11402,18 +11160,9 @@
       ' [data-testid="lazy-column"]';
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initPaginatorScroller();
       this.#initResultsScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.#scrollerElementsProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initPaginatorScroller = () => {
@@ -11469,67 +11218,6 @@
         .on('changed', this.#onResultsChanged);
 
       this.#lastScroller = this.#resultsScroller;
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = async () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const elements = new Map();
-      elements.set(
-        'results-container',
-        await NH.web.waitForSelector(this.#resultsScrollerContainerSelector)
-      );
-
-      this.logger.leaving(me, elements);
-      return elements;
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~ElementsProcessor}
-     * @param {NexusHoratio.web.StyleService~ElementMap} elements - Elements
-     * to examine.
-     * @returns {NexusHoratio.web.StyleService~StyleProperties} Style
-     * properties for to contribute.
-     */
-    #scrollerElementsProcessor = (elements) => {
-      const me = this.#scrollerElementsProcessor.name;
-      this.logger.entered(me, elements);
-
-      const tops = [];
-      const properties = new Map();
-
-      // XXX: No idea this this fudge factor is needed.
-      tops.push('1px');
-
-      for (const [key, value] of elements.entries()) {
-        switch (key) {
-          case 'results-container':
-            if (value) {
-              tops.push(getComputedStyle(value).paddingTop);
-            }
-            break;
-          default:
-            NH.base.issues.post(
-              this.name, me, 'Unsupported element key:', key
-            );
-        }
-      }
-
-      if (tops.length) {
-        const plus = tops.join(' + ');
-        properties.set('scroll-margin-top', `calc(${plus})`);
-      }
-
-      this.logger.leaving(me, properties);
-      return properties;
     }
 
     /**

@@ -607,6 +607,7 @@ initJobsScroller
 initMain
 initMessageScroller
 initModeToUidHelpers
+initNavbarAndFriendsStyleService
 initNotificationScroller
 initPaginationScroller
 initPaginatorScroller
@@ -1479,7 +1480,6 @@ testSaveRestoreConfigsTopLevel
 TestScoresTopLevel
 testScrollerClassName
 TestSelectorEmptyString
-testSelectorNeedsBase
 testSelectorsNeedsBase
 testSeparatorsOnly
 testService
