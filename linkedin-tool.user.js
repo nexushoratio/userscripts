@@ -128,6 +128,87 @@
 
   const log = new NH.base.Logger('Default');
 
+  /** A fluent wrapper around `document.createElement()` .*/
+  class F {
+
+    /**
+     * @param {string} localName - The type of element to be created.
+     */
+    constructor(localName) {
+      this.#localName = localName;
+    }
+
+    /**
+     * A builder for F.
+     *
+     * @param {string} localName - The type of element to be created.
+     * @returns {F}.
+     */
+    static b(localName) {
+      return new F(localName);
+    }
+
+    /**
+     * Wraps append().
+     *
+     * @param {...(F|Element|string)} tokens - Items to append to the element.
+     * @returns {F} This instance, for chaining.
+     */
+    append(...items) {
+      this.#appended.push(...items);
+      return this;
+    }
+
+    /**
+     * Wraps setAttribute().
+     *
+     * @param {string} qualifiedName - The qualified name of the attribute.
+     * @param {string} value - The value to assign to the attribute.
+     * @returns {F} This instance, for chaining.
+     */
+    attrSet(qualifiedName, value) {
+      this.#attributes.push([qualifiedName, value]);
+      return this;
+    }
+
+    /**
+     * Wraps classList.add().
+     *
+     * @param {...string} tokens - Tokens to add to the classList.
+     * @returns {F} This instance, for chaining.
+     */
+    classAdd(...tokens) {
+      this.#classList.push(...tokens);
+      return this;
+    }
+
+    /**
+     * @returns {Element} - A new element.
+     */
+    build() {
+      const el = document.createElement(this.#localName);
+      if (this.#classList.length) {
+        el.classList.add(...this.#classList);
+      }
+      for (const [attr, value] of this.#attributes) {
+        el.setAttribute(attr, value);
+      }
+      for (const item of this.#appended) {
+        const resolved = item instanceof F
+          ? item.build()
+          : item;
+        el.append(resolved);
+      }
+      return el;
+    }
+
+    #appended = [];
+    #attributes = [];
+    #classList = [];
+    #localName
+
+  }
+
   /** Encapsulate a GitHub (or similar) issue. */
   class GitHubIssue {
 

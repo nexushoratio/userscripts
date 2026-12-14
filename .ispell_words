@@ -94,6 +94,7 @@ attributeFilter
 attributeName
 attributesHandler
 attrs
+attrSet
 attrText
 autoActivate
 badCmp
@@ -160,6 +161,7 @@ childNodes
 ckey
 ckeyIdentifier
 cksum
+classAdd
 classCalls
 classCleanups
 classHidden
@@ -240,7 +242,6 @@ createMenuItemStyle
 createPanel
 CreatorDashboardPerformance
 css
-cssClass
 cssClassName
 cta
 ctor
@@ -720,6 +721,7 @@ loadMoreSections
 loadOptions
 localeCompare
 localhost
+localName
 localResult
 loggerArrays
 LoggerConfigs
@@ -892,7 +894,6 @@ oldestAllowedDate
 oldItems
 oldUrl
 oldValue
-omment
 onActivate
 onActivateUnsupportedPageCheck
 onActivateWatch
@@ -1043,6 +1044,7 @@ PublicationTopLevelSection
 pushd
 px
 qqq
+qualifiedName
 querySelector
 querySelectorAll
 randomUUID
