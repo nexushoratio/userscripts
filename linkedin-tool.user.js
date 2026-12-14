@@ -2479,13 +2479,20 @@
      * @returns {external:Element} For the info widget name header.
      */
     #infoName = (dismissId) => {
-      const nameElement = document.createElement('div');
-      nameElement.classList.add('lit-justify');
-      const title = `<b>${APP_LONG}</b> - v${GM.info.script.version}`;
-      const dismiss = `<button id=${dismissId}>X</button>`;
-      nameElement.innerHTML = `<span>${title}</span><span>${dismiss}</span>`;
-
-      return nameElement;
+      const el = F.b('div')
+        .classAdd('lit-justify', 'bob')
+        .append(
+          F.b('span')
+            .append(F.b('b')
+              .append(APP_LONG), ' - v',
+            GM.info.script.version),
+          F.b('span')
+            .append(F.b('button')
+              .attrSet('id', dismissId)
+              .append('X'))
+        )
+        .build();
+      return el;
     }
 
     /**
