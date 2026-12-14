@@ -149,7 +149,6 @@ ccc
 cdn
 centerOfElement
 CertificationTopLevel
-chameleonResultUrn
 checkAssertionCounts
 checkForNews
 checkingPartialOrder
@@ -1514,6 +1513,7 @@ testTwo
 testUid
 testUnknown
 testUpdateGroupByString
+testValidateDestroyed
 testValidateSelector
 testValidUidCallback
 testValueOf
