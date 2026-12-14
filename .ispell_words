@@ -794,7 +794,6 @@ mutex
 myName
 mynetwork
 MyNetwork
-nameElement
 NaN
 navbar
 navbarAndFriends
@@ -1638,6 +1637,7 @@ validateConfig
 validateHow
 validateInstance
 validateSelector
+validateState
 validateWhat
 valueChangeListener
 valueOf
