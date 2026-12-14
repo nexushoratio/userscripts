@@ -1634,6 +1634,7 @@ userscript
 UserScript
 userscripts
 uuId
+validateConfig
 validateHow
 validateInstance
 validateSelector
