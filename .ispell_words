@@ -422,6 +422,7 @@ eventType
 EventType
 eventTypes
 eventUrn
+EventView
 evt
 ExperienceTopLevelSection
 extractTestMethods
@@ -661,6 +662,7 @@ JobsHomeModuleTabbed
 jobsScroller
 JobsView
 JobTracker
+JobView
 jsdelivr
 jsdoc
 JSDoc

@@ -6880,11 +6880,11 @@
   }
 
   /**
-   * Class for handling the direct Jobs view.
+   * Class for handling views a specific job.
    *
    * @extends module:linkedin-tool~Page
    */
-  class JobsView extends Page {
+  class JobView extends Page {
 
     /**
      * @param {NexusHoratio.spa.SPA} spa - SPA instance that manages this
@@ -10800,11 +10800,11 @@
   }
 
   /**
-   * Class for handling the Single Event pages.
+   * Class for handling views a specific event.
    *
    * @extends module:linkedin-tool~Page
    */
-  class SingleEvent extends Page {
+  class EventView extends Page {
 
     /**
      * @param {NexusHoratio.spa.SPA} spa - SPA instance that manages this
@@ -11785,7 +11785,7 @@
   spa.register(ManageEvents);
   spa.register(Jobs);
   spa.register(JobsCollections);
-  spa.register(JobsView);
+  spa.register(JobView);
   spa.register(JobTracker);
   spa.register(Messaging);
   spa.register(Notifications);
@@ -11794,7 +11794,7 @@
   spa.register(AnalyticsSearchAppearances);
   spa.register(AnalyticsCreatorContent);
   spa.register(Events);
-  spa.register(SingleEvent);
+  spa.register(EventView);
   spa.register(SearchResultsPeople);
   spa.register(PagesToDo);
 
