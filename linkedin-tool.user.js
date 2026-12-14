@@ -10192,10 +10192,7 @@
   }
 
   /**
-   * Class for handling the Search Appearances page.
-   *
-   * @todo [(#262)](https://github.com/nexushoratio/userscripts/issues/262)
-   * Support **Content analytics** Page
+   * Class for handling the Content analytics page.
    *
    * @extends module:linkedin-tool~Page
    */
@@ -10218,7 +10215,6 @@
 
       this.addService(VMKeyboardService)
         .setShortName(this.name)
-        .setNote('(WIP)')
         .addInstance(this);
 
       this.#initScrollers();
