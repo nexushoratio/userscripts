@@ -317,7 +317,11 @@
       '`LinkedIn.CONSTANTS`: Fix up and migrate users',
       '2026-11-08'
     ),
-    ish('456', '*Tampermonkey*: Does not work well', '2026-11-12'),
+    ish(
+      '456',
+      'Most userscript managers do not work out of the box',
+      '2026-12-12'
+    ),
     ish(
       '452',
       '**Profile**: Try out the `click`/`clicked` scroller events',
@@ -348,7 +352,7 @@
     ish('473', 'Some global navigation is not working', '2026-12-06'),
     ish('474', '**Events**: Secondary scroller it not working', '2026-12-10'),
     ish('476', '**Manage Events** is now Style-2', '2026-12-11'),
-    ish('477', '**Specific Event** is now Style-2', '2026-12-11'),
+    ish('477', '**Event View** is now Style-2', '2026-12-11'),
     ish(
       '478',
       '**Events**: Unable to navigate through *Your events*',
@@ -363,6 +367,31 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-14',
+      issues: ['471'],
+      subject: 'Migrate most `StyleService` users to `navbarAndFriends*`',
+    },
+    {
+      date: '2026-12-14',
+      issues: [''],
+      subject: 'Rename a couple of page classes for consistency',
+    },
+    {
+      date: '2026-12-14',
+      issues: ['262'],
+      subject: 'Mark support as complete',
+    },
+    {
+      date: '2026-12-14',
+      issues: ['456'],
+      subject: 'Migrate the info header from strings to the new fluent API',
+    },
+    {
+      date: '2026-12-14',
+      issues: ['456'],
+      subject: 'Create a simple fluent API for wrapping `createElement()`',
+    },
     {
       date: '2026-12-13',
       issues: ['479'],
@@ -801,21 +830,6 @@
       date: '2026-11-15',
       issues: ['444'],
       subject: 'Update Style-2.1 selectors',
-    },
-    {
-      date: '2026-11-14',
-      issues: ['260'],
-      subject: 'When navigating to the tablist, focus on selected item',
-    },
-    {
-      date: '2026-11-14',
-      issues: ['455', '456'],
-      subject: 'Update to latest `nav/userscript` and `nav/widget`',
-    },
-    {
-      date: '2026-11-14',
-      issues: ['449'],
-      subject: 'Migrate a couple of pages to `selectorIsPrimaryContent`',
     },
   ];
 
