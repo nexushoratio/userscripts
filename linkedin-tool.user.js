@@ -10005,7 +10005,7 @@
 
     prevSection = new Shortcut(
       'k',
-      'Prev section',
+      'Previous section',
       () => {
         this.#cautiousSectionsMove('prev');
       }
