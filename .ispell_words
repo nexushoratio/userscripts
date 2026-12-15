@@ -664,7 +664,6 @@ JobsHomeATFModule
 JobsHomeFeedModuleListCollection
 JobsHomeModuleTabbed
 jobsScroller
-JobsView
 JobTracker
 JobView
 jsdelivr
@@ -845,10 +844,12 @@ nextEntry
 nextEvent
 nextIndividual
 nextInvite
+nextItem
 nextJob
 nextJobPlus
 nextLabel
 nextMessage
+nextNestedItem
 nextNode
 nextNotification
 nextNotificationPlus
@@ -1028,10 +1029,12 @@ prevEntry
 prevEvent
 prevIndividual
 prevInvite
+prevItem
 prevJob
 prevJobPlus
 prevLabel
 prevMessage
+prevNestedItem
 prevNotification
 prevNotificationPlus
 prevPost
@@ -1264,6 +1267,7 @@ StyleProperties
 StyleService
 subItem
 SuggestedForYou
+SuggestionsForYouFollowPage
 supportURL
 svg
 svgParent
@@ -1332,7 +1336,6 @@ testBadRowClasses
 testBaseInvalidSelectors
 testBaseIsElement
 testBaseNeedsSelectors
-testBaseWithSelectorIsFine
 testBaseWithSelectorsIsFine
 testBasic
 testBasicMath

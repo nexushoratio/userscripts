@@ -11276,6 +11276,101 @@
   }
 
   /**
+   * Class for handling Suggestions for you: Follow Page.
+   *
+   * @todo [(#261)](https://github.com/nexushoratio/userscripts/issues/261)
+   * Support **Follow Page** Page
+   *
+   * @extends module:linkedin-tool~Page
+   */
+  class SuggestionsForYouFollowPage extends Page {
+
+    /**
+     * @param {NexusHoratio.spa.SPA} spa - SPA instance that manages this
+     * {@link module:linkedin-tool~Page Page}.
+     */
+    constructor(spa) {
+      super({
+        spa: spa,
+        name: 'Suggestions for you: Follow Page',
+        pathname: '/suggested-for-you/follow-page/',
+        readySelector: LinkedIn.pageReadySelector,
+      });
+
+      this.addService(LinkedInStyleService)
+        .addStyles(LinkedIn.Style.ONE);
+
+      this.addService(VMKeyboardService)
+        .setShortName(this.name)
+        .setNote('(WIP)')
+        .addInstance(this);
+
+      this.#initScrollers();
+    }
+
+    nextItem = new Shortcut(
+      'j',
+      'Next item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    prevItem = new Shortcut(
+      'k',
+      'Previous item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    nextNestedItem = new Shortcut(
+      'n',
+      'Next nested item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    prevNestedItem = new Shortcut(
+      'p',
+      'Previous nested item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    firstItem = new Shortcut(
+      '<',
+      'Go to first item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    lastItem = new Shortcut(
+      '>',
+      'Go to last item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    focusBrowser = new Shortcut(
+      'f',
+      'Change browser focus to current item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    #initScrollers = () => {
+      this.logger.log('WIP');
+    }
+
+  }
+
+  /**
    * Class for tracking pages to support.
    *
    * @extends module:linkedin-tool~Page
@@ -11294,12 +11389,6 @@
          * Support **Verify** page
          */
         '/verify/',
-
-        /**
-         * @todo [(#261)](https://github.com/nexushoratio/userscripts/issues/261)
-         * Support **Follow Page** Page
-         */
-        '/suggested-for-you/follow-page/',
 
         /**
          * @todo [(#263)](https://github.com/nexushoratio/userscripts/issues/263)
@@ -11459,6 +11548,7 @@
   spa.register(Events);
   spa.register(EventView);
   spa.register(SearchResultsPeople);
+  spa.register(SuggestionsForYouFollowPage);
   spa.register(PagesToDo);
 
   // Registering Global last ensures we check for an unsupported page at least
