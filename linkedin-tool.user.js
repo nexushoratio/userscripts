@@ -66,6 +66,20 @@
   }
 
   /**
+   * @todo [(#456)](https://github.com/nexushoratio/userscripts/issues/456)
+   * Get rid of this nasty hack.
+   *
+   * @param {string} s - HTML to make trusted.
+   * @returns {TrustedHTML} The passed through HTML.
+   */
+  function badPolicy(s) {
+    const policy = trustedTypes.createPolicy(
+      'goog#html', {createHTML: x => x}
+    );
+    return s ? policy.createHTML(s) : s;
+  }
+
+  /**
    * Load options from storage.
    *
    * @todo Over engineer this into having a schema that could be used for
@@ -1127,7 +1141,7 @@
       if (content instanceof Element) {
         panel.append(content);
       } else {
-        panel.innerHTML = content;
+        panel.innerHTML = badPolicy(content);
       }
 
       this.#log.leaving(me, panel);
@@ -3065,7 +3079,8 @@
         .querySelector(LinkedIn.selectorIsNavbarProfileItem)
         ?.cloneNode(true);
       if (item) {
-        item.innerHTML = this.#navbar?.querySelector('li')?.innerHTML;
+        item.innerHTML = badPolicy(this.#navbar
+          ?.querySelector('li')?.innerHTML);
       }
 
       // The page may not have settled down yet, so check each bit carefully.
@@ -3074,7 +3089,7 @@
         const svg = button.querySelector('svg');
         if (svg) {
           const svgParent = svg.parentElement;
-          svg.outerHTML = LinkedIn.#icon;
+          svg.outerHTML = badPolicy(LinkedIn.#icon);
 
           button.querySelector('svg + span')
             ?.remove();

@@ -103,6 +103,7 @@ badgeErrorStyle
 badgeNewsResultsStyle
 badgeNewsStyle
 badKlasses
+badPolicy
 BarTestCase
 BaseAndContainerItems
 BaseClassCleanupTestCase
@@ -234,11 +235,13 @@ countAsserts
 CourseTopLevelSection
 cpio
 createElement
+createHTML
 createInfoWidget
 createInput
 createLabel
 createMenuItemStyle
 createPanel
+createPolicy
 CreatorDashboardPerformance
 css
 cssClassName
@@ -1128,7 +1131,6 @@ scriptMetaStr
 scrollBy
 scroller
 scrollerClassName
-scrollerElementsProcessor
 scrollerFinder
 scrollerId
 scrollerPrimaryClassName
@@ -1224,7 +1226,6 @@ SimpleCamelCase
 SimpleFunction
 simpleParseWords
 SimpleParseWordsTestCase
-SingleEvent
 snapToTop
 sourceforge
 spaInstance
@@ -1479,7 +1480,6 @@ testSaveRestoreConfigsGroups
 testSaveRestoreConfigsTopLevel
 TestScoresTopLevel
 testScrollerClassName
-TestSelectorEmptyString
 testSelectorsNeedsBase
 testSeparatorsOnly
 testService
@@ -1563,6 +1563,8 @@ toString
 toUpperCase
 tpe
 transitionend
+TrustedHTML
+trustedTypes
 tsort
 twoBack
 twoPanel
@@ -1637,7 +1639,6 @@ userscripts
 uuId
 validateConfig
 validateHow
-validateInstance
 validateSelector
 validateState
 validateWhat
