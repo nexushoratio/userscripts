@@ -3734,13 +3734,16 @@
       this.logger.entered(me, this.spa.details.pageStyle);
 
       const elements = new Map();
+
       let content = document.querySelector(LinkedIn.selectorIsPrimaryContent)
         ?.parentElement;
       if (this.spa.details.pageStyle === LinkedIn.Style.TWO) {
         content = content?.parentElement;
       }
+
       elements.set('content', content);
       elements.set('navbar', this.spa.details.navbar);
+      elements.set('toolbar', document.querySelector('[role="toolbar"]'));
 
       this.logger.leaving(me, elements);
       return elements;
@@ -3772,6 +3775,11 @@
         switch (key) {
           case 'navbar':
             if (value && this.spa.details.pageStyle === LinkedIn.Style.ONE) {
+              tops.push(`${value.offsetHeight}px`);
+            }
+            break;
+          case 'toolbar':
+            if (value) {
               tops.push(`${value.offsetHeight}px`);
             }
             break;
