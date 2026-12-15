@@ -10691,12 +10691,11 @@
 
     showMore = new Shortcut(
       'm',
-      'Show more of current item, perhaps with toggling' +
-        ' (not Networking lists)',
+      'Show more of current item (perhaps with toggling)',
       () => {
         const el = this.#lastScroller.item;
         NH.web.clickElement(
-          el, ['a[class*="lt-line-clamp"]', 'button.see-more']
+          el, ['[data-testid="expandable-text-button"]']
         );
       }
     );
