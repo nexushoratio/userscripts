@@ -6931,17 +6931,8 @@
     #lastScroller
 
     #initScrollers = () => {
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initCardsScroller();
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.elementsHeightProcessor,
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initCardsScroller = () => {
@@ -7002,24 +6993,6 @@
       this.#entryScroller.dispatcher
         .on('changed', this.#onEntryChanged)
         .on('out-of-range', this.#returnToCard);
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const elements = new Map();
-
-      elements.set('toolbar', document.querySelector('[role="toolbar"]'));
-
-      this.logger.leaving(me, elements);
-      return elements;
     }
 
     /**
