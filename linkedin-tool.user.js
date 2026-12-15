@@ -8056,8 +8056,12 @@
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
         pathname: RegExp('^/in/.*', 'u'),
-        // This is the down arrow in the footer "Select language" dropdown.
-        readySelector: 'select ~ svg[id^="caret-down"]',
+        readySelector: [
+          // This is the down arrow in the footer "Select language" dropdown.
+          'select ~ svg[id^="caret-down"]',
+          // The toolbar can be slow as well.
+          '[role="toolbar"]',
+        ].join(','),
         readySelectorTimeout: 5000,
       });
 
@@ -8536,7 +8540,7 @@
     #initScrollers = () => {
       this.#initModeToUidHelpers();
       this.#initEntryScrollerConfigs();
-      this.#initScrollerStyleService();
+      this.initNavbarAndFriendsStyleService();
       this.#initSectionScroller();
     }
 
@@ -8592,16 +8596,6 @@
         .map(x => `:not(${x.href})`)
         .toArray())
         .join('');
-    }
-
-    #initScrollerStyleService = () => {
-      const styleConfig = {
-        className: this.scrollerClassName,
-        finder: this.#scrollerFinder,
-        elementsProcessor: this.elementsHeightProcessor,
-        events: ['transitionend'],
-      };
-      this.addService(NH.web.StyleService, styleConfig);
     }
 
     #initSectionScroller = () => {
@@ -9213,30 +9207,6 @@
 
       this.logger.leaving(me, mode, uid);
       return [mode, uid];
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.web.StyleService~Finder}
-     * @returns {NexusHoratio.web.StyleService~ElementMap} Elements to
-     * monitor.
-     */
-    #scrollerFinder = async () => {
-      const me = this.#scrollerFinder.name;
-      this.logger.entered(me);
-
-      const timeout = 4000;
-      const elements = new Map();
-      try {
-        elements.set(
-          'toolbar', await NH.web.waitForSelector('[role="toolbar"]', timeout)
-        );
-      } catch (e) {
-        NH.base.issues.post(`${this.name}.${me}: toolbar`, e);
-      }
-
-      this.logger.leaving(me, elements);
-      return elements;
     }
 
     /**
