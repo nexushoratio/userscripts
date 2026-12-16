@@ -153,20 +153,21 @@
     }
 
     /**
-     * A builder for F.
+     * A builder for {@link module:linkedin-tool~F F}.
      *
      * @param {string} localName - The type of element to be created.
-     * @returns {F}.
+     * @returns {module:linkedin-tool~F}.
      */
     static b(localName) {
       return new F(localName);
     }
 
     /**
-     * Wraps append().
+     * Wraps `Element.append()`.
      *
-     * @param {...(F|Element|string)} tokens - Items to append to the element.
-     * @returns {F} This instance, for chaining.
+     * @param {...(module:linkedin-tool~F|external:Element|string)} tokens -
+     * Items to append to the element.
+     * @returns {module:linkedin-tool~F} This instance, for chaining.
      */
     append(...items) {
       this.#appended.push(...items);
@@ -174,11 +175,11 @@
     }
 
     /**
-     * Wraps setAttribute().
+     * Wraps `Element.setAttribute()`.
      *
      * @param {string} qualifiedName - The qualified name of the attribute.
      * @param {string} value - The value to assign to the attribute.
-     * @returns {F} This instance, for chaining.
+     * @returns {module:linkedin-tool~F} This instance, for chaining.
      */
     attrSet(qualifiedName, value) {
       this.#attributes.push([qualifiedName, value]);
@@ -186,10 +187,10 @@
     }
 
     /**
-     * Wraps classList.add().
+     * Wraps `Element.classList.add()`.
      *
      * @param {...string} tokens - Tokens to add to the classList.
-     * @returns {F} This instance, for chaining.
+     * @returns {module:linkedin-tool~F} This instance, for chaining.
      */
     classAdd(...tokens) {
       this.#classList.push(...tokens);
@@ -197,7 +198,7 @@
     }
 
     /**
-     * @returns {Element} - A new element.
+     * @returns {external:Element} - A new element.
      */
     build() {
       const el = document.createElement(this.#localName);
