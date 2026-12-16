@@ -153,10 +153,10 @@
     }
 
     /**
-     * A builder for {@link module:linkedin-tool.F F}.
+     * A builder for {@link module:linkedin-tool~F F}.
      *
      * @param {string} localName - The type of element to be created.
-     * @returns {module:linkedin-tool.F}.
+     * @returns {module:linkedin-tool~F}.
      */
     static b(localName) {
       return new F(localName);
@@ -165,9 +165,9 @@
     /**
      * Wraps `Element.append()`.
      *
-     * @param {...(module:linkedin-tool.F|external:Element|string)} tokens -
+     * @param {...(module:linkedin-tool~F|external:Element|string)} tokens -
      * Items to append to the element.
-     * @returns {module:linkedin-tool.F} This instance, for chaining.
+     * @returns {module:linkedin-tool~F} This instance, for chaining.
      */
     append(...items) {
       this.#appended.push(...items);
