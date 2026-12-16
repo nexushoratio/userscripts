@@ -318,11 +318,6 @@
     ish('440', 'Support **Resumes and application data** page', '2026-11-27'),
     ish('443', 'Support **Manage events** page', '2026-12-01'),
     ish('445', '**Profile**: *Dashboard* section is skipped', '2026-11-04'),
-    ish(
-      '444',
-      '**Search Results People**: finder and aside do not work',
-      '2026-11-04'
-    ),
     ish('446', 'Support **Creator Dashboard: Content** page', '2026-12-05'),
     ish('447', 'Support **Creator: Monetization** page', '2026-12-05'),
     ish('448', 'Support **Analytics: Audience** page', '2026-12-08'),
@@ -340,11 +335,6 @@
       '452',
       '**Profile**: Try out the `click`/`clicked` scroller events',
       '2026-12-12'
-    ),
-    ish(
-      '455',
-      '`Widget`: Event order does not always make sense',
-      '2026-11-14'
     ),
     ish('460', 'Support **Events Admin** page', '2026-11-18'),
     ish(
@@ -378,9 +368,60 @@
       '`navbarAndFriends`: Make work with Style-2 pages',
       '2026-12-13'
     ),
+    ish('261', 'Support **Follow Page** Page', '2026-12-15'),
+    ish(
+      '475',
+      '`Scroller`: sometimes "works" without being activated',
+      '2026-12-15'
+    ),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-15',
+      issues: ['261'],
+      subject: 'Initial support for **Follow Page**',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['262'],
+      subject: 'Spell out *Previous*',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['475'],
+      subject: 'Update to latest `lib/nav` to grab validation refactor',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['471'],
+      subject: 'Migrate **Profile** to using `navbarAndFriends*`',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['471'],
+      subject: 'Migrate **JobView** to using `navbarAndFriends*`',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['471'],
+      subject: 'Include dropdown toolbars in the computation',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['436'],
+      subject: 'Retire old portion of the **Profile** `readySelector`',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['456'],
+      subject: 'Create a nasty work around for using strings as HTML',
+    },
+    {
+      date: '2026-12-15',
+      issues: ['477'],
+      subject: 'Update `... more` selector',
+    },
     {
       date: '2026-12-14',
       issues: ['471'],
@@ -796,54 +837,6 @@
       date: '2026-11-17',
       issues: ['449'],
       subject: 'Migrate `focusOnAside()` to `LinkedIn.selectorIsAside`',
-    },
-    {
-      date: '2026-11-16',
-      issues: ['455'],
-      subject: 'Update to latest `lib/widget`',
-    },
-    {
-      date: '2026-11-16',
-      issues: ['260'],
-      subject: 'Implement *View connections*',
-    },
-    {
-      date: '2026-11-16',
-      issues: ['449'],
-      subject: 'Create `:is(...)` variant for the common aside' +
-        ' (right hand column)',
-    },
-    {
-      date: '2026-11-16',
-      issues: ['449'],
-      subject: 'Normalize spelling of some properties',
-    },
-    {
-      date: '2026-11-15',
-      issues: ['260'],
-      subject: 'Add placeholder shortcuts for upcoming features',
-    },
-    {
-      date: '2026-11-15',
-      issues: ['260'],
-      subject: 'Support <kbd><kbd>=</kbd></kbd> shortcut to open the' +
-        ' item menu',
-    },
-    {
-      date: '2026-11-15',
-      issues: ['449'],
-      subject: 'Retire `primaryContentSelector` and rename intermediates',
-    },
-    {
-      date: '2026-11-15',
-      issues: ['449'],
-      subject: 'Migrate **Search Results: People** to' +
-        ' `selectorIsPrimaryContent`',
-    },
-    {
-      date: '2026-11-15',
-      issues: ['444'],
-      subject: 'Update Style-2.1 selectors',
     },
   ];
 
