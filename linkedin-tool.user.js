@@ -10825,10 +10825,11 @@
      * @param {external:Element} element - Element to examine.
      * @returns {string} A value unique to this element.
      */
-    #uniqueSectionIdentifier = (scroller, element) => {
+    #uniqueSectionIdentifier = (scroller, element) => {  // eslint-disable-line max-statements
       const me = this.#uniqueSectionIdentifier.name;
       this.logger.entered(me, element);
 
+      let mode = '';
       let content = '';
       const hintTopcard = this.#container.querySelector(this.#selectorTopcard)
         .isSameNode(element);
@@ -10841,9 +10842,11 @@
       if (h2) {
         // Subject to translation.
         content = h2;
+        mode = 'h2';
       }
       if (h2 && hintPerson) {
         content = 'live-speaker-list';
+        mode = '';
       }
       if (hintEvent) {
         content = 'event-post';
@@ -10852,10 +10855,12 @@
         content = 'top-card';
       }
       if (!content) {
-        content = [
-          'default',
-          scroller.defaultUid(element),
-        ].join('-');
+        content = scroller.defaultUid(element);
+        mode = 'default';
+      }
+
+      if (mode) {
+        content = [mode, content].join('-');
       }
 
       this.logger.leaving(me, content);
