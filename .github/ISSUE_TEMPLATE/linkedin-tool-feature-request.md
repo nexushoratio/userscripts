@@ -4,7 +4,7 @@ about: Suggest an idea for the LinkedIn Tool
 title: ''
 labels: linkedin-tool
 type: feature
-assignees: ''
+assignees: nexushoratio
 
 ---
 
