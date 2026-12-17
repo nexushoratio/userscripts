@@ -5097,13 +5097,8 @@
      * Resets the comments {@link NexusHoratio.nav.Scroller Scroller}.
      */
     #onPostChanged = () => {
-      const me = this.#onPostChanged.name;
-      this.logger.entered(me, this.posts.item);
-
       this.#resetComments();
       this.#lastScroller = this.posts;
-
-      this.logger.leaving(me);
     }
 
     /**
@@ -5448,13 +5443,8 @@
     }
 
     #onCollectionChanged = () => {
-      const me = this.#onCollectionChanged.name;
-      this.logger.entered(me);
-
       this.#resetIndividuals();
       this.#lastScroller = this.collections;
-
-      this.logger.leaving(me, this.collections.item);
     }
 
     #resetIndividuals = () => {
@@ -6165,13 +6155,8 @@
      * @method
      */
     #onSectionChanged = () => {
-      const me = this.#onSectionChanged.name;
-      this.logger.entered(me);
-
       this.#resetJobs();
       this.#lastScroller = this.sections;
-
-      this.logger.leaving(me);
     }
 
     /**
@@ -6725,14 +6710,9 @@
     }
 
     #onCardsChanged = () => {
-      const me = this.#onCardsChanged.name;
-      this.logger.entered(me, this.cards.item);
-
       NH.web.clickElement(this.cards.item, ['div[data-job-id]']);
       this.details.first();
       this.#lastScroller = this.cards;
-
-      this.logger.leaving(me);
     }
 
     #onPaginationActivated = async () => {
