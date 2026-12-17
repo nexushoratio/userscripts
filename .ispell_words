@@ -615,6 +615,7 @@ initNotificationScroller
 initPaginationScroller
 initPaginatorScroller
 initPostScroller
+initPrimaryScroller
 initResultsScroller
 initScrollers
 initScrollerStyleService
@@ -946,6 +947,7 @@ onPaginatorActivated
 onPaginatorChanged
 onPostActivated
 onPostChanged
+onPrimaryChanged
 onResultsChanged
 onScrollerHandler
 onSectionChanged
@@ -1043,8 +1045,8 @@ prevResult
 prevResultsPage
 prevSection
 prevTab
-primaryContentSelector
 primaryNavSelector
+primaryScroller
 profileCards
 ProfilePostConnectDrawer
 PublicationTopLevelSection
@@ -1134,7 +1136,6 @@ scriptMetaStr
 scrollBy
 scroller
 scrollerClassName
-scrollerFinder
 scrollerId
 scrollerPrimaryClassName
 scrollers
@@ -1616,6 +1617,7 @@ uniqueNotificationIdentifier
 uniquePaginationIdentifier
 uniquePaginatorIdentifier
 uniquePostIdentifier
+uniquePrimaryIdentifier
 uniqueResultsIdentifier
 uniqueSectionIdentifier
 uniqueSectionsIdentifier

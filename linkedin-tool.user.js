@@ -11302,11 +11302,16 @@
       this.#initScrollers();
     }
 
+    /** @type {NexusHoratio.nav.Scroller} */
+    get primary() {
+      return this.#primaryScroller;
+    }
+
     nextItem = new Shortcut(
       'j',
       'Next item',
       () => {
-        NH.base.issues.post('WIP');
+        this.primary.next();
       }
     );
 
@@ -11314,7 +11319,7 @@
       'k',
       'Previous item',
       () => {
-        NH.base.issues.post('WIP');
+        this.primary.prev();
       }
     );
 
@@ -11338,7 +11343,7 @@
       '<',
       'Go to first item',
       () => {
-        NH.base.issues.post('WIP');
+        this.#lastScroller.first();
       }
     );
 
@@ -11346,7 +11351,7 @@
       '>',
       'Go to last item',
       () => {
-        NH.base.issues.post('WIP');
+        this.#lastScroller.last();
       }
     );
 
@@ -11354,12 +11359,86 @@
       'f',
       'Change browser focus to current item',
       () => {
-        NH.base.issues.post('WIP');
+        this.#lastScroller.focus();
       }
     );
 
+    #lastScroller
+    #primaryScroller
+
     #initScrollers = () => {
-      this.logger.log('WIP');
+      this.initNavbarAndFriendsStyleService();
+      this.#initPrimaryScroller();
+    }
+
+    #initPrimaryScroller = () => {
+      const what = {
+        name: `${this.name} primary`,
+        containerItems: [
+          {
+            container: LinkedIn.selectorIsPrimaryContent,
+            items: [
+              // First item
+              ':scope > div > div > section',
+              // Rest
+              ':scope > div > div > div > section',
+            ].join(','),
+          },
+        ],
+      };
+
+      const how = {
+        uidCallback: this.#uniquePrimaryIdentifier,
+        classes: [
+          LinkedIn.scrollerPrimaryClassName,
+          this.scrollerClassName,
+        ],
+        snapToTop: true,
+      };
+
+      this.#primaryScroller = new NH.nav.Scroller(what, how);
+      this.addService(NH.nav.ScrollerService)
+        .setScroller(this.#primaryScroller);
+      this.#primaryScroller.dispatcher
+        .on('changed', this.#onPrimaryChanged)
+        .on('out-of-range', this.spa.details.focusOnAside);
+    }
+
+    /**
+     * @method
+     * @implements {NexusHoratio.nav.Scroller~uidCallback}
+     * @param {NexusHoratio.nav.Scroller} scroller - The calling {@link
+     * NexusHoratio.nav.Scroller Scroller} instance.
+     * @param {external:Element} element - Element to examine.
+     * @returns {string} A value unique to this element.
+     */
+    #uniquePrimaryIdentifier = (scroller, element) => {
+      const me = this.#uniquePrimaryIdentifier.name;
+      this.logger.entered(me, element);
+
+      let content = '';
+      const h1 = LinkedIn.h1(element);
+      const h2 = LinkedIn.h2(element);
+
+      if (h2) {
+        content = h2;
+      }
+      if (h1) {
+        content = h1;
+      }
+      if (!content) {
+        content = [
+          'default',
+          scroller.defaultUid(element),
+        ].join('-');
+      }
+
+      this.logger.leaving(me, content);
+      return content;
+    }
+
+    #onPrimaryChanged = () => {
+      this.#lastScroller = this.primary;
     }
 
   }
