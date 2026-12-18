@@ -3677,40 +3677,6 @@
     }
 
     /**
-     * A useful processor for many LIT pages.
-     *
-     * It just sums up height of the matched elements to set a top margin.
-     *
-     * @method
-     * @implements {NexusHoratio.web.StyleService~ElementsProcessor}
-     * @param {NexusHoratio.web.StyleService~ElementMap} elements - Elements
-     * to examine.
-     * @returns {NexusHoratio.web.StyleService~StyleProperties} Style
-     * properties for to contribute.
-     */
-    elementsHeightProcessor = (elements) => {
-      const me = this.elementsHeightProcessor.name;
-      this.logger.entered(me, elements);
-
-      let height = 0;
-      const properties = new Map();
-
-      for (const value of elements.values()) {
-        if (value) {
-          const header = getComputedStyle(value);
-          if (header.visibility === 'visible') {
-            height += value.offsetHeight;
-          }
-        }
-      }
-
-      properties.set('scroll-margin-top', `${height}px`);
-
-      this.logger.leaving(me, properties);
-      return properties;
-    }
-
-    /**
      * A useful finder for many LIT pages.
      *
      * It finds the navbar and buffer for the content just below it.  This is
