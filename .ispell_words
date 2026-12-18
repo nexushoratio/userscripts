@@ -1518,8 +1518,14 @@ testTwo
 testUid
 testUnknown
 testUpdateGroupByString
+testValidateActivateDeactive
+testValidateDeactivateBeforeActivate
 testValidateDestroyed
+testValidateDestroyInactive
+testValidateReactivate
 testValidateSelector
+testValidateUseAfterActivate
+testValidateUseBeforeActivate
 testValidUidCallback
 testValueOf
 testVerify
