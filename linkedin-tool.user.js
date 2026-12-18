@@ -294,12 +294,7 @@
       '2026-12-03'
     ),
     ish('408', 'Support **Connections** pages', '2026-12-08'),
-    ish(
-      '414',
-      'The stock navbar was redesigned, breaking many things',
-      '2026-10-11'
-    ),
-    ish('418', 'Support **Manage Event** pages', '2026-11-18'),
+    ish('418', 'Support **Manage Event** pages', '2026-12-18'),
     ish('422', 'Support **Jobs Search Results** page', '2026-11-20'),
     ish(
       '313',
@@ -337,7 +332,7 @@
       '**Profile**: Try out the `click`/`clicked` scroller events',
       '2026-12-12'
     ),
-    ish('460', 'Support **Events Admin** page', '2026-11-18'),
+    ish('460', 'Support **Events Admin** page', '2026-12-18'),
     ish(
       '458',
       'Create common method for clicking a floating portal menu item',
@@ -378,6 +373,31 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-18',
+      issues: ['471'],
+      subject: 'Retire now unused `elementsHeightProcessor()`',
+    },
+    {
+      date: '2026-12-17',
+      issues: ['477'],
+      subject: 'Include how the scroller UID was determined into the result',
+    },
+    {
+      date: '2026-12-17',
+      issues: [''],
+      subject: 'Remove logging from most of the `#on.*Changed` handlers',
+    },
+    {
+      date: '2026-12-17',
+      issues: ['261'],
+      subject: 'Implement the primary scroller',
+    },
+    {
+      date: '2026-12-16',
+      issues: ['456'],
+      subject: 'JSDoc: Fix up types',
+    },
     {
       date: '2026-12-15',
       issues: ['261'],
@@ -787,57 +807,6 @@
       date: '2026-11-19',
       issues: ['449'],
       subject: 'The improved common selector now works on **Events**',
-    },
-    {
-      date: '2026-11-18',
-      issues: ['460'],
-      subject: 'Acknowledge the **Events Admin** page',
-    },
-    {
-      date: '2026-11-18',
-      issues: ['414'],
-      subject: 'Retire erroneous TODO',
-    },
-    {
-      date: '2026-11-18',
-      issues: ['260'],
-      subject: 'Implement the' +
-        ' <kbd><kbd>Y</kbd></kbd>es/<kbd><kbd>N</kbd></kbd>o shortcuts',
-    },
-    {
-      date: '2026-11-18',
-      issues: ['449'],
-      subject: 'Retire `asideSelector`',
-    },
-    {
-      date: '2026-11-18',
-      issues: ['458'],
-      subject: 'Factor out code for opening the menu item',
-    },
-    {
-      date: '2026-11-17',
-      issues: ['260'],
-      subject: 'Support add/edit of notes on jobs',
-    },
-    {
-      date: '2026-11-17',
-      issues: ['414'],
-      subject: 'Remove most TODOs',
-    },
-    {
-      date: '2026-11-17',
-      issues: ['449'],
-      subject: 'Migrate **Messaging** to `pageReadySelector`',
-    },
-    {
-      date: '2026-11-17',
-      issues: ['449'],
-      subject: 'Migrate **Manage Events** to `selectorIsAside`',
-    },
-    {
-      date: '2026-11-17',
-      issues: ['449'],
-      subject: 'Migrate `focusOnAside()` to `LinkedIn.selectorIsAside`',
     },
   ];
 
