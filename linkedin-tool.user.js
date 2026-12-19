@@ -11255,6 +11255,15 @@
       return this.#primaryScroller;
     }
 
+    /** @type {NexusHoratio.nav.Scroller} */
+    get secondary() {
+      if (!this.#secondaryScroller && this.primary.item) {
+        this.#initSecondaryScroller();
+      }
+
+      return this.#secondaryScroller;
+    }
+
     nextItem = new Shortcut(
       'j',
       'Next item',
@@ -11275,7 +11284,7 @@
       'n',
       'Next nested item',
       () => {
-        NH.base.issues.post('WIP');
+        this.secondary?.next();
       }
     );
 
@@ -11283,7 +11292,7 @@
       'p',
       'Previous nested item',
       () => {
-        NH.base.issues.post('WIP');
+        this.secondary?.prev();
       }
     );
 
@@ -11313,6 +11322,7 @@
 
     #lastScroller
     #primaryScroller
+    #secondaryScroller
 
     #initScrollers = () => {
       this.initNavbarAndFriendsStyleService();
@@ -11352,6 +11362,37 @@
         .on('out-of-range', this.spa.details.focusOnAside);
     }
 
+    #initSecondaryScroller = () => {
+      const what = {
+        name: `${this.name} secondary`,
+        base: this.primary.item,
+        selectors: [
+          [
+            // Might be interested in
+            ':scope > main > div',
+            // Recent posts
+            ':scope > div > ul > li > section',
+            ':scope > div > ul > li > div > section',
+          ].join(','),
+        ],
+      };
+
+      const how = {
+        uidCallback: this.#uniqueSecondaryIdentifier,
+        classes: [
+          LinkedIn.scrollerSecondaryClassName,
+          this.scrollerClassName,
+        ],
+        autoActivate: true,
+        snapToTop: false,
+      };
+
+      this.#secondaryScroller = new NH.nav.Scroller(what, how);
+      this.#secondaryScroller.dispatcher
+        .on('changed', this.#onSecondaryChanged)
+        .on('out-of-range', this.#returnToPrimary);
+    }
+
     /**
      * @method
      * @implements {NexusHoratio.nav.Scroller~uidCallback}
@@ -11385,8 +11426,62 @@
       return content;
     }
 
+    /**
+     * @method
+     * @implements {NexusHoratio.nav.Scroller~uidCallback}
+     * @param {NexusHoratio.nav.Scroller} scroller - The calling {@link
+     * NexusHoratio.nav.Scroller Scroller} instance.
+     * @param {external:Element} element - Element to examine.
+     * @returns {string} A value unique to this element.
+     */
+    #uniqueSecondaryIdentifier = (scroller, element) => {
+      const me = this.#uniqueSecondaryIdentifier.name;
+      this.logger.entered(me, element);
+
+      let mode = '';
+      let content = '';
+      const href = element.querySelector('a')?.href;
+      const urn = element.querySelector('[data-urn]')?.dataset.urn;
+      this.logger.log('urn', urn);
+
+      if (href) {
+        mode = 'href';
+        content = new URL(href).pathname;
+      }
+      if (urn) {
+        mode = 'urn';
+        content = urn;
+      }
+      if (!content) {
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+
+      if (mode) {
+        content = [mode, content].join('-');
+      }
+
+      this.logger.leaving(me, content);
+      return content;
+    }
+
     #onPrimaryChanged = () => {
+      this.#resetSecondary();
       this.#lastScroller = this.primary;
+    }
+
+    #resetSecondary = () => {
+      this.#secondaryScroller?.destroy();
+      this.#secondaryScroller = null;
+      this.secondary;
+    }
+
+    #onSecondaryChanged = () => {
+      this.#lastScroller = this.secondary;
+    }
+
+    #returnToPrimary = () => {
+      this.primary.item = this.primary.item;
     }
 
   }

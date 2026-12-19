@@ -73,7 +73,6 @@ ArrowRight
 arrowRightNot
 artdeco
 asdf
-asideSelector
 assembleBadgesStyle
 assertBase
 assertEqual
@@ -619,6 +618,7 @@ initPrimaryScroller
 initResultsScroller
 initScrollers
 initScrollerStyleService
+initSecondaryScroller
 initSectionScroller
 initSectionsScroller
 innerHTML
@@ -950,6 +950,7 @@ onPostChanged
 onPrimaryChanged
 onResultsChanged
 onScrollerHandler
+onSecondaryChanged
 onSectionChanged
 onSectionsActivated
 onSectionsChanged
@@ -1105,6 +1106,7 @@ resetLoggerConfigs
 resetMessages
 resetScroller
 resetScrollers
+resetSecondary
 ResizeAction
 resizeObserver
 ResizeObserver
@@ -1116,6 +1118,7 @@ returnToCard
 returnToCollection
 returnToCollections
 returnToPost
+returnToPrimary
 returnToSection
 returnToSections
 RoCallback
@@ -1154,6 +1157,7 @@ SearchResultsAll
 SearchResultsFilterBar
 SearchResultsPeople
 SearchTyahInputRef
+secondaryScroller
 sectionsContainer
 sectionScroller
 sectionsPartialOrder
@@ -1550,7 +1554,6 @@ timeoutID
 toArray
 toCallback
 todo
-TODOs
 toggleAlert
 toggleCenter
 toggleDismissJob
@@ -1625,6 +1628,7 @@ uniquePaginatorIdentifier
 uniquePostIdentifier
 uniquePrimaryIdentifier
 uniqueResultsIdentifier
+uniqueSecondaryIdentifier
 uniqueSectionIdentifier
 uniqueSectionsIdentifier
 unittest
