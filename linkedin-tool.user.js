@@ -1221,7 +1221,17 @@
   }
 
   /**
-   * Self-decorating class useful for integrating with a hotkey service.
+   * Advise a function with a try/except and annotations.
+   *
+   * This returns a function that wraps the provided function that posts
+   * exceptions to base issue message queue.
+   *
+   * The returned function is also annotated with an instance of this class
+   * using the property named `self`.
+   *
+   * As a result, the advised function can be called as normal, but also
+   * inspected for additional handling, such as registering it with a hotkey
+   * system.
    *
    * @example
    * // Wrap an arrow function:
@@ -1237,17 +1247,15 @@
    * // Search for instances:
    * const keys = [];
    * for (const prop of Object.values(this)) {
-   *   if (prop instanceof Shortcut) {
-   *     keys.push({seq: prop.seq, desc: prop.seq, func: prop});
+   *   if (prop.self instanceof Shortcut) {
+   *     keys.push({seq: prop.self.seq, desc: prop.self.desc, func: prop});
    *   }
    * }
    * ... Send keys off to service ...
-   * @extends Function
    */
-  class Shortcut extends Function {
+  class Shortcut {
 
     /**
-     * Wrap a function.
      * @param {string} seq - Key sequence to activate this function.
      * @param {string} desc - Human readable documentation about this
      * function.
@@ -1256,20 +1264,36 @@
      * mind!
      */
     constructor(seq, desc, func) {
-      super('return this.wrapper();');
-      const myself = this.bind(this);
-      myself.seq = seq;
-      myself.desc = desc;
-      this.func = func;
-      return myself;
+      this.#seq = seq;
+      this.#desc = desc;
+      this.#func = func;
+      this.wrapper.self = this;
+      return this.wrapper;
+    }
+
+    /** @type {string} */
+    get desc() {
+      return this.#desc;
+    }
+
+    /** @type {Function} */
+    get func() {
+      return this.#func;
+    }
+
+    /** @type {string} */
+    get seq() {
+      return this.#seq;
     }
 
     wrapper = () => {
       try {
-        this.func();
+        this.#func();
       } catch (e) {
         const output = [
-          `${this.constructor.name} caught error:`,
+          `${this.wrapper.name} caught error:`,
+          `Sequence: ${this.#seq}`,
+          `Description: ${this.#desc}`,
           e.message,
         ];
         if (e.cause) {
@@ -1278,6 +1302,10 @@
         NH.base.issues.post(...output);
       }
     }
+
+    #desc
+    #func
+    #seq
 
   }
 
@@ -1453,11 +1481,11 @@
       } else {
         const keyboard = new VM.shortcut.KeyboardService();
         for (const [key, value] of Object.entries(instance)) {
-          if (value instanceof Shortcut) {
+          if (value.self instanceof Shortcut) {
             // While we are here, give the function a name.
             Object.defineProperty(value, 'name', {value: key});
             keyboard.register(
-              value.seq, value, VMKeyboardService.#shortcutOptions
+              value.self.seq, value, VMKeyboardService.#shortcutOptions
             );
           }
         }
@@ -1568,8 +1596,8 @@
       this.#shortcuts = [];
       for (const instance of this.#keyboards.keys()) {
         for (const prop of Object.values(instance)) {
-          if (prop instanceof Shortcut) {
-            this.#shortcuts.push({seq: prop.seq, desc: prop.desc});
+          if (prop.self instanceof Shortcut) {
+            this.#shortcuts.push({seq: prop.self.seq, desc: prop.self.desc});
           }
         }
       }
