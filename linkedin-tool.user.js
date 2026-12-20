@@ -10677,34 +10677,9 @@
         }
       );
       this.#entriesScrollerConfigs.set(
-        'description', {
-          // This actually works well here.
+        'default', {
           uidCallback: this.#uniqueSectionIdentifier,
-          selectors: [':scope > div > div'],
-        }
-      );
-      this.#entriesScrollerConfigs.set(
-        'live-speaker-list', {
-          uidCallback: this.#uniqueEntriesIdPeople,
-          selectors: [':scope > div > div > div'],
-        }
-      );
-      this.#entriesScrollerConfigs.set(
-        'cohorts', {
-          uidCallback: this.#uniqueEntriesIdPeople,
-          selectors: [
-            ':scope li',
-            ':scope > footer',
-          ],
-        }
-      );
-      this.#entriesScrollerConfigs.set(
-        'urn', {
-          uidCallback: this.#uniqueEntriesIdUrn,
-          selectors: [
-            ':scope .comments-sort-order-toggle',
-            ':scope article.comments-comment-entity',
-          ],
+          selectors: [':scope > *'],
         }
       );
     }
@@ -10718,7 +10693,7 @@
         key = COHORTS;
       }
       const config = this.#entriesScrollerConfigs.get(key) ??
-            this.#entriesScrollerConfigs.get('urn');
+            this.#entriesScrollerConfigs.get('default');
       this.logger.log('config', config);
 
       const what = {
@@ -10838,32 +10813,6 @@
      * @param {external:Element} element - Element to examine.
      * @returns {string} A value unique to this element.
      */
-    #uniqueEntriesIdUrn = (scroller, element) => {
-      const me = this.#uniqueEntriesIdUrn.name;
-      this.logger.entered(me, element);
-
-      let content = '';
-      const dataId = element.dataset.id;
-
-      if (dataId) {
-        content = dataId;
-      }
-      if (!content) {
-        content = scroller.defaultUid(element);
-      }
-
-      this.logger.leaving(me, content);
-      return content;
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.nav.Scroller~uidCallback}
-     * @param {NexusHoratio.nav.Scroller} scroller - The calling {@link
-     * NexusHoratio.nav.Scroller Scroller} instance.
-     * @param {external:Element} element - Element to examine.
-     * @returns {string} A value unique to this element.
-     */
     #uniqueEntriesIdTopcard = (scroller, element) => {  // eslint-disable-line max-statements
       const me = this.#uniqueEntriesIdTopcard.name;
       this.logger.entered(me, element);
@@ -10895,32 +10844,6 @@
 
       if (mode) {
         content = [mode, content].join('-');
-      }
-
-      this.logger.leaving(me, content);
-      return content;
-    }
-
-    /**
-     * @method
-     * @implements {NexusHoratio.nav.Scroller~uidCallback}
-     * @param {NexusHoratio.nav.Scroller} scroller - The calling {@link
-     * NexusHoratio.nav.Scroller Scroller} instance.
-     * @param {external:Element} element - Element to examine.
-     * @returns {string} A value unique to this element.
-     */
-    #uniqueEntriesIdPeople = (scroller, element) => {
-      const me = this.#uniqueEntriesIdPeople.name;
-      this.logger.entered(me, element);
-
-      let content = '';
-      const anchor = element.querySelector('a')?.href;
-
-      if (anchor) {
-        content = new URL(anchor).pathname;
-      }
-      if (!content) {
-        content = scroller.defaultUid(element);
       }
 
       this.logger.leaving(me, content);
