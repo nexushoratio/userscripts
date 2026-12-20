@@ -10864,27 +10864,37 @@
      * @param {external:Element} element - Element to examine.
      * @returns {string} A value unique to this element.
      */
-    #uniqueEntriesIdTopcard = (scroller, element) => {
+    #uniqueEntriesIdTopcard = (scroller, element) => {  // eslint-disable-line max-statements
       const me = this.#uniqueEntriesIdTopcard.name;
       this.logger.entered(me, element);
 
+      let mode = '';
       let content = '';
 
       // Mostly the video, which seems to have a stable id.
       const id = element.querySelector('[id]:not([id*="-"])')?.id;
       const a = element.matches('a') ? element : element.querySelector('a');
+      const src = element.querySelector('[src]')?.src;
 
+      if (src) {
+        mode = 'src';
+        content = new URL(src).pathname;
+      }
       if (a) {
-        this.logger.log('magic', a);
+        mode = 'href';
+        content = new URL(a.href).pathname;
       }
       if (id) {
+        mode = 'id';
         content = id;
       }
       if (!content) {
-        content = [
-          'default',
-          scroller.defaultUid(element),
-        ].join('-');
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+
+      if (mode) {
+        content = [mode, content].join('-');
       }
 
       this.logger.leaving(me, content);
