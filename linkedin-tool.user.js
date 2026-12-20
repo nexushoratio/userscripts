@@ -295,7 +295,7 @@
     ),
     ish('408', 'Support **Connections** pages', '2026-12-08'),
     ish('418', 'Support **Manage Event** pages', '2026-12-18'),
-    ish('422', 'Support **Jobs Search Results** page', '2026-11-20'),
+    ish('422', 'Support **Jobs Search Results** page', '2026-12-20'),
     ish(
       '313',
       'Consistent way to navigate to filters / tablists',
@@ -313,7 +313,6 @@
     ish('439', 'Support **Explorer Career Insights** page', '2026-11-28'),
     ish('440', 'Support **Resumes and application data** page', '2026-11-27'),
     ish('443', 'Support **Manage events** page', '2026-12-01'),
-    ish('445', '**Profile**: *Dashboard* section is skipped', '2026-11-04'),
     ish('446', 'Support **Creator Dashboard: Content** page', '2026-12-05'),
     ish('447', 'Support **Creator: Monetization** page', '2026-12-05'),
     ish('448', 'Support **Analytics: Audience** page', '2026-12-08'),
@@ -339,7 +338,7 @@
       '2026-11-18'
     ),
     ish('459', '**Events**: Unable to navigate to *Show all*', '2026-11-19'),
-    ish('461', 'Support **All events** page', '2026-11-19'),
+    ish('461', 'Support **All events** page', '2026-12-19'),
     ish(
       '430',
       '**Feed**: <kbd><kbd>=</kbd></kbd> menu no longer works for comments',
@@ -370,9 +369,35 @@
       '`Scroller`: sometimes "works" without being activated',
       '2026-12-15'
     ),
+    ish('314', '`Shortcut`: Make "trusted"', '2026-12-19'),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-19',
+      issues: ['475'],
+      subject: 'Update to latest `lib/nav` to grab validation enhancement',
+    },
+    {
+      date: '2026-12-19',
+      issues: ['477'],
+      subject: 'Retire old `uidCallback`s as they will be rebuilt',
+    },
+    {
+      date: '2026-12-19',
+      issues: ['477'],
+      subject: 'Update `#uniqueEntriesIdTopcard` to match more variations',
+    },
+    {
+      date: '2026-12-19',
+      issues: ['261'],
+      subject: 'Implement the secondary scroller',
+    },
+    {
+      date: '2026-12-19',
+      issues: ['314'],
+      subject: 'Rewrite `Shortcut` to not subclass `Function`',
+    },
     {
       date: '2026-12-18',
       issues: ['471'],
@@ -765,48 +790,6 @@
       date: '2026-11-22',
       issues: ['449'],
       subject: 'Migrate `focusOnSidebar()` to `LinkedIn.selectorIsSidebar`',
-    },
-    {
-      date: '2026-11-20',
-      issues: ['449'],
-      subject: 'Create `:is(...)` variant for the common sidebar' +
-        ' (left hand column)',
-    },
-    {
-      date: '2026-11-20',
-      issues: ['445'],
-      subject: 'Retire old selector for *Dashboard*',
-    },
-    {
-      date: '2026-11-20',
-      issues: ['458'],
-      subject: 'Factor out common menu item activation and migrate some' +
-        ' users',
-    },
-    {
-      date: '2026-11-19',
-      issues: ['459', '461'],
-      subject: 'Tune the `pathname` for **Specific Event**',
-    },
-    {
-      date: '2026-11-19',
-      issues: ['461'],
-      subject: 'Acknowledge the **All events** page',
-    },
-    {
-      date: '2026-11-19',
-      issues: ['459'],
-      subject: 'Update footer selector to point to new target page',
-    },
-    {
-      date: '2026-11-19',
-      issues: ['459'],
-      subject: 'Update selector for most collections card',
-    },
-    {
-      date: '2026-11-19',
-      issues: ['449'],
-      subject: 'The improved common selector now works on **Events**',
     },
   ];
 
