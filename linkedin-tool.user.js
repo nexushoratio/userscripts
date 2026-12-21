@@ -10660,6 +10660,12 @@
         }
       );
       this.#entriesScrollerConfigs.set(
+        'about-event', {
+          uidCallback: this.#uniqueSectionIdentifier,
+          selectors: ['h2 ~ *'],
+        }
+      );
+      this.#entriesScrollerConfigs.set(
         'default', {
           uidCallback: this.#uniqueSectionIdentifier,
           selectors: [':scope > *'],
@@ -10761,13 +10767,11 @@
       const h2 = LinkedIn.h2(element);
 
       if (h2) {
-        // Subject to translation.
-        content = h2;
-        mode = 'h2';
-      }
-      if (h2 && hintPerson) {
-        content = 'live-speaker-list';
-        mode = '';
+        if (hintPerson) {
+          content = 'live-speaker-list';
+        } else {
+          content = 'about-event';
+        }
       }
       if (hintEvent) {
         content = 'event-post';
