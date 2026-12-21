@@ -11136,9 +11136,6 @@
   /**
    * Class for handling Suggestions for you: Follow Page.
    *
-   * @todo [(#261)](https://github.com/nexushoratio/userscripts/issues/261)
-   * Support **Follow Page** Page
-   *
    * @extends module:linkedin-tool~Page
    */
   class SuggestionsForYouFollowPage extends Page {
@@ -11160,7 +11157,6 @@
 
       this.addService(VMKeyboardService)
         .setShortName(this.name)
-        .setNote('(WIP)')
         .addInstance(this);
 
       this.#initScrollers();
