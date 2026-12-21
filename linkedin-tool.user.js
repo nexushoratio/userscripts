@@ -1206,6 +1206,9 @@
   /**
    * Advise a function with a try/except and annotations.
    *
+   * @todo [(#315)](https://github.com/nexushoratio/userscripts/issues/315)
+   * Migrating to `lib/nav`.
+   *
    * This returns a function that wraps the provided function that posts
    * exceptions to base issue message queue.
    *

@@ -264,7 +264,6 @@ cx
 dalgoda
 dashCommentUrn
 dashReplyUrn
-dataId
 dateHeader
 DebugKeys
 deduped
@@ -1223,6 +1222,7 @@ shiftKey
 shortcutOptions
 shortcutsTab
 shortcutsWidget
+ShortcutTestCase
 shortName
 showComments
 showModal
