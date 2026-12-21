@@ -1195,7 +1195,7 @@
       const tr = document.createElement('tr');
       for (const item of items) {
         const cell = document.createElement(type);
-        cell.innerHTML = item;
+        cell.innerHTML = badPolicy(item);
         tr.append(cell);
       }
       this.#currentSection.append(tr);
