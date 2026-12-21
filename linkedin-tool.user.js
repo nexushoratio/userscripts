@@ -284,7 +284,7 @@
       'Navigating from *Style-2* page to *Style-1* page breaks LIT',
       '2026-12-06'
     ),
-    ish('303', 'Keys are captured while editing text', '2026-11-21'),
+    ish('303', 'Keys are captured while editing text', '2026-12-21'),
     ish('360', 'Support **Search Results All** page', '2026-12-03'),
     ish('386', 'Support **Games** pages', '2026-11-29'),
     ish('260', 'Support **Job tracker** page', '2026-11-03'),
@@ -370,9 +370,30 @@
       '2026-12-15'
     ),
     ish('314', '`Shortcut`: Make "trusted"', '2026-12-19'),
+    ish('315', '`Shortcut`: Factor out of LIT', '2026-12-21'),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-21',
+      issues: ['315'],
+      subject: 'Copy `Shortcut` to `lib/nav`',
+    },
+    {
+      date: '2026-12-21',
+      issues: ['456'],
+      subject: 'Wrap table rows with `badPolicy()` (for now)',
+    },
+    {
+      date: '2026-12-21',
+      issues: ['477'],
+      subject: 'Support the *About this event* card',
+    },
+    {
+      date: '2026-12-21',
+      issues: ['261'],
+      subject: 'Mark as complete',
+    },
     {
       date: '2026-12-19',
       issues: ['475'],
