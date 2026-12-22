@@ -4,7 +4,7 @@ This directory will contain libraries mostly useful in creating [userscripts](ht
 
 As with my scripts, the libraries can also be found on [Greasy Fork](https://greasyfork.org/en/users/1139937-mike-castle-nexus).
 
-There is a [style guide](https://github.com/nexushoratio/userscripts/blob/main/STYLE-GUIDE.md).
+There is [documentation](https://nexushoratio.github.io/userscripts/user/NexusHoratio.html) and a [style guide](https://github.com/nexushoratio/userscripts/blob/main/STYLE-GUIDE.md).
 
 In general, each library will be in the `NexusHoratio` global name space with each library in a property named after the library.  That is, functions from [base.js](base.js) will accessible via `NexusHoratio.base`.
 
