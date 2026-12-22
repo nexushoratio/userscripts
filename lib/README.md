@@ -14,7 +14,7 @@ The function `NexusHoratio.base.ensure()` can be used to make sure appropriate l
 
 ## The libraries
 * [xunit](xunit.md) - Pure [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [xUnit](https://en.wikipedia.org/wiki/XUnit) style test framework.
-* [base](base.md) - Pure [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) stuff.  Nothing here should be [WEB API](https://developer.mozilla.org/en-US/docs/Web/API) aware, except `Logger`'s use of *console*.
+* [base](https://nexushoratio.github.io/userscripts/scratch/NexusHoratio.base.html) - Pure [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) stuff.  Nothing here should be [WEB API](https://developer.mozilla.org/en-US/docs/Web/API) aware, except `Logger`'s use of *console*.
 * [userscript](userscript.md) - Wrappers for dealing with variations in userscript managers.
 * [web](web.md) - Common patterns for working with the [WEB API](https://developer.mozilla.org/en-US/docs/Web/API).
 * [widget](widget.md) - Widgets for user interactions.
