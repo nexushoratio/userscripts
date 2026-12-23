@@ -19,10 +19,12 @@
 // @require     https://update.greasyfork.org/scripts/478676/2012172/NH_widget.js
 // @require     https://update.greasyfork.org/scripts/570146/1900843/NH_spa.js
 // @require     https://update.greasyfork.org/scripts/597326/2039012/NH_nav.js
+// @resource    license https://www.gnu.org/licenses/gpl-3.0-standalone.html
 // @grant       GM.addValueChangeListener
 // @grant       GM.removeValueChangeListener
 // @grant       GM.getValue
 // @grant       GM.setValue
+// @grant       GM.getResourceText
 // @grant       window.onurlchange
 // ==/UserScript==
 
@@ -1684,9 +1686,6 @@
       );
       this.ready = this.#waitUntilPageLoadedEnough();
 
-      this.#licenseElement = document.createElement('p');
-      this.#licenseElement.innerHTML = '<i>Loading license...</i>';
-
       // The default reprString wraps in double-quotes.
       this.#typeTool.addReprFunc('String', x => x);
 
@@ -1927,7 +1926,7 @@
      * @memberof module:linkedin-tool~LinkedIn~
      * @property {string} id - SPDX id for the license.
      * @property {string} url - License URL.
-     * @property {string?} content - Fallback content.
+     * @property {string} content - From the `license` GM resource.
      */
 
     /** @type {module:linkedin-tool~LinkedIn~LicenseData} */
@@ -1938,13 +1937,14 @@
       if (!this.#licenseData) {
         try {
           this.#licenseData = NH.userscript.licenseData();
+          this.#licenseData.content = GM.getResourceText('license');
         } catch (e) {
           NH.base.issues.post(e.message);
           this.#licenseData = {
             id: e.case?.code.reason ?? 'Unknown',
             url: '',
             content: 'Unable to extract license data from the' +
-              ' userscript: Please file a bug.',
+              ' userscript.  Please file a bug.',
           };
         }
       }
@@ -2067,24 +2067,28 @@
       const me = this.licenseTab.name;
       this.logger.entered(me);
 
-      const {id, url} = this.licenseData;
+      const {id, url, content} = this.licenseData;
+      let license = null;
+      if (content) {
+        license = F.b('iframe')
+          .attrSet('title', id)
+          .attrSet('style', 'flex-grow: 1;')
+          .attrSet('srcdoc', badPolicy(content))
+          .build();
+      } else {
+        license = F.b('p')
+          .append(F.b('a')
+            .attrSet('href', url)
+            .append(id))
+          .build();
+      }
       const tab = {
         name: 'License',
-        content: `<p><a href="${url}">${id}</a></p>`,
+        content: license,
       };
 
       this.logger.leaving(me, tab);
       return tab;
-    }
-
-    static #FetchState = {
-      EMPTY: Symbol.for('Empty'),
-      FETCHING: Symbol.for('Fetching'),
-      FETCHED: Symbol.for('Fetched'),
-    }
-
-    static {
-      Object.freeze(LinkedIn.#FetchState);
     }
 
     static #icon =
@@ -2232,8 +2236,6 @@
     #infoTabs
     #infoWidget
     #licenseData
-    #licenseElement
-    #licenseState = LinkedIn.#FetchState.EMPTY;
     #navbar
     #navbarMutationObserver
     #navbarResizeObserver
@@ -2252,10 +2254,6 @@
       this.logger.entered(me);
 
       this.#checkForNews();
-
-      this.#infoTabs.tabs
-        .get('License').panel
-        .addEventListener('expose', this.#licenseHandler);
 
       VMKeyboardService.condition = '!inputFocus && !inDialog';
       VMKeyboardService.start();
@@ -2379,95 +2377,6 @@
         litOptions.latestNewsRead = 'marked-unread';
       }
       saveOptions(litOptions);
-
-      this.logger.leaving(me);
-    }
-
-    #licenseUpdateTabs = () => {
-      const me = this.#licenseUpdateTabs.name;
-      this.logger.entered(me);
-
-      const litPanel = this.#infoTabs.tabs.get('License').panel;
-
-      litPanel.replaceChildren(this.#licenseElement.cloneNode(true));
-
-      this.logger.leaving(me);
-    }
-
-    /**
-     * @typedef {object} FetchResult
-     * @memberof module:linkedin-tool~LinkedIn~
-     * @property {boolean} fetched - Indicates if a useful result was
-     * generated; all right to retry if false.
-     * @property {string} spdx - The SPDX id.
-     * @property {string} content - HTML content to be rendered.
-     */
-
-    /**
-     * @method
-     * @returns {module:linkedin-tool~LinkedIn~FetchResult} Summary of the
-     * fetch.
-     */
-    #licenseFetch = async () => {
-      const url = this.licenseData.url;
-      const result = {
-        fetched: false,
-        spdx: this.licenseData.id,
-      };
-      if (url) {
-        try {
-          const response = await fetch(url);
-          if (response.ok) {
-            result.content = await response.text();
-            result.fetched = true;
-          } else {
-            if (response.statusText) {
-              result.content = response.statusText;
-            } else {
-              result.content =
-                `License fetch failed with: ${response.status}`;
-            }
-            result.fetched = true;
-          }
-        } catch (e) {
-          result.content = e.message;
-          result.fetched = true;
-        }
-      } else {
-        result.fetched = true;
-        result.content = this.licenseData.content;
-      }
-      return result;
-    }
-
-    /**
-     * Lazily load license text when exposed.
-     *
-     * @method
-     */
-    #licenseHandler = async () => {
-      const me = this.#licenseHandler.name;
-      this.logger.entered(me, this.#licenseState);
-
-      if (this.#licenseState === LinkedIn.#FetchState.EMPTY) {
-
-        this.#licenseUpdateTabs();
-
-        this.#licenseState = LinkedIn.#FetchState.FETCHING;
-        const result = await this.#licenseFetch();
-        if (result.fetched) {
-          const license = document.createElement('iframe');
-          license.style.flexGrow = 1;
-          license.title = result.spdx;
-          license.sandbox = '';
-          license.srcdoc = result.content;
-          this.#licenseElement = license;
-          this.#licenseUpdateTabs();
-          this.#licenseState = LinkedIn.#FetchState.FETCHED;
-        } else {
-          this.#licenseState = LinkedIn.#FetchState.EMPTY;
-        }
-      }
 
       this.logger.leaving(me);
     }

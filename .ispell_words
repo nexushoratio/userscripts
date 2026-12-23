@@ -494,6 +494,7 @@ getPostStatusBar
 getPropertyValue
 getPrototypeOf
 getReprFunc
+getResourceText
 getTabControls
 getType
 getValue
@@ -1238,7 +1239,7 @@ snapToTop
 sourceforge
 spaInstance
 SPATestCase
-spdx
+SPDX
 src
 srcdoc
 startContainers
