@@ -301,7 +301,7 @@
     ish(
       '313',
       'Consistent way to navigate to filters / tablists',
-      '2026-11-22'
+      '2026-12-22'
     ),
     ish('425', 'Make more use of `LinkedIn` selectors', '2026-10-25'),
     ish('428', 'Support **Profile Viewers** page', '2026-11-25'),
@@ -341,11 +341,6 @@
     ),
     ish('459', '**Events**: Unable to navigate to *Show all*', '2026-11-19'),
     ish('461', 'Support **All events** page', '2026-12-19'),
-    ish(
-      '430',
-      '**Feed**: <kbd><kbd>=</kbd></kbd> menu no longer works for comments',
-      '2026-11-22'
-    ),
     ish('468', 'Break up into smaller pieces', '2026-11-24'),
     ish('262', 'Support **Content analytics** Page', '2026-11-26'),
     ish('469', '**Notifications**: Computing duplicate UIDs', '2026-11-26'),
@@ -373,9 +368,36 @@
     ),
     ish('314', '`Shortcut`: Make "trusted"', '2026-12-19'),
     ish('315', '`Shortcut`: Factor out of LIT', '2026-12-21'),
+    ish('263', 'Support **Post View** Page', '2026-12-22'),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-22',
+      issues: ['263'],
+      subject: 'Initial support for **Post View**',
+    },
+    {
+      date: '2026-12-22',
+      issues: ['263'],
+      subject: 'Match the new **Feed** URL more precisely',
+    },
+    {
+      date: '2026-12-22',
+      issues: ['475'],
+      subject: 'Update to latest `lib/nav` to grab recent `Scroller`' +
+        ' improvements',
+    },
+    {
+      date: '2026-12-22',
+      issues: ['477'],
+      subject: 'Support the *Speakers* section',
+    },
+    {
+      date: '2026-12-22',
+      issues: ['456'],
+      subject: 'Load the GPL as a userscript resource rather than lazily',
+    },
     {
       date: '2026-12-21',
       issues: ['315'],
@@ -793,26 +815,6 @@
       issues: ['449'],
       subject: 'Create `:is(...)` variant for the navbar profile item' +
         ' selector',
-    },
-    {
-      date: '2026-11-23',
-      issues: ['260'],
-      subject: 'Update to latest `lib/nav` to pick up container fix',
-    },
-    {
-      date: '2026-11-23',
-      issues: ['449'],
-      subject: 'Retire the now unused `sidebarSelector`',
-    },
-    {
-      date: '2026-11-22',
-      issues: ['430'],
-      subject: 'Disable `watchForClicks` on the post scroller',
-    },
-    {
-      date: '2026-11-22',
-      issues: ['449'],
-      subject: 'Migrate `focusOnSidebar()` to `LinkedIn.selectorIsSidebar`',
     },
   ];
 
