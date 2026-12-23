@@ -4293,7 +4293,7 @@
       super({
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
-        pathname: RegExp('^/(?:feed|sharing/compose)/?', 'u'),
+        pathname: RegExp('^/(?:feed/foryou|sharing/compose)/?', 'u'),
         readySelector: LinkedIn.selectorIsPageReady,
       });
 
