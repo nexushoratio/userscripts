@@ -700,7 +700,6 @@ LicenseData
 licenseElement
 licenseFetch
 licenseHandler
-licenseState
 licenseTab
 licenseUpdateTabs
 lightgray
@@ -1613,6 +1612,7 @@ uniqueConvoCardsIdentifier
 uniqueDetailsIdentifier
 uniqueEntriesIdentifier
 uniqueEntriesIdPeople
+uniqueEntriesIdSpeaker
 uniqueEntriesIdTopcard
 uniqueEntriesIdUrn
 uniqueEntryIdentifier

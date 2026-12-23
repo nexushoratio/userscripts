@@ -10599,6 +10599,12 @@
         }
       );
       this.#entriesScrollerConfigs.set(
+        'live-speaker-list', {
+          uidCallback: this.#uniqueEntriesIdSpeaker,
+          selectors: ['h2 ~ div > div'],
+        }
+      );
+      this.#entriesScrollerConfigs.set(
         'default', {
           uidCallback: this.#uniqueSectionIdentifier,
           selectors: [':scope > *'],
@@ -10762,6 +10768,39 @@
         content = scroller.defaultUid(element);
       }
 
+      if (mode) {
+        content = [mode, content].join('-');
+      }
+
+      this.logger.leaving(me, content);
+      return content;
+    }
+
+    /**
+     * @method
+     * @implements {NexusHoratio.nav.Scroller~uidCallback}
+     * @param {NexusHoratio.nav.Scroller} scroller - The calling {@link
+     * NexusHoratio.nav.Scroller Scroller} instance.
+     * @param {external:Element} element - Element to examine.
+     * @returns {string} A value unique to this element.
+     */
+    #uniqueEntriesIdSpeaker = (scroller, element) => {
+      const me = this.#uniqueEntriesIdSpeaker.name;
+      this.logger.entered(me, element);
+
+      let mode = '';
+      let content = '';
+
+      if (!content) {
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+      const a = element.querySelector('a');
+
+      if (a) {
+        mode = 'href';
+        content = new URL(a.href).pathname;
+      }
       if (mode) {
         content = [mode, content].join('-');
       }
