@@ -453,7 +453,6 @@ firstChild
 firstInvite
 firstItem
 firstNotification
-fka
 flexGrow
 floatingUiPortalSelector
 focusBrowser
@@ -1017,6 +1016,7 @@ postProcessItems
 postScroller
 postScrollerContainerSelector
 postSelector
+PostView
 prefixMagic
 prefixUrl
 preprocessKnownIssues

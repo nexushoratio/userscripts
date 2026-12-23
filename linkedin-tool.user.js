@@ -5007,6 +5007,85 @@
   }
 
   /**
+   * Class for handling Suggestions for you: Post View
+   *
+   * @todo [(#263)](https://github.com/nexushoratio/userscripts/issues/263)
+   * Support **Post View** Page
+   *
+   * @extends module:linkedin-tool~Page
+   */
+  class PostView extends Page {
+
+    /**
+     * @param {NexusHoratio.spa.SPA} spa - SPA instance that manages this
+     * {@link module:linkedin-tool~Page Page}.
+     */
+    constructor(spa) {
+      super({
+        spa: spa,
+        // eslint-disable-next-line prefer-regex-literals
+        pathname: RegExp('/feed/update/.*', 'u'),
+        readySelector: LinkedIn.pageReadySelector,
+      });
+
+      this.addService(LinkedInStyleService)
+        .addStyles(LinkedIn.Style.TWO);
+
+      this.addService(VMKeyboardService)
+        .setShortName(this.name)
+        .setNote('(WIP)')
+        .addInstance(this);
+
+      this.#initScrollers();
+    }
+
+    nextItem = new Shortcut(
+      'j',
+      'Next item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    prevItem = new Shortcut(
+      'k',
+      'Previous item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    firstItem = new Shortcut(
+      '<',
+      'Go to first item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    lastItem = new Shortcut(
+      '>',
+      'Go to last item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    focusBrowser = new Shortcut(
+      'f',
+      'Change browser focus to current item',
+      () => {
+        NH.base.issues.post('WIP');
+      }
+    );
+
+    #initScrollers = () => {
+      this.logger.log('WIP');
+    }
+
+  }
+
+  /**
    * Class for handling the My Network pages.
    *
    * This page takes 3-4 seconds to load every time.  Revisits are
@@ -11395,12 +11474,6 @@
         '/verify/',
 
         /**
-         * @todo [(#263)](https://github.com/nexushoratio/userscripts/issues/263)
-         * Support **Feed update** Page
-         */
-        '/feed/update/',
-
-        /**
          * @todo [(#264)](https://github.com/nexushoratio/userscripts/issues/264)
          * Support **Saved Posts** Page
          */
@@ -11536,6 +11609,7 @@
     spa.register(NH.spa.WatchPage);
   }
   spa.register(Feed);
+  spa.register(PostView);
   spa.register(MyNetwork);
   spa.register(InvitationManager);
   spa.register(ManageEvents);
