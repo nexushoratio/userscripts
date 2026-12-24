@@ -194,6 +194,8 @@ CommentBox
 commentBoxSelector
 commentOnItem
 commentScroller
+commentsOrder
+commentsSectionContainer
 commentUrn
 commonmark
 compareBadgeErrorStyle
@@ -435,7 +437,6 @@ fakeErrorRate
 falsy
 FeedType
 FetchResult
-FetchState
 fff
 fieldName
 filterItem
@@ -453,7 +454,6 @@ firstChild
 firstInvite
 firstItem
 firstNotification
-flexGrow
 floatingUiPortalSelector
 focusBrowser
 focusin
@@ -693,15 +693,13 @@ lastNotification
 lastScroller
 latestNewsRead
 LayoutTestCase
+LazyColumn
 len
 libraryName
 licenseData
 LicenseData
-licenseElement
-licenseFetch
 licenseHandler
 licenseTab
-licenseUpdateTabs
 lightgray
 likeItem
 linkedin
@@ -715,8 +713,8 @@ listitem
 litLabel
 litOptions
 LitPageTestCase
-litPanel
 loadedVersion
+loadMoreComments
 LoadMoreComments
 loadMoreConversations
 loadMoreNotifications
@@ -1080,6 +1078,7 @@ renderInt
 RenderNotFunction
 renderType
 replaceableComment
+replaceableLoadMoreComments
 replaceAll
 replaceChildren
 reportIssueProblems
@@ -1228,7 +1227,6 @@ shortName
 showComments
 showModal
 showMore
-sidebarSelector
 similarTo
 SimilarTo
 SimpleCamelCase
@@ -1250,7 +1248,6 @@ startTest
 startUrlMonitor
 startUserscriptManagerUrlMonitor
 StatusBar
-statusText
 stopContainers
 stopMutationObserverUrlMonitor
 stopPropagation
@@ -1613,6 +1610,7 @@ uniqueConvoCardsIdentifier
 uniqueDetailsIdentifier
 uniqueEntriesIdentifier
 uniqueEntriesIdPeople
+uniqueEntriesIdPost
 uniqueEntriesIdSpeaker
 uniqueEntriesIdTopcard
 uniqueEntriesIdUrn

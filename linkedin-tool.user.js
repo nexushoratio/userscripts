@@ -10654,6 +10654,8 @@
     #lastScroller
     #sectionsScroller
     #selectorTopcard = ':scope > div > div > div > div > div:first-child';
+    #uidCommentRE =
+    /^(?:replaceableComment_urn:li:comment:\()?(?<body>.*)\)/u;
 
     #initScrollers = () => {
       this.#initEntriesScrollerConfigs();
@@ -10683,6 +10685,20 @@
         'live-speaker-list', {
           uidCallback: this.#uniqueEntriesIdSpeaker,
           selectors: ['h2 ~ div > div'],
+        }
+      );
+      this.#entriesScrollerConfigs.set(
+        'event-post', {
+          uidCallback: this.#uniqueEntriesIdPost,
+          selectors: [
+            // Sort drop-down
+            `[${CKEY}^="commentsSectionContainer"]` +
+              ' > div:has(> div[role="button"])',
+            // Comments
+            '[data-component-type="LazyColumn"] > div',
+            // Load more comments
+            `[${CKEY}*="replaceableLoadMoreComments"]`,
+          ],
         }
       );
       this.#entriesScrollerConfigs.set(
@@ -10871,17 +10887,61 @@
 
       let mode = '';
       let content = '';
-
-      if (!content) {
-        mode = 'default';
-        content = scroller.defaultUid(element);
-      }
       const a = element.querySelector('a');
 
       if (a) {
         mode = 'href';
         content = new URL(a.href).pathname;
       }
+      if (!content) {
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+
+      if (mode) {
+        content = [mode, content].join('-');
+      }
+
+      this.logger.leaving(me, content);
+      return content;
+    }
+
+    /**
+     * @method
+     * @implements {NexusHoratio.nav.Scroller~uidCallback}
+     * @param {NexusHoratio.nav.Scroller} scroller - The calling {@link
+     * NexusHoratio.nav.Scroller Scroller} instance.
+     * @param {external:Element} element - Element to examine.
+     * @returns {string} A value unique to this element.
+     */
+    #uniqueEntriesIdPost = (scroller, element) => {  // eslint-disable-line max-statements
+      const me = this.#uniqueEntriesIdPost.name;
+      this.logger.entered(me, element);
+
+      let mode = '';
+      let content = '';
+      const commentsOrder = element.querySelector('svg[id^="caret-down"]');
+      const loadMoreComments = element.matches(
+        '[id*="replaceableLoadMoreComments"]'
+      );
+      const urn = element.querySelector('[id^="replaceableComment_urn"]')?.id;
+      const groups = this.#uidCommentRE.exec(urn)?.groups;
+
+      if (loadMoreComments) {
+        content = 'load-more-comments';
+      }
+      if (commentsOrder) {
+        content = 'comments-order';
+      }
+      if (groups) {
+        mode = 'urn';
+        content = groups.body;
+      }
+      if (!content) {
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+
       if (mode) {
         content = [mode, content].join('-');
       }
