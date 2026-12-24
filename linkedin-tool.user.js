@@ -18,7 +18,7 @@
 // @require     https://update.greasyfork.org/scripts/478440/1978810/NH_web.js
 // @require     https://update.greasyfork.org/scripts/478676/2012172/NH_widget.js
 // @require     https://update.greasyfork.org/scripts/570146/1900843/NH_spa.js
-// @require     https://update.greasyfork.org/scripts/597326/2044485/NH_nav.js
+// @require     https://update.greasyfork.org/scripts/597326/2044719/NH_nav.js
 // @resource    license https://www.gnu.org/licenses/gpl-3.0-standalone.html
 // @grant       GM.addValueChangeListener
 // @grant       GM.removeValueChangeListener
@@ -48,7 +48,7 @@
     {name: 'web', minVersion: 20},
     {name: 'widget', minVersion: 56},
     {name: 'spa', minVersion: 15},
-    {name: 'nav', minVersion: 14},
+    {name: 'nav', minVersion: 15},
   ]);
 
   const APP_LONG = GM.info.script.name;
