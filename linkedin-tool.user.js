@@ -5041,11 +5041,16 @@
       this.#initScrollers();
     }
 
+    /** @type {NexusHoratio.nav.Scroller} */
+    get primary() {
+      return this.#primaryScroller;
+    }
+
     nextItem = new Shortcut(
       'j',
       'Next item',
       () => {
-        NH.base.issues.post('WIP');
+        this.primary.next();
       }
     );
 
@@ -5053,7 +5058,7 @@
       'k',
       'Previous item',
       () => {
-        NH.base.issues.post('WIP');
+        this.primary.prev();
       }
     );
 
@@ -5061,7 +5066,7 @@
       '<',
       'Go to first item',
       () => {
-        NH.base.issues.post('WIP');
+        this.#lastScroller.first();
       }
     );
 
@@ -5069,7 +5074,7 @@
       '>',
       'Go to last item',
       () => {
-        NH.base.issues.post('WIP');
+        this.#lastScroller.last();
       }
     );
 
@@ -5077,12 +5082,121 @@
       'f',
       'Change browser focus to current item',
       () => {
-        NH.base.issues.post('WIP');
+        this.#lastScroller.focus();
       }
     );
 
+    #lastScroller
+    #primaryScroller
+    #uidCommentRE =
+    /^(?:replaceableComment_urn:li:comment:\()?(?<body>.*)\)/u;
+
     #initScrollers = () => {
-      this.logger.log('WIP');
+      this.initNavbarAndFriendsStyleService();
+      this.#initPrimaryScroller();
+    }
+
+    #initPrimaryScroller = () => {
+      const what = {
+        name: `${this.name} primary`,
+        containerItems: [
+          {
+            container: `${LinkedIn.selectorIsPrimaryContent}` +
+              ' [data-component-type="LazyColumn"]',
+            items: [
+              // Post body
+              '[id*="FEED_DETAIL"]',
+              // Comments
+              '[id^="replaceableComment_urn"]',
+              // Reactions and comment order
+              '[style="display:contents"] > *',
+            ].join(','),
+          },
+        ],
+      };
+
+      const how = {
+        uidCallback: this.#uniquePrimaryIdentifier,
+        classes: [
+          LinkedIn.scrollerPrimaryClassName,
+          this.scrollerClassName,
+        ],
+        snapToTop: false,
+      };
+
+      this.#primaryScroller = new NH.nav.Scroller(what, how);
+      this.addService(NH.nav.ScrollerService)
+        .setScroller(this.#primaryScroller);
+      this.#primaryScroller.dispatcher
+        .on('changed', this.#onPrimaryChanged)
+        .on('out-of-range', this.#onPrimaryOutOfRange);
+    }
+
+    #onPrimaryChanged = () => {
+      this.#lastScroller = this.primary;
+    }
+
+    /**
+     * @method
+     * @implements {NexusHoratio.base.Dispatcher~Handler}
+     * @param {string} type - Event type.
+     * @param {NexusHoratio.nav.Scroller~Event} evt - Data sent along with
+     * event.
+     */
+    #onPrimaryOutOfRange = (type, evt) => {
+      if (evt.delta < 0) {
+        this.spa.details.focusOnSidebar();
+      } else {
+        this.spa.details.focusOnAside();
+      }
+    }
+
+    /**
+     * @method
+     * @implements {NexusHoratio.nav.Scroller~uidCallback}
+     * @param {NexusHoratio.nav.Scroller} scroller - The calling {@link
+     * NexusHoratio.nav.Scroller Scroller} instance.
+     * @param {external:Element} element - Element to examine.
+     * @returns {string} A value unique to this element.
+     */
+    #uniquePrimaryIdentifier = (scroller, element) => {  // eslint-disable-line max-statements
+      const me = this.#uniquePrimaryIdentifier.name;
+      this.logger.entered(me, element);
+
+      let mode = '';
+      let content = '';
+
+      const post = element.matches('[id*="FEED_DETAIL"]');
+      const facepile = element.querySelector(
+        '[data-testid^="ReactionFacepileCollection"]'
+      );
+      const commentsOrder = element.querySelector('svg[id^="caret-down"]');
+      const groups = this.#uidCommentRE.exec(element.id)?.groups;
+
+      if (commentsOrder) {
+        content = 'comments-order';
+      }
+      if (facepile) {
+        content = 'facepile';
+      }
+      if (groups) {
+        mode = 'urn';
+        content = groups.body;
+      }
+      if (post) {
+        content = 'post-body';
+      }
+      if (!content) {
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+
+      if (mode) {
+        content = [mode, content].join('-');
+      }
+
+      this.logger.leaving(me, content);
+      return content;
     }
 
   }

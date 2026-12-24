@@ -429,6 +429,7 @@ EventView
 evt
 ExperienceTopLevelSection
 extractTestMethods
+facepile
 FactoryTypeError
 failedMethod
 failMsg
@@ -945,6 +946,7 @@ onPaginatorChanged
 onPostActivated
 onPostChanged
 onPrimaryChanged
+onPrimaryOutOfRange
 onResultsChanged
 onScrollerHandler
 onSecondaryChanged
@@ -1056,6 +1058,7 @@ qualifiedName
 querySelector
 querySelectorAll
 randomUUID
+ReactionFacepileCollection
 readySelector
 readySelectorTimeout
 realHeight
