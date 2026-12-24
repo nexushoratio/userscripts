@@ -5026,7 +5026,7 @@
       super({
         spa: spa,
         // eslint-disable-next-line prefer-regex-literals
-        pathname: RegExp('/feed/update/.*', 'u'),
+        pathname: RegExp('^/(?:feed/update|posts)/.*', 'u'),
         readySelector: LinkedIn.pageReadySelector,
       });
 
