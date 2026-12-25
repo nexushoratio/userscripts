@@ -1227,96 +1227,10 @@
   }
 
   /**
-   * Advise a function with a try/except and annotations.
-   *
    * @todo [(#315)](https://github.com/nexushoratio/userscripts/issues/315)
-   * Migrating to `lib/nav`.
-   *
-   * This returns a function that wraps the provided function that posts
-   * exceptions to base issue message queue.
-   *
-   * The returned function is also annotated with an instance of this class
-   * using the property named `self`.
-   *
-   * As a result, the advised function can be called as normal, but also
-   * inspected for additional handling, such as registering it with a hotkey
-   * system.
-   *
-   * @example
-   * // Wrap an arrow function:
-   * foo = new Shortcut(
-   *   'c-c',
-   *   'Clear the console.',
-   *   () => {
-   *     console.clear();
-   *     console.log('I did it!', this);
-   *   }
-   * );
-   *
-   * // Search for instances:
-   * const keys = [];
-   * for (const prop of Object.values(this)) {
-   *   if (prop.self instanceof Shortcut) {
-   *     keys.push({seq: prop.self.seq, desc: prop.self.desc, func: prop});
-   *   }
-   * }
-   * ... Send keys off to service ...
+   * Remove this alias.
    */
-  class Shortcut {
-
-    /**
-     * @param {string} seq - Key sequence to activate this function.
-     * @param {string} desc - Human readable documentation about this
-     * function.
-     * @param {NexusHoratio.web~SimpleFunction} func - Function to wrap,
-     * usually in the form of an arrow function.  Keep JS `this` magic in
-     * mind!
-     */
-    constructor(seq, desc, func) {
-      this.#seq = seq;
-      this.#desc = desc;
-      this.#func = func;
-      this.wrapper.self = this;
-      return this.wrapper;
-    }
-
-    /** @type {string} */
-    get desc() {
-      return this.#desc;
-    }
-
-    /** @type {Function} */
-    get func() {
-      return this.#func;
-    }
-
-    /** @type {string} */
-    get seq() {
-      return this.#seq;
-    }
-
-    wrapper = () => {
-      try {
-        this.#func();
-      } catch (e) {
-        const output = [
-          `${this.wrapper.name} caught error:`,
-          `Sequence: ${this.#seq}`,
-          `Description: ${this.#desc}`,
-          e.message,
-        ];
-        if (e.cause) {
-          output.push(e.cause);
-        }
-        NH.base.issues.post(...output);
-      }
-    }
-
-    #desc
-    #func
-    #seq
-
-  }
+  const Shortcut = NH.nav.Shortcut;
 
   /**
    * @external VMShortcuts
