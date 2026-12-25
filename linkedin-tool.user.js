@@ -280,7 +280,7 @@
 
   const globalIssues = [
     ish('', 'Minor internal improvements', '9999'),
-    ish('167', 'Refactor into libraries', '2026-11-25'),
+    ish('167', 'Refactor into libraries', '2026-12-25'),
     ish(
       '295',
       'Navigating from *Style-2* page to *Style-1* page breaks LIT',
@@ -289,7 +289,6 @@
     ish('303', 'Keys are captured while editing text', '2026-12-21'),
     ish('360', 'Support **Search Results All** page', '2026-12-03'),
     ish('386', 'Support **Games** pages', '2026-11-29'),
-    ish('260', 'Support **Job tracker** page', '2026-11-03'),
     ish(
       '396',
       '**Profile**: *Suggested for You* scroller is failing',
@@ -304,7 +303,7 @@
       '2026-12-22'
     ),
     ish('425', 'Make more use of `LinkedIn` selectors', '2026-10-25'),
-    ish('428', 'Support **Profile Viewers** page', '2026-11-25'),
+    ish('428', 'Support **Profile Viewers** page', '2026-12-25'),
     ish('436', 'Many icons have changed names', '2026-10-29'),
     ish('437', 'Support **Recruiter Views** page', '2026-11-30'),
     ish(
@@ -341,7 +340,7 @@
     ),
     ish('459', '**Events**: Unable to navigate to *Show all*', '2026-11-19'),
     ish('461', 'Support **All events** page', '2026-12-19'),
-    ish('468', 'Break up into smaller pieces', '2026-11-24'),
+    ish('468', 'Break up into smaller pieces', '2026-12-24'),
     ish('262', 'Support **Content analytics** Page', '2026-11-26'),
     ish('469', '**Notifications**: Computing duplicate UIDs', '2026-11-26'),
     ish('464', '`Scroller`: Move selectors into `#containers`', '2026-11-27'),
@@ -372,6 +371,32 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-24',
+      issues: ['456'],
+      subject: 'Always make `GM.getResourceText()` a `Promise`',
+    },
+    {
+      date: '2026-12-24',
+      issues: ['263'],
+      subject: 'Implement the primary scroller',
+    },
+    {
+      date: '2026-12-24',
+      issues: ['263'],
+      subject: 'Also support `/posts/` URLs' +
+        ' (as seen from *Copy link to post*)',
+    },
+    {
+      date: '2026-12-24',
+      issues: ['477'],
+      subject: 'Support the message post',
+    },
+    {
+      date: '2026-12-24',
+      issues: ['315'],
+      subject: 'Update to latest `lib/nav` to grab the `Shortcut` refactor',
+    },
     {
       date: '2026-12-22',
       issues: ['263'],
@@ -788,33 +813,6 @@
       date: '2026-11-26',
       issues: ['469'],
       subject: 'Mix in some unique text when computing the UID',
-    },
-    {
-      date: '2026-11-25',
-      issues: ['436'],
-      subject: 'Retire old selector for dismissing posts',
-    },
-    {
-      date: '2026-11-25',
-      issues: ['449'],
-      subject: 'Migrate the three users to `selectorIsNavbarProfileItem`',
-    },
-    {
-      date: '2026-11-24',
-      issues: ['468'],
-      subject: 'Update to latest `lib/base` to pick up new version of' +
-        ' `ensure()`',
-    },
-    {
-      date: '2026-11-24',
-      issues: ['260'],
-      subject: 'Mark as ready',
-    },
-    {
-      date: '2026-11-24',
-      issues: ['449'],
-      subject: 'Create `:is(...)` variant for the navbar profile item' +
-        ' selector',
     },
   ];
 
