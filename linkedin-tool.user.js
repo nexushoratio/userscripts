@@ -5013,9 +5013,6 @@
   /**
    * Class for handling Suggestions for you: Post View
    *
-   * @todo [(#263)](https://github.com/nexushoratio/userscripts/issues/263)
-   * Support **Post View** Page
-   *
    * @extends module:linkedin-tool~Page
    */
   class PostView extends Page {
@@ -5037,7 +5034,6 @@
 
       this.addService(VMKeyboardService)
         .setShortName(this.name)
-        .setNote('(WIP)')
         .addInstance(this);
 
       this.#initScrollers();
