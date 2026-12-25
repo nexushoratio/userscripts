@@ -1939,7 +1939,9 @@
       if (!this.#licenseData) {
         try {
           this.#licenseData = NH.userscript.licenseData();
-          this.#licenseData.content = GM.getResourceText('license');
+          this.#licenseData.content = Promise.resolve(
+            GM.getResourceText('license')
+          );
         } catch (e) {
           NH.base.issues.post(e.message);
           this.#licenseData = {
@@ -2075,8 +2077,10 @@
         license = F.b('iframe')
           .attrSet('title', id)
           .attrSet('style', 'flex-grow: 1;')
-          .attrSet('srcdoc', badPolicy(content))
           .build();
+        content.then((res) => {
+          license.srcdoc = badPolicy(res);
+        });
       } else {
         license = F.b('p')
           .append(F.b('a')
