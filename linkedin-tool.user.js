@@ -10606,7 +10606,7 @@
       () => {
         const el = this.sections.item;
         NH.web.clickElement(
-          el, ['.comments-comment-list__load-more-container > button']
+          el, [`${this.#selectorLoadMoreComments} [role="button"]`]
         );
       }
     );
