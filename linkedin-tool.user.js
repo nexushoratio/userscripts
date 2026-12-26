@@ -2,7 +2,7 @@
 // @name        LinkedIn Tool
 // @namespace   dalgoda@gmail.com
 // @match       https://www.linkedin.com/*
-// @inject-into content
+// @inject-into page
 // @noframes
 // @version     188
 // @author      Mike Castle
