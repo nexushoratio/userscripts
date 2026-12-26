@@ -187,7 +187,7 @@ def extract_snippet(code, line_number, parent, indent):  # pylint: disable=too-m
         elif words[0][0] == '#':
             snippet = Snippet(Type.PRIVATE_FIELD, code, line_number, parent)
         else:
-            if 'new Shortcut' in code:
+            if 'new Shortcut' in code or 'new NH.nav.Shortcut' in code:
                 snippet = Snippet(
                     Type.PUBLIC_METHOD, code, line_number, parent)
             else:
