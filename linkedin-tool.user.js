@@ -1851,9 +1851,7 @@
       if (!this.#licenseData) {
         try {
           this.#licenseData = NH.userscript.licenseData();
-          this.#licenseData.content = Promise.resolve(
-            GM.getResourceText('license')
-          );
+          this.#licenseData.content = GM.getResourceText('license');
         } catch (e) {
           NH.base.issues.post(e.message);
           this.#licenseData = {
@@ -1864,6 +1862,8 @@
           };
         }
       }
+
+      this.#licenseData.content = Promise.resolve(this.#licenseData.content);
 
       this.logger.leaving(me, this.#licenseData);
       return this.#licenseData;
