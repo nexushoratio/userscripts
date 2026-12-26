@@ -333,16 +333,10 @@
       '2026-12-12'
     ),
     ish('460', 'Support **Events Admin** page', '2026-12-18'),
-    ish(
-      '458',
-      'Create common method for clicking a floating portal menu item',
-      '2026-11-18'
-    ),
     ish('459', '**Events**: Unable to navigate to *Show all*', '2026-11-19'),
     ish('461', 'Support **All events** page', '2026-12-19'),
     ish('468', 'Break up into smaller pieces', '2026-12-24'),
     ish('262', 'Support **Content analytics** Page', '2026-11-26'),
-    ish('469', '**Notifications**: Computing duplicate UIDs', '2026-11-26'),
     ish('464', '`Scroller`: Move selectors into `#containers`', '2026-11-27'),
     ish('473', 'Some global navigation is not working', '2026-12-06'),
     ish('474', '**Events**: Secondary scroller it not working', '2026-12-10'),
@@ -371,6 +365,37 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-25',
+      issues: ['477'],
+      subject: 'Update the selector for loading more comments',
+    },
+    {
+      date: '2026-12-25',
+      issues: ['477'],
+      subject: 'Factor out a selector for reuse',
+    },
+    {
+      date: '2026-12-25',
+      issues: ['456'],
+      subject: 'Update `@inject-into` to use `page`',
+    },
+    {
+      date: '2026-12-25',
+      issues: ['456'],
+      subject: 'Move where the license is wrapped in a Promise',
+    },
+    {
+      date: '2026-12-25',
+      issues: ['315'],
+      subject: 'Replace implementation with an alias to the refactored' +
+        ' variant',
+    },
+    {
+      date: '2026-12-25',
+      issues: ['263'],
+      subject: 'Mark as complete',
+    },
     {
       date: '2026-12-24',
       issues: ['456'],
@@ -788,31 +813,6 @@
       date: '2026-11-27',
       issues: ['464'],
       subject: 'Update to latest `lib/widget` and `lib/nav`',
-    },
-    {
-      date: '2026-11-26',
-      issues: ['449'],
-      subject: 'Retire now unused `navbarProfileItemSelector`',
-    },
-    {
-      date: '2026-11-26',
-      issues: ['458'],
-      subject: 'Migrate `Feed` to `activateMenuItem()`',
-    },
-    {
-      date: '2026-11-26',
-      issues: ['458'],
-      subject: 'Wait for the requested menu item to get populated',
-    },
-    {
-      date: '2026-11-26',
-      issues: ['262'],
-      subject: 'Initial support for the **Content analytics** page',
-    },
-    {
-      date: '2026-11-26',
-      issues: ['469'],
-      subject: 'Mix in some unique text when computing the UID',
     },
   ];
 
