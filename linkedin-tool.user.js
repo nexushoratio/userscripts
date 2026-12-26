@@ -1239,17 +1239,17 @@
 
   /**
    * Integrates {@link external:VMShortcuts} with {@link
-   * module:linkedin-tool~Shortcut Shortcut}s.
+   * NexusHoratio.nav.Shortcut Shortcut}s.
    *
-   * Instances of classes that have {@link module:linkedin-tool~Shortcut
-   * Shortcut} properties on them can be added and removed to each instance of
-   * this service.  The shortcuts will be enabled/disabled as the service is
+   * Instances of classes that have {@link NexusHoratio.nav.Shortcut Shortcut}
+   * properties on them can be added and removed to each instance of this
+   * service.  The shortcuts will be enabled/disabled as the service is
    * activated/deactivated.  This can allow each service to have different
    * groups of shortcuts present.
    *
-   * All Shortcuts tie into {@link external:VMShortcuts}'s conditions.  These
-   * conditions are added once during instantiation and default to
-   * '!inputFocus'.
+   * All {@link NexusHoratio.nav.Shortcut Shortcuts} tie into {@link
+   * external:VMShortcuts}'s conditions.  These conditions are added once
+   * during instantiation and default to '!inputFocus'.
    *
    * The built in handler for browser `focus` events to update 'inputFocus'
    * can be enabled by executing:
@@ -1313,13 +1313,13 @@
     }
 
     /**
-     * Parse a {@link module:linkedin-tool~Shortcut#seq Shortcut#seq} and wrap
-     * it in HTML.
+     * Parse a {@link NexusHoratio.nav.Shortcut#seq Shortcut#seq} and wrap it
+     * in HTML.
      *
      * @example
      * 'a c-b' ->
      *   '<kbd><kbd>a</kbd> then <kbd>Ctrl</kbd> + <kbd>b</kbd></kbd>'
-     * @param {module:linkedin-tool~Shortcut#seq} seq - Keystroke sequence.
+     * @param {NexusHoratio.nav.Shortcut#seq} seq - Keystroke sequence.
      * @returns {string} Appropriately wrapped HTML.
      */
     static parseSeq(seq) {
@@ -1373,7 +1373,7 @@
       return this.#note;
     }
 
-    /** @type {module:linkedin-tool~Shortcut[]} */
+    /** @type {NexusHoratio.nav.Shortcut[]} */
     get shortcuts() {
       return this.#shortcuts;
     }
@@ -1390,8 +1390,8 @@
     }
 
     /**
-     * @param {object} instance - Object with {@link
-     * module:linkedin-tool~Shortcut Shortcut} properties.
+     * @param {object} instance - Object with {@link NexusHoratio.nav.Shortcut
+     * Shortcut} properties.
      * @returns {module:linkedin-tool~VMKeyboardService} This instance, for
      * chaining.
      */
@@ -1421,8 +1421,8 @@
     }
 
     /**
-     * @param {object} instance - Object with {@link
-     * module:linkedin-tool~Shortcut Shortcut} properties.
+     * @param {object} instance - Object with {@link NexusHoratio.nav.Shortcut
+     * Shortcut} properties.
      * @returns {module:linkedin-tool~VMKeyboardService} This instance, for
      * chaining.
      */
