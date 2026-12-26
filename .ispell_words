@@ -699,7 +699,6 @@ len
 libraryName
 licenseData
 LicenseData
-licenseHandler
 licenseTab
 lightgray
 likeItem
@@ -1179,6 +1178,7 @@ selectorIsPageReady
 selectorIsPrimaryContent
 selectorIsPrimaryNav
 selectorIsSidebar
+selectorLoadMoreComments
 selectorMenuString
 selectorNavbarProfileItemString
 selectorPageReadyArray

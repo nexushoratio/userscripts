@@ -10679,6 +10679,7 @@
     #entriesScrollerConfigs = new Map();
     #lastScroller
     #sectionsScroller
+    #selectorLoadMoreComments = `[${CKEY}*="replaceableLoadMoreComments"]`;
     #selectorTopcard = ':scope > div > div > div > div > div:first-child';
     #uidCommentRE =
     /^(?:replaceableComment_urn:li:comment:\()?(?<body>.*)\)/u;
@@ -10723,7 +10724,7 @@
             // Comments
             '[data-component-type="LazyColumn"] > div',
             // Load more comments
-            `[${CKEY}*="replaceableLoadMoreComments"]`,
+            this.#selectorLoadMoreComments,
           ],
         }
       );
