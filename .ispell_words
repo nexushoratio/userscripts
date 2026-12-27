@@ -246,7 +246,6 @@ createPolicy
 CreatorDashboardPerformance
 css
 cssClassName
-cta
 ctor
 CtorPage
 ctrlKey
@@ -1133,6 +1132,7 @@ SafeIdTestCase
 SalesInsightsOrHighlights
 savedConfigs
 savedOptions
+SavedPostsAndArticles
 saveOptions
 ScriptCat
 scriptHandler

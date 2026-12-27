@@ -9369,6 +9369,95 @@
   }
 
   /**
+   * Class for handling Suggestions for you: Post View
+   *
+   * @todo [(#264)](https://github.com/nexushoratio/userscripts/issues/264)
+   * Support **Saved Posts and Articles** Page
+   *
+   * @extends module:linkedin-tool~Page
+   */
+  class SavedPostsAndArticles extends Page {
+
+    /**
+     * @param {NexusHoratio.spa.SPA} spa - SPA instance that manages this
+     * {@link module:linkedin-tool~Page Page}.
+     */
+    constructor(spa) {
+      super({
+        spa: spa,
+        name: 'Saved Posts and Articles',
+        pathname: '/my-items/saved-posts/',
+        readySelector: LinkedIn.pageReadySelector,
+      });
+
+      this.addService(LinkedInStyleService)
+        .addStyles(LinkedIn.Style.ONE);
+
+      this.addService(VMKeyboardService)
+        .setShortName(this.name)
+        .setNote('(WIP)')
+        .addInstance(this);
+
+      this.#initScrollers();
+    }
+
+    /** @type {NexusHoratio.nav.Scroller} */
+    get primary() {
+      if (!this.#primaryScroller) {
+        throw new Error('WIP');
+      }
+      return this.#primaryScroller;
+    }
+
+    nextItem = new Shortcut(
+      'j',
+      'Next item',
+      () => {
+        this.primary.next();
+      }
+    );
+
+    prevItem = new Shortcut(
+      'k',
+      'Previous item',
+      () => {
+        this.primary.prev();
+      }
+    );
+
+    firstItem = new Shortcut(
+      '<',
+      'Go to first item',
+      () => {
+        this.primary.first();
+      }
+    );
+
+    lastItem = new Shortcut(
+      '>',
+      'Go to last item',
+      () => {
+        this.primary.last();
+      }
+    );
+
+    focusBrowser = new Shortcut(
+      'f',
+      'Change browser focus to current item',
+      () => {
+        this.primary.focus();
+      }
+    );
+
+    #primaryScroller
+
+    #initScrollers = () => {
+      this.logger.log('WIP');
+    }
+
+  }
+
+  /**
    * Class for handling the Creator Dashboard: Performance page.
    *
    * @extends module:linkedin-tool~Page
@@ -11531,12 +11620,6 @@
         '/verify/',
 
         /**
-         * @todo [(#264)](https://github.com/nexushoratio/userscripts/issues/264)
-         * Support **Saved Posts** Page
-         */
-        '/my-items/saved-posts/',
-
-        /**
          * @todo [(#265)](https://github.com/nexushoratio/userscripts/issues/265)
          * Support **Post analytics** Page
          */
@@ -11677,6 +11760,7 @@
   spa.register(Messaging);
   spa.register(Notifications);
   spa.register(Profile);
+  spa.register(SavedPostsAndArticles);
   spa.register(CreatorDashboardPerformance);
   spa.register(AnalyticsSearchAppearances);
   spa.register(AnalyticsCreatorContent);
