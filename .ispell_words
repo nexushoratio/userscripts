@@ -496,6 +496,7 @@ getPropertyValue
 getPrototypeOf
 getReprFunc
 getResourceText
+getResourceUrl
 getTabControls
 getType
 getValue
@@ -804,7 +805,6 @@ navbarAndFriendsElementsProcessor
 navbarAndFriendsFinder
 navbarHandler
 navbarMutationObserver
-navbarProfileItemSelector
 navbarResizeObserver
 navMe
 navSpacer

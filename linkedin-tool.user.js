@@ -25,6 +25,7 @@
 // @grant       GM.getValue
 // @grant       GM.setValue
 // @grant       GM.getResourceText
+// @grant       GM.getResourceUrl
 // @grant       window.onurlchange
 // ==/UserScript==
 
@@ -1849,21 +1850,21 @@
       this.logger.entered(me);
 
       if (!this.#licenseData) {
-        try {
-          this.#licenseData = NH.userscript.licenseData();
-          this.#licenseData.content = GM.getResourceText('license');
-        } catch (e) {
-          NH.base.issues.post(e.message);
-          this.#licenseData = {
-            id: e.case?.code.reason ?? 'Unknown',
-            url: '',
-            content: 'Unable to extract license data from the' +
-              ' userscript.  Please file a bug.',
-          };
+        this.#licenseData = {id: 'License'};
+        this.#licenseData.html = GM.getResourceText?.('license');
+        this.#licenseData.url = GM.getResourceUrl?.('license');
+        if (!this.#licenseData.html && !this.#licenseData.url) {
+          this.#licenseData.html = 'Userscript manager cannot extract' +
+            ' license information.';
         }
       }
 
-      this.#licenseData.content = Promise.resolve(this.#licenseData.content);
+      if (this.#licenseData.html) {
+        this.#licenseData.html = Promise.resolve(this.#licenseData.html);
+      }
+      if (this.#licenseData.url) {
+        this.#licenseData.url = Promise.resolve(this.#licenseData.url);
+      }
 
       this.logger.leaving(me, this.#licenseData);
       return this.#licenseData;
@@ -1983,23 +1984,22 @@
       const me = this.licenseTab.name;
       this.logger.entered(me);
 
-      const {id, url, content} = this.licenseData;
-      let license = null;
-      if (content) {
-        license = F.b('iframe')
-          .attrSet('title', id)
-          .attrSet('style', 'flex-grow: 1;')
-          .build();
-        content.then((res) => {
+      const {id, url, html} = this.licenseData;
+      const license = F.b('iframe')
+        .attrSet('title', id)
+        .attrSet('style', 'flex-grow: 1;')
+        .build();
+
+      if (html) {
+        html.then((res) => {
           license.srcdoc = badPolicy(res);
         });
       } else {
-        license = F.b('p')
-          .append(F.b('a')
-            .attrSet('href', url)
-            .append(id))
-          .build();
+        url.then((res) => {
+          license.src = res;
+        });
       }
+
       const tab = {
         name: 'License',
         content: license,
