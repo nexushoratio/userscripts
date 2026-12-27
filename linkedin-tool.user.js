@@ -3974,12 +3974,6 @@
         if (this.spa.details.pageStyle === LinkedIn.Style.ONE) {
           this.#gotoNavLink('feed');
         } else {
-
-          /**
-           * @todo [(#436)](https://github.com/nexushoratio/userscripts/issues/436)
-           * Retire this old target after a while.
-           */
-          this.#gotoNavIcon('home');
           this.#gotoNavIcon('house');
         }
       }
@@ -4028,12 +4022,6 @@
         if (this.spa.details.pageStyle === LinkedIn.Style.ONE) {
           this.#gotoNavButton('More');
         } else {
-
-          /**
-           * @todo [(#436)](https://github.com/nexushoratio/userscripts/issues/436)
-           * Retire this old target after a while.
-           */
-          this.#gotoNavIcon('menu');
           this.#gotoNavIcon('bars');
         }
       }
@@ -4453,15 +4441,7 @@
       'Repost current post',
       () => {
         const el = this.#getPostFooter();
-        NH.web.clickElement(el, [
-
-          /**
-           * @todo [(#436)](https://github.com/nexushoratio/userscripts/issues/436)
-           * Retire `report` after a while.
-           */
-          ':has(> * > svg[id^="repost"])',
-          ':has(> * > svg[id^="arrows-swap"])',
-        ]);
+        NH.web.clickElement(el, [':has(> * > svg[id^="arrows-swap"])']);
       }
     );
 
@@ -4470,15 +4450,7 @@
       'Send current post privately',
       () => {
         const el = this.#getPostFooter();
-        NH.web.clickElement(el, [
-
-          /**
-           * @todo [(#436)](https://github.com/nexushoratio/userscripts/issues/436)
-           * Retire `send` after a while.
-           */
-          ':has(> * > svg[id^="send"])',
-          ':has(> * > svg[id^="paper-plane"])',
-        ]);
+        NH.web.clickElement(el, [':has(> * > svg[id^="paper-plane"])']);
       }
     );
 
