@@ -4947,7 +4947,6 @@
         .addStyles(LinkedIn.Style.TWO);
 
       this.addService(VMKeyboardService)
-        .setShortName(this.name)
         .addInstance(this);
 
       this.#initScrollers();
