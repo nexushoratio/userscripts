@@ -313,7 +313,7 @@
       '2026-11-29'
     ),
     ish('439', 'Support **Explorer Career Insights** page', '2026-11-28'),
-    ish('440', 'Support **Resumes and application data** page', '2026-11-27'),
+    ish('440', 'Support **Resumes and application data** page', '2026-12-27'),
     ish('443', 'Support **Manage events** page', '2026-12-01'),
     ish('446', 'Support **Creator Dashboard: Content** page', '2026-12-05'),
     ish('447', 'Support **Creator: Monetization** page', '2026-12-05'),
@@ -363,9 +363,46 @@
     ish('314', '`Shortcut`: Make "trusted"', '2026-12-19'),
     ish('315', '`Shortcut`: Factor out of LIT', '2026-12-21'),
     ish('263', 'Support **Post View** Page', '2026-12-22'),
+    ish('264', 'Support **Saved Posts and Articles** Page', '2026-12-26'),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-26',
+      issues: ['436'],
+      subject: 'Retire old selectors',
+    },
+    {
+      date: '2026-12-26',
+      issues: ['264'],
+      subject: 'Initial support for **Saved Posts and Articles**',
+    },
+    {
+      date: '2026-12-26',
+      issues: ['263'],
+      subject: 'Remove unnecessary call to `.setShortName()`',
+    },
+    {
+      date: '2026-12-26',
+      issues: ['456'],
+      subject: 'Revert "Update `@inject-into` to use `page`."',
+    },
+    {
+      date: '2026-12-26',
+      issues: ['456'],
+      subject: 'Use `getResourceUrl()` as a fallback for `getResourceText()`',
+    },
+    {
+      date: '2026-12-26',
+      issues: ['477'],
+      subject: 'Retire support for <kbd><kbd>A</kbd></kbd>ttend and' +
+        ' <kbd><kbd>S</kbd></kbd>hare',
+    },
+    {
+      date: '2026-12-26',
+      issues: ['315'],
+      subject: 'JSDoc: Update references to refactored variant',
+    },
     {
       date: '2026-12-25',
       issues: ['477'],
@@ -799,21 +836,6 @@
       date: '2026-11-28',
       issues: ['449'],
       subject: 'Factor out the template literals into a function',
-    },
-    {
-      date: '2026-11-27',
-      issues: ['436'],
-      subject: 'Retire old selector for finding the common menu',
-    },
-    {
-      date: '2026-11-27',
-      issues: ['262'],
-      subject: 'Implement the primary scroller',
-    },
-    {
-      date: '2026-11-27',
-      issues: ['464'],
-      subject: 'Update to latest `lib/widget` and `lib/nav`',
     },
   ];
 
