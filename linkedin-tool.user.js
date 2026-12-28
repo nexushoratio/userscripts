@@ -3568,8 +3568,6 @@
      * It computes a top margin that works nicely for consistently positioning
      * items.
      *
-     * Currently only tested with Style.ONE pages.
-     *
      * @method
      * @implements {NexusHoratio.web.StyleService~ElementsProcessor}
      * @param {NexusHoratio.web.StyleService~ElementMap} elements - Elements
