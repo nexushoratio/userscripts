@@ -312,7 +312,7 @@
       'Support **Profile key skill suggestions** page',
       '2026-11-29'
     ),
-    ish('439', 'Support **Explorer Career Insights** page', '2026-11-28'),
+    ish('439', 'Support **Explorer Career Insights** page', '2026-12-28'),
     ish('440', 'Support **Resumes and application data** page', '2026-12-27'),
     ish('443', 'Support **Manage events** page', '2026-12-01'),
     ish('446', 'Support **Creator Dashboard: Content** page', '2026-12-05'),
@@ -367,6 +367,27 @@
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-28',
+      issues: ['477'],
+      subject: 'Migrate to `openCommonMenu()` (this *almost* works all' +
+        ' of the time)',
+    },
+    {
+      date: '2026-12-28',
+      issues: ['315'],
+      subject: 'Change tests from using `Shortcut` to `NH.nav.Shortcut`',
+    },
+    {
+      date: '2026-12-28',
+      issues: ['315'],
+      subject: 'JSDoc: Minor tweak for format',
+    },
+    {
+      date: '2026-12-28',
+      issues: ['425'],
+      subject: 'Update opinion on `navbarAndFriends*` and Style-2 pages',
+    },
     {
       date: '2026-12-26',
       issues: ['436'],
@@ -821,21 +842,6 @@
       date: '2026-11-29',
       issues: [''],
       subject: 'Update stale shortcut descriptions',
-    },
-    {
-      date: '2026-11-28',
-      issues: ['449'],
-      subject: 'Create `:is(...)` variants for the rest of the selectors',
-    },
-    {
-      date: '2026-11-28',
-      issues: ['449'],
-      subject: 'Correct a missing `:is(...)` in a selector',
-    },
-    {
-      date: '2026-11-28',
-      issues: ['449'],
-      subject: 'Factor out the template literals into a function',
     },
   ];
 
