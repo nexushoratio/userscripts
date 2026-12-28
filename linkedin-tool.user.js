@@ -1427,7 +1427,7 @@
       } else {
         const keyboard = new VM.shortcut.KeyboardService();
         for (const [key, value] of Object.entries(instance)) {
-          if (value.self instanceof Shortcut) {
+          if (value.self instanceof NH.nav.Shortcut) {
             // While we are here, give the function a name.
             Object.defineProperty(value, 'name', {value: key});
             keyboard.register(
@@ -1542,7 +1542,7 @@
       this.#shortcuts = [];
       for (const instance of this.#keyboards.keys()) {
         for (const prop of Object.values(instance)) {
-          if (prop.self instanceof Shortcut) {
+          if (prop.self instanceof NH.nav.Shortcut) {
             this.#shortcuts.push({seq: prop.self.seq, desc: prop.self.desc});
           }
         }
