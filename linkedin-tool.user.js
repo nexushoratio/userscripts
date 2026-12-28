@@ -10706,20 +10706,7 @@
       '=',
       'Open the <button>⋯</button> menu',
       () => {
-        // This seems to match only the the menu buttons.
-        const selector = [
-          '.artdeco-button--1',
-          '.artdeco-button--circle',
-          '.artdeco-dropdown__trigger',
-        ].join('');
-        let el = this.#lastScroller.item;
-        const rc = NH.web.clickElement(el, [selector]);
-        // If either no active scroller OR in an item that does not have a
-        // menu, fall back to main.
-        if (!rc) {
-          el = document.querySelector('main');
-          NH.web.clickElement(el, [selector]);
-        }
+        this.openCommonMenu(this.#lastScroller?.item);
       }
     );
 
