@@ -1270,7 +1270,7 @@
    * activated/deactivated.  This can allow each service to have different
    * groups of shortcuts present.
    *
-   * All {@link NexusHoratio.nav.Shortcut Shortcuts} tie into {@link
+   * All {@link NexusHoratio.nav.Shortcut Shortcut}s tie into {@link
    * external:VMShortcuts}'s conditions.  These conditions are added once
    * during instantiation and default to '!inputFocus'.
    *
