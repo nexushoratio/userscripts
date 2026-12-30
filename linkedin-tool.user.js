@@ -10839,6 +10839,7 @@
           this.scrollerClassName,
         ],
         snapToTop: true,
+        watchForClicks: false,
       };
 
       this.#sectionsScroller = new NH.nav.Scroller(what, how);
