@@ -2064,6 +2064,8 @@
     static #selectorAsideArray = [
       // Style 1
       'aside.scaffold-layout__aside',
+      // Style 1.5 (Saved Posts)
+      'main.grid > section + aside',
       // Style 2
       '#workspace > div > div > section + aside',
       // Style 2.1
@@ -2089,6 +2091,8 @@
     static #selectorPrimaryContentArray = [
       // Style 1
       '.scaffold-layout main',
+      // Style 1.5 (Saved Posts)
+      'main.grid > section',
       // Style 2
       '#workspace > div > div > section',
       // Style 2.1
@@ -2113,6 +2117,8 @@
     static #selectorSidebarArray = [
       // Style 1
       'aside.scaffold-layout__sidebar',
+      // Style 1.5 (Saved Posts)
+      'main.grid > aside:has(+ section)',
       // Style 2
       '#workspace > div > div > aside:has(+ section)',
     ];
