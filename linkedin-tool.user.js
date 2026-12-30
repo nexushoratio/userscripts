@@ -3038,7 +3038,9 @@
           .querySelectorAll('svg:not([id^="home"]) + span');
         if (badges.length > NH.base.ONE_ITEM) {
           const ignore = new Set([
+            'bottom',
             'inline-size',
+            'inset-block-end',
             'inset-inline-end',
             'opacity',
             'perspective-origin',
