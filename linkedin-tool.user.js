@@ -1256,12 +1256,6 @@
   }
 
   /**
-   * @todo [(#315)](https://github.com/nexushoratio/userscripts/issues/315)
-   * Remove this alias.
-   */
-  const Shortcut = NH.nav.Shortcut;
-
-  /**
    * @external VMShortcuts
    * @see {@link https://violentmonkey.github.io/guide/keyboard-shortcuts/}
    */
@@ -3850,7 +3844,7 @@
       this.#logger = new NH.base.Logger(`[${this.constructor.name}]`);
     }
 
-    clearConsole = new Shortcut(
+    clearConsole = new NH.nav.Shortcut(
       'c-c c-c',
       'Clear the debug console',
       () => {
@@ -3858,7 +3852,7 @@
       }
     );
 
-    activeElement = new Shortcut(
+    activeElement = new NH.nav.Shortcut(
       'c-c c-a',
       'Log the active element',
       () => {
@@ -3872,7 +3866,7 @@
       }
     );
 
-    dumpWatched = new Shortcut(
+    dumpWatched = new NH.nav.Shortcut(
       'c-c c-d',
       'Dump watched elements (help find a readySelector)',
       () => {
@@ -3920,7 +3914,7 @@
       }
     );
 
-    resetScrollers = new Shortcut(
+    resetScrollers = new NH.nav.Shortcut(
       'c-c c-s',
       'Reset all Scroller IDs',
       () => {
@@ -3974,7 +3968,7 @@
       }
     }
 
-    info = new Shortcut(
+    info = new NH.nav.Shortcut(
       '?',
       'Show this information view',
       () => {
@@ -3986,7 +3980,7 @@
       }
     );
 
-    gotoSearch = new Shortcut(
+    gotoSearch = new NH.nav.Shortcut(
       '/',
       'Go to Search box',
       () => {
@@ -4001,7 +3995,7 @@
       }
     );
 
-    goHome = new Shortcut(
+    goHome = new NH.nav.Shortcut(
       'g h',
       'Go Home (aka, Feed)',
       () => {
@@ -4013,7 +4007,7 @@
       }
     );
 
-    gotoMyNetwork = new Shortcut(
+    gotoMyNetwork = new NH.nav.Shortcut(
       'g w',
       'Go to My Network',
       () => {
@@ -4021,7 +4015,7 @@
       }
     );
 
-    gotoJobs = new Shortcut(
+    gotoJobs = new NH.nav.Shortcut(
       'g j',
       'Go to Jobs',
       () => {
@@ -4029,7 +4023,7 @@
       }
     );
 
-    gotoMessaging = new Shortcut(
+    gotoMessaging = new NH.nav.Shortcut(
       'g m',
       'Go to Messaging',
       () => {
@@ -4041,7 +4035,7 @@
       }
     );
 
-    gotoNotifications = new Shortcut(
+    gotoNotifications = new NH.nav.Shortcut(
       'g n',
       'Go to Notifications',
       () => {
@@ -4049,7 +4043,7 @@
       }
     );
 
-    gotoMenu = new Shortcut(
+    gotoMenu = new NH.nav.Shortcut(
       'g =',
       'Go to More menu',
       () => {
@@ -4061,7 +4055,7 @@
       }
     );
 
-    gotoProfile = new Shortcut(
+    gotoProfile = new NH.nav.Shortcut(
       'g p',
       'Go to Profile (aka, Me)',
       () => {
@@ -4075,7 +4069,7 @@
       }
     );
 
-    gotoBusiness = new Shortcut(
+    gotoBusiness = new NH.nav.Shortcut(
       'g b',
       'Go to Business',
       () => {
@@ -4087,7 +4081,7 @@
       }
     );
 
-    gotoLearning = new Shortcut(
+    gotoLearning = new NH.nav.Shortcut(
       'g l',
       'Go to Learning',
       () => {
@@ -4095,7 +4089,7 @@
       }
     );
 
-    focusOnSidebar = new Shortcut(
+    focusOnSidebar = new NH.nav.Shortcut(
       ',',
       'Focus on the left/top sidebar (not always present)',
       () => {
@@ -4103,7 +4097,7 @@
       }
     );
 
-    focusOnAside = new Shortcut(
+    focusOnAside = new NH.nav.Shortcut(
       '.',
       'Focus on the right/bottom sidebar (not always present)',
       () => {
@@ -4260,7 +4254,7 @@
       return this.#postScroller;
     }
 
-    nextPost = new Shortcut(
+    nextPost = new NH.nav.Shortcut(
       'j',
       'Next post',
       () => {
@@ -4268,7 +4262,7 @@
       }
     );
 
-    prevPost = new Shortcut(
+    prevPost = new NH.nav.Shortcut(
       'k',
       'Previous post',
       () => {
@@ -4276,7 +4270,7 @@
       }
     );
 
-    nextComment = new Shortcut(
+    nextComment = new NH.nav.Shortcut(
       'n',
       'Next comment',
       () => {
@@ -4284,7 +4278,7 @@
       }
     );
 
-    prevComment = new Shortcut(
+    prevComment = new NH.nav.Shortcut(
       'p',
       'Previous comment',
       () => {
@@ -4292,7 +4286,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first post or comment',
       () => {
@@ -4300,7 +4294,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last post or comment currently loaded',
       () => {
@@ -4308,7 +4302,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -4316,7 +4310,7 @@
       }
     );
 
-    showComments = new Shortcut(
+    showComments = new NH.nav.Shortcut(
       'c',
       'Show comments',
       () => {  // eslint-disable-line max-lines-per-function
@@ -4376,7 +4370,7 @@
       }
     );
 
-    showMore = new Shortcut(
+    showMore = new NH.nav.Shortcut(
       'm',
       'Show more of current post or comment',
       () => {
@@ -4385,7 +4379,7 @@
       }
     );
 
-    loadMorePosts = new Shortcut(
+    loadMorePosts = new NH.nav.Shortcut(
       'l',
       'Load more posts (if the <button>New Posts</button> button' +
         ' is available)',
@@ -4430,7 +4424,7 @@
       }
     );
 
-    viewReactions = new Shortcut(
+    viewReactions = new NH.nav.Shortcut(
       'v r',
       'View reactions on current post or comment',
       () => {
@@ -4439,7 +4433,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open closest <button>⋯</button> menu',
       () => {
@@ -4447,7 +4441,7 @@
       }
     );
 
-    likeItem = new Shortcut(
+    likeItem = new NH.nav.Shortcut(
       'L',
       'Like current post or comment',
       () => {
@@ -4456,7 +4450,7 @@
       }
     );
 
-    commentOnItem = new Shortcut(
+    commentOnItem = new NH.nav.Shortcut(
       'C',
       'Comment on current post or comment',
       () => {
@@ -4470,7 +4464,7 @@
       }
     );
 
-    repost = new Shortcut(
+    repost = new NH.nav.Shortcut(
       'R',
       'Repost current post',
       () => {
@@ -4479,7 +4473,7 @@
       }
     );
 
-    sendPost = new Shortcut(
+    sendPost = new NH.nav.Shortcut(
       'S',
       'Send current post privately',
       () => {
@@ -4488,7 +4482,7 @@
       }
     );
 
-    gotoShare = new Shortcut(
+    gotoShare = new NH.nav.Shortcut(
       'P',
       `Go to the share box to start a post or ${this.ctor.#tabSnippet} ` +
         'to the other creator options',
@@ -4499,7 +4493,7 @@
       }
     );
 
-    toggleItem = new Shortcut(
+    toggleItem = new NH.nav.Shortcut(
       'X',
       'Toggle hiding current item',
       async () => {
@@ -4541,7 +4535,7 @@
       }
     );
 
-    nextPostPlus = new Shortcut(
+    nextPostPlus = new NH.nav.Shortcut(
       'J',
       'Toggle hiding current post, then next post',
       async () => {
@@ -4551,7 +4545,7 @@
       }
     );
 
-    prevPostPlus = new Shortcut(
+    prevPostPlus = new NH.nav.Shortcut(
       'K',
       'Toggle hiding current post, then previous post',
       async () => {
@@ -4963,7 +4957,7 @@
       return this.#primaryScroller;
     }
 
-    nextItem = new Shortcut(
+    nextItem = new NH.nav.Shortcut(
       'j',
       'Next item',
       () => {
@@ -4971,7 +4965,7 @@
       }
     );
 
-    prevItem = new Shortcut(
+    prevItem = new NH.nav.Shortcut(
       'k',
       'Previous item',
       () => {
@@ -4979,7 +4973,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first item',
       () => {
@@ -4987,7 +4981,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last item',
       () => {
@@ -4995,7 +4989,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -5164,7 +5158,7 @@
       return this.#individualScroller;
     }
 
-    nextCollection = new Shortcut(
+    nextCollection = new NH.nav.Shortcut(
       'j',
       'Next collection card',
       () => {
@@ -5172,7 +5166,7 @@
       }
     );
 
-    prevCollection = new Shortcut(
+    prevCollection = new NH.nav.Shortcut(
       'k',
       'Previous collection card',
       () => {
@@ -5180,7 +5174,7 @@
       }
     );
 
-    nextIndividual = new Shortcut(
+    nextIndividual = new NH.nav.Shortcut(
       'n',
       'Next individual item in collection',
       () => {
@@ -5188,7 +5182,7 @@
       }
     );
 
-    prevIndividual = new Shortcut(
+    prevIndividual = new NH.nav.Shortcut(
       'p',
       'Previous individual item in collection',
       () => {
@@ -5196,7 +5190,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to the first collection card or individual item',
       () => {
@@ -5204,7 +5198,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to the last collection card or individual item',
       () => {
@@ -5212,7 +5206,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current card/item',
       () => {
@@ -5220,7 +5214,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open closest <button>⋯</button> menu',
       () => {
@@ -5228,7 +5222,7 @@
       }
     );
 
-    tabList = new Shortcut(
+    tabList = new NH.nav.Shortcut(
       'l',
       'Focus on Manage invitations tab list',
       () => {
@@ -5240,7 +5234,7 @@
       }
     );
 
-    engageIndividual = new Shortcut(
+    engageIndividual = new NH.nav.Shortcut(
       'E',
       'Engage the individual (Connect, Follow, Join, Message, etc)',
       () => {
@@ -5260,7 +5254,7 @@
       }
     );
 
-    likeItem = new Shortcut(
+    likeItem = new NH.nav.Shortcut(
       'L',
       'Like current item',
       () => {
@@ -5269,7 +5263,7 @@
       }
     );
 
-    commentOnItem = new Shortcut(
+    commentOnItem = new NH.nav.Shortcut(
       'C',
       'Comment on current item',
       () => {
@@ -5278,7 +5272,7 @@
       }
     );
 
-    dismissIndividual = new Shortcut(
+    dismissIndividual = new NH.nav.Shortcut(
       'X',
       'Dismiss current item',
       () => {
@@ -5496,7 +5490,7 @@
       return this.#inviteScroller;
     }
 
-    nextInvite = new Shortcut(
+    nextInvite = new NH.nav.Shortcut(
       'j',
       'Next invitation',
       () => {
@@ -5504,7 +5498,7 @@
       }
     );
 
-    prevInvite = new Shortcut(
+    prevInvite = new NH.nav.Shortcut(
       'k',
       'Previous invitation',
       () => {
@@ -5512,7 +5506,7 @@
       }
     );
 
-    firstInvite = new Shortcut(
+    firstInvite = new NH.nav.Shortcut(
       '<',
       'Go to the first invitation',
       () => {
@@ -5520,7 +5514,7 @@
       }
     );
 
-    lastInvite = new Shortcut(
+    lastInvite = new NH.nav.Shortcut(
       '>',
       'Go to the last invitation',
       () => {
@@ -5528,7 +5522,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -5536,7 +5530,7 @@
       }
     );
 
-    showMore = new Shortcut(
+    showMore = new NH.nav.Shortcut(
       'm',
       'Show more of current invite',
       () => {
@@ -5545,7 +5539,7 @@
       }
     );
 
-    viewInviter = new Shortcut(
+    viewInviter = new NH.nav.Shortcut(
       'i',
       'View invite principal',
       () => {
@@ -5559,7 +5553,7 @@
       }
     );
 
-    viewTarget = new Shortcut(
+    viewTarget = new NH.nav.Shortcut(
       't',
       'View invitation target ' +
         '(may not be the same as inviter, e.g., Newsletter)',
@@ -5573,7 +5567,7 @@
       }
     );
 
-    tabList = new Shortcut(
+    tabList = new NH.nav.Shortcut(
       'l',
       'Focus on Manage invitations tab list',
       () => {
@@ -5583,7 +5577,7 @@
       }
     );
 
-    acceptInvite = new Shortcut(
+    acceptInvite = new NH.nav.Shortcut(
       'A',
       'Accept invite',
       () => {
@@ -5592,7 +5586,7 @@
       }
     );
 
-    ignoreInvite = new Shortcut(
+    ignoreInvite = new NH.nav.Shortcut(
       'I',
       'Ignore invite',
       () => {
@@ -5601,7 +5595,7 @@
       }
     );
 
-    connectSuggestion = new Shortcut(
+    connectSuggestion = new NH.nav.Shortcut(
       'C',
       'Connect with suggestion',
       () => {
@@ -5611,7 +5605,7 @@
       }
     );
 
-    messageInviter = new Shortcut(
+    messageInviter = new NH.nav.Shortcut(
       'M',
       'Message inviter',
       () => {
@@ -5620,7 +5614,7 @@
       }
     );
 
-    withDraw = new Shortcut(
+    withDraw = new NH.nav.Shortcut(
       'W',
       'Withdraw invitation',
       () => {
@@ -5640,7 +5634,7 @@
       }
     );
 
-    dismissInvite = new Shortcut(
+    dismissInvite = new NH.nav.Shortcut(
       'X',
       'Dismiss invitation (after accepting or ignoring)',
       () => {
@@ -5750,7 +5744,7 @@
       return this.#cardsScroller;
     }
 
-    nextCard = new Shortcut(
+    nextCard = new NH.nav.Shortcut(
       'j',
       'Next card',
       () => {
@@ -5758,7 +5752,7 @@
       }
     );
 
-    prevCard = new Shortcut(
+    prevCard = new NH.nav.Shortcut(
       'k',
       'Previous card',
       () => {
@@ -5766,7 +5760,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first card',
       () => {
@@ -5774,7 +5768,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last card',
       () => {
@@ -5782,7 +5776,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -5910,7 +5904,7 @@
       return this.#sectionScroller;
     }
 
-    nextSection = new Shortcut(
+    nextSection = new NH.nav.Shortcut(
       'j',
       'Next section',
       () => {
@@ -5918,7 +5912,7 @@
       }
     );
 
-    prevSection = new Shortcut(
+    prevSection = new NH.nav.Shortcut(
       'k',
       'Previous section',
       () => {
@@ -5926,7 +5920,7 @@
       }
     );
 
-    nextJob = new Shortcut(
+    nextJob = new NH.nav.Shortcut(
       'n',
       'Next job',
       () => {
@@ -5934,7 +5928,7 @@
       }
     );
 
-    prevJob = new Shortcut(
+    prevJob = new NH.nav.Shortcut(
       'p',
       'Previous job',
       () => {
@@ -5942,7 +5936,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to to first section or job',
       () => {
@@ -5950,7 +5944,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last section or job currently loaded',
       () => {
@@ -5958,7 +5952,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current section or job',
       () => {
@@ -5966,7 +5960,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open closest <button>⋯</button> menu',
       () => {
@@ -5974,7 +5968,7 @@
       }
     );
 
-    loadMoreSections = new Shortcut(
+    loadMoreSections = new NH.nav.Shortcut(
       'l',
       'Load more sections',
       () => {
@@ -5984,7 +5978,7 @@
       }
     );
 
-    toggleDismissJob = new Shortcut(
+    toggleDismissJob = new NH.nav.Shortcut(
       'X',
       'Toggle dismissing job',
       () => {
@@ -6210,7 +6204,7 @@
       return this.#paginationScroller;
     }
 
-    nextJob = new Shortcut(
+    nextJob = new NH.nav.Shortcut(
       'j',
       'Next job card',
       () => {
@@ -6218,7 +6212,7 @@
       }
     );
 
-    prevJob = new Shortcut(
+    prevJob = new NH.nav.Shortcut(
       'k',
       'Previous job card',
       () => {
@@ -6226,7 +6220,7 @@
       }
     );
 
-    nextDetail = new Shortcut(
+    nextDetail = new NH.nav.Shortcut(
       'n',
       'Next job detail',
       () => {
@@ -6234,7 +6228,7 @@
       }
     );
 
-    prevDetail = new Shortcut(
+    prevDetail = new NH.nav.Shortcut(
       'p',
       'Previous job detail',
       () => {
@@ -6242,7 +6236,7 @@
       }
     );
 
-    nextResultsPage = new Shortcut(
+    nextResultsPage = new NH.nav.Shortcut(
       'N',
       'Next results page',
       () => {
@@ -6250,7 +6244,7 @@
       }
     );
 
-    prevResultsPage = new Shortcut(
+    prevResultsPage = new NH.nav.Shortcut(
       'P',
       'Previous results page',
       () => {
@@ -6258,7 +6252,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first job or results page',
       () => {
@@ -6266,7 +6260,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last job currently loaded or results page',
       () => {
@@ -6274,7 +6268,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Move browser focus to most recently selected item',
       () => {
@@ -6282,7 +6276,7 @@
       }
     );
 
-    detailsPane = new Shortcut(
+    detailsPane = new NH.nav.Shortcut(
       'd',
       'Move browser focus to the details pane',
       () => {
@@ -6292,7 +6286,7 @@
       }
     );
 
-    tabList = new Shortcut(
+    tabList = new NH.nav.Shortcut(
       'l',
       'Focus on discovery tab list (has native scrolling using arrows)',
       () => {
@@ -6303,7 +6297,7 @@
       }
     );
 
-    openShareMenu = new Shortcut(
+    openShareMenu = new NH.nav.Shortcut(
       's',
       'Open share menu',
       () => {
@@ -6311,7 +6305,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open the <button>⋯</button> menu',
       () => {
@@ -6321,7 +6315,7 @@
       }
     );
 
-    applyToJob = new Shortcut(
+    applyToJob = new NH.nav.Shortcut(
       'A',
       'Apply to job (or previous application)',
       () => {
@@ -6334,7 +6328,7 @@
       }
     );
 
-    toggleSaveJob = new Shortcut(
+    toggleSaveJob = new NH.nav.Shortcut(
       'S',
       'Toggle saving job',
       () => {
@@ -6344,7 +6338,7 @@
       }
     );
 
-    toggleDismissJob = new Shortcut(
+    toggleDismissJob = new NH.nav.Shortcut(
       'X',
       'Toggle dismissing job, if available',
       () => {
@@ -6352,7 +6346,7 @@
       }
     );
 
-    nextJobPlus = new Shortcut(
+    nextJobPlus = new NH.nav.Shortcut(
       'J',
       'Toggle dismissing then next job card',
       () => {
@@ -6361,7 +6355,7 @@
       }
     );
 
-    prevJobPlus = new Shortcut(
+    prevJobPlus = new NH.nav.Shortcut(
       'K',
       'Toggle dismissing then previous job card',
       () => {
@@ -6370,7 +6364,7 @@
       }
     );
 
-    toggleFollowCompany = new Shortcut(
+    toggleFollowCompany = new NH.nav.Shortcut(
       'F',
       'Toggle following company',
       () => {
@@ -6378,7 +6372,7 @@
       }
     );
 
-    toggleAlert = new Shortcut(
+    toggleAlert = new NH.nav.Shortcut(
       'L',
       'Toggle the job search aLert, if available',
       () => {
@@ -6776,7 +6770,7 @@
       return this.#entryScroller;
     }
 
-    nextCard = new Shortcut(
+    nextCard = new NH.nav.Shortcut(
       'j',
       'Next card',
       () => {
@@ -6784,7 +6778,7 @@
       }
     );
 
-    prevCard = new Shortcut(
+    prevCard = new NH.nav.Shortcut(
       'k',
       'Previous card',
       () => {
@@ -6792,7 +6786,7 @@
       }
     );
 
-    nextEntry = new Shortcut(
+    nextEntry = new NH.nav.Shortcut(
       'n',
       'Next entry in a section',
       () => {
@@ -6800,7 +6794,7 @@
       }
     );
 
-    prevEntry = new Shortcut(
+    prevEntry = new NH.nav.Shortcut(
       'p',
       'Previous entry in a section',
       () => {
@@ -6808,7 +6802,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to the first item',
       () => {
@@ -6816,7 +6810,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to the last item',
       () => {
@@ -6824,7 +6818,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -6832,7 +6826,7 @@
       }
     );
 
-    showMore = new Shortcut(
+    showMore = new NH.nav.Shortcut(
       'm',
       'Show more of current item',
       () => {
@@ -6843,7 +6837,7 @@
       }
     );
 
-    applyToJob = new Shortcut(
+    applyToJob = new NH.nav.Shortcut(
       'A',
       'Apply to job',
       () => {
@@ -6855,7 +6849,7 @@
       }
     );
 
-    toggleFollowCompany = new Shortcut(
+    toggleFollowCompany = new NH.nav.Shortcut(
       'F', 'Toggle following company', () => {
         // The anchor below is the link to the company in "About the company"
         NH.web.clickElement(document, [
@@ -6867,7 +6861,7 @@
       }
     );
 
-    toggleAlert = new Shortcut(
+    toggleAlert = new NH.nav.Shortcut(
       'L',
       'Toggle the similar job search aLert',
       () => {
@@ -6875,7 +6869,7 @@
       }
     );
 
-    toggleSaveJob = new Shortcut(
+    toggleSaveJob = new NH.nav.Shortcut(
       'S',
       'Toggle saving job',
       () => {
@@ -7077,7 +7071,7 @@
       return this.#jobsScroller;
     }
 
-    nextCollection = new Shortcut(
+    nextCollection = new NH.nav.Shortcut(
       'j',
       'Next job',
       () => {
@@ -7085,7 +7079,7 @@
       }
     );
 
-    prevCollection = new Shortcut(
+    prevCollection = new NH.nav.Shortcut(
       'k',
       'Previous job',
       () => {
@@ -7093,7 +7087,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to the first job',
       () => {
@@ -7101,7 +7095,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to the last job',
       () => {
@@ -7109,7 +7103,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -7117,7 +7111,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open closest <button>⋯</button> menu',
       () => {
@@ -7125,7 +7119,7 @@
       }
     );
 
-    openConnections = new Shortcut(
+    openConnections = new NH.nav.Shortcut(
       'c',
       'View connections (if available)',
       () => {
@@ -7135,7 +7129,7 @@
       }
     );
 
-    openNote = new Shortcut(
+    openNote = new NH.nav.Shortcut(
       'n',
       'Add/edit item note',
       () => {
@@ -7146,7 +7140,7 @@
       }
     );
 
-    clickYes = new Shortcut(
+    clickYes = new NH.nav.Shortcut(
       'Y',
       'Click <button>Yes</button> (if available)',
       () => {
@@ -7157,7 +7151,7 @@
       }
     );
 
-    clickNo = new Shortcut(
+    clickNo = new NH.nav.Shortcut(
       'N',
       'Click <button>No</button> (if available)',
       () => {
@@ -7297,7 +7291,7 @@
       return this.#messageScroller;
     }
 
-    nextConvo = new Shortcut(
+    nextConvo = new NH.nav.Shortcut(
       'j',
       'Next conversation card',
       () => {
@@ -7305,7 +7299,7 @@
       }
     );
 
-    prevConvo = new Shortcut(
+    prevConvo = new NH.nav.Shortcut(
       'k',
       'Previous conversation card',
       () => {
@@ -7313,7 +7307,7 @@
       }
     );
 
-    nextMessage = new Shortcut(
+    nextMessage = new NH.nav.Shortcut(
       'n',
       'Next message in conversation',
       () => {
@@ -7321,7 +7315,7 @@
       }
     );
 
-    prevMessage = new Shortcut(
+    prevMessage = new NH.nav.Shortcut(
       'p',
       'Previous message in conversation',
       () => {
@@ -7329,7 +7323,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'First conversation card or message',
       () => {
@@ -7337,7 +7331,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Last conversation card or message',
       () => {
@@ -7345,7 +7339,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Move browser focus to most recently selected item',
       () => {
@@ -7353,7 +7347,7 @@
       }
     );
 
-    loadMoreConversations = new Shortcut(
+    loadMoreConversations = new NH.nav.Shortcut(
       'l',
       'Load more conversations',
       () => {
@@ -7369,7 +7363,7 @@
       }
     );
 
-    messageFilters = new Shortcut(
+    messageFilters = new NH.nav.Shortcut(
       'm',
       'Go to messaging filters',
       () => {
@@ -7384,7 +7378,7 @@
       }
     );
 
-    searchMessages = new Shortcut(
+    searchMessages = new NH.nav.Shortcut(
       's',
       'Go to Search messages',
       () => {
@@ -7399,7 +7393,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open closest <button>⋯</button> menu (tricky, ' +
         'as there are many buttons to choose from)',
@@ -7444,7 +7438,7 @@
       }
     );
 
-    messageBox = new Shortcut(
+    messageBox = new NH.nav.Shortcut(
       'M',
       'Go to the <i>Write a message</i> box',
       () => {
@@ -7452,7 +7446,7 @@
       }
     );
 
-    newMessage = new Shortcut(
+    newMessage = new NH.nav.Shortcut(
       'N',
       'Compose a new message',
       () => {
@@ -7471,7 +7465,7 @@
       }
     );
 
-    toggleStar = new Shortcut(
+    toggleStar = new NH.nav.Shortcut(
       'S',
       'Toggle star on the current conversation',
       () => {
@@ -7777,7 +7771,7 @@
       return this.#notificationScroller;
     }
 
-    nextNotification = new Shortcut(
+    nextNotification = new NH.nav.Shortcut(
       'j',
       'Next item',
       () => {
@@ -7785,7 +7779,7 @@
       }
     );
 
-    prevNotification = new Shortcut(
+    prevNotification = new NH.nav.Shortcut(
       'k',
       'Previous item',
       () => {
@@ -7793,7 +7787,7 @@
       }
     );
 
-    firstNotification = new Shortcut(
+    firstNotification = new NH.nav.Shortcut(
       '<',
       'Go to first item',
       () => {
@@ -7801,7 +7795,7 @@
       }
     );
 
-    lastNotification = new Shortcut(
+    lastNotification = new NH.nav.Shortcut(
       '>',
       'Go to last item',
       () => {
@@ -7809,7 +7803,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -7817,7 +7811,7 @@
       }
     );
 
-    loadMoreNotifications = new Shortcut(
+    loadMoreNotifications = new NH.nav.Shortcut(
       'l',
       'Load more notifications',
       () => {
@@ -7859,7 +7853,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open the <button>⋯</button> menu',
       () => {
@@ -7867,7 +7861,7 @@
       }
     );
 
-    toggleItem = new Shortcut(
+    toggleItem = new NH.nav.Shortcut(
       'X',
       'Toggle current notification deletion',
       () => {
@@ -7884,7 +7878,7 @@
       }
     );
 
-    nextNotificationPlus = new Shortcut(
+    nextNotificationPlus = new NH.nav.Shortcut(
       'J',
       'Toggle current notification deletion, then next item',
       async () => {
@@ -7893,7 +7887,7 @@
       }
     );
 
-    prevNotificationPlus = new Shortcut(
+    prevNotificationPlus = new NH.nav.Shortcut(
       'K',
       'Toggle current notification deletion, then previous item',
       async () => {
@@ -8085,7 +8079,7 @@
       return this.#sectionScroller;
     }
 
-    nextSection = new Shortcut(
+    nextSection = new NH.nav.Shortcut(
       'j',
       'Next section',
       () => {
@@ -8093,7 +8087,7 @@
       }
     );
 
-    prevSection = new Shortcut(
+    prevSection = new NH.nav.Shortcut(
       'k',
       'Previous section',
       () => {
@@ -8101,7 +8095,7 @@
       }
     );
 
-    nextEntry = new Shortcut(
+    nextEntry = new NH.nav.Shortcut(
       'n',
       'Next entry in a section',
       () => {
@@ -8109,7 +8103,7 @@
       }
     );
 
-    prevEntry = new Shortcut(
+    prevEntry = new NH.nav.Shortcut(
       'p',
       'Previous entry in a section',
       () => {
@@ -8117,7 +8111,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to the first section or entry',
       () => {
@@ -8125,7 +8119,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to the last section or entry',
       () => {
@@ -8133,7 +8127,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -8141,7 +8135,7 @@
       }
     );
 
-    showMore = new Shortcut(
+    showMore = new NH.nav.Shortcut(
       'm',
       'Show more of the current item',
       () => {
@@ -8150,7 +8144,7 @@
       }
     );
 
-    editItem = new Shortcut(
+    editItem = new NH.nav.Shortcut(
       'E',
       'Edit the current item (if possible)',
       () => {
@@ -9415,7 +9409,7 @@
       return this.#primaryScroller;
     }
 
-    nextItem = new Shortcut(
+    nextItem = new NH.nav.Shortcut(
       'j',
       'Next item',
       () => {
@@ -9423,7 +9417,7 @@
       }
     );
 
-    prevItem = new Shortcut(
+    prevItem = new NH.nav.Shortcut(
       'k',
       'Previous item',
       () => {
@@ -9431,7 +9425,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first item',
       () => {
@@ -9439,7 +9433,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last item',
       () => {
@@ -9447,7 +9441,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -9507,7 +9501,7 @@
       return this.#sectionsScroller;
     }
 
-    nextSection = new Shortcut(
+    nextSection = new NH.nav.Shortcut(
       'j',
       'Next section',
       () => {
@@ -9515,7 +9509,7 @@
       }
     );
 
-    prevSection = new Shortcut(
+    prevSection = new NH.nav.Shortcut(
       'k',
       'Previous section',
       () => {
@@ -9523,7 +9517,7 @@
       }
     );
 
-    nextEntry = new Shortcut(
+    nextEntry = new NH.nav.Shortcut(
       'n',
       'Next entry',
       () => {
@@ -9531,7 +9525,7 @@
       }
     );
 
-    prevEntry = new Shortcut(
+    prevEntry = new NH.nav.Shortcut(
       'p',
       'Previous entry',
       () => {
@@ -9539,7 +9533,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to the first section or entry',
       () => {
@@ -9547,7 +9541,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to the last section or entry',
       () => {
@@ -9555,7 +9549,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -9778,7 +9772,7 @@
       return this.#sectionsScroller;
     }
 
-    nextSection = new Shortcut(
+    nextSection = new NH.nav.Shortcut(
       'j',
       'Next section',
       () => {
@@ -9786,7 +9780,7 @@
       }
     );
 
-    prevSection = new Shortcut(
+    prevSection = new NH.nav.Shortcut(
       'k',
       'Previous section',
       () => {
@@ -9794,7 +9788,7 @@
       }
     );
 
-    nextEntry = new Shortcut(
+    nextEntry = new NH.nav.Shortcut(
       'n',
       'Next entry in a section',
       () => {
@@ -9802,7 +9796,7 @@
       }
     );
 
-    prevEntry = new Shortcut(
+    prevEntry = new NH.nav.Shortcut(
       'p',
       'Previous entry in a section',
       () => {
@@ -9810,7 +9804,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first item',
       () => {
@@ -9818,7 +9812,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last item',
       () => {
@@ -9826,7 +9820,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -9834,7 +9828,7 @@
       }
     );
 
-    engageItem = new Shortcut(
+    engageItem = new NH.nav.Shortcut(
       'E',
       'Engage the item (Message, View, Search, etc)',
       () => {
@@ -10049,7 +10043,7 @@
       return this.#sectionsScroller;
     }
 
-    nextSection = new Shortcut(
+    nextSection = new NH.nav.Shortcut(
       'j',
       'Next section',
       () => {
@@ -10057,7 +10051,7 @@
       }
     );
 
-    prevSection = new Shortcut(
+    prevSection = new NH.nav.Shortcut(
       'k',
       'Previous section',
       () => {
@@ -10065,7 +10059,7 @@
       }
     );
 
-    nextEntry = new Shortcut(
+    nextEntry = new NH.nav.Shortcut(
       'n',
       'Next entry',
       () => {
@@ -10073,7 +10067,7 @@
       }
     );
 
-    prevEntry = new Shortcut(
+    prevEntry = new NH.nav.Shortcut(
       'p',
       'Previous entry',
       () => {
@@ -10081,7 +10075,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first section or entry',
       () => {
@@ -10089,7 +10083,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last section or entry',
       () => {
@@ -10097,7 +10091,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -10363,7 +10357,7 @@
       return this.#eventsScroller;
     }
 
-    nextCollection = new Shortcut(
+    nextCollection = new NH.nav.Shortcut(
       'j',
       'Next collection of entries',
       () => {
@@ -10371,7 +10365,7 @@
       }
     );
 
-    prevCollection = new Shortcut(
+    prevCollection = new NH.nav.Shortcut(
       'k',
       'Previous collection of entries',
       () => {
@@ -10379,7 +10373,7 @@
       }
     );
 
-    nextEvent = new Shortcut(
+    nextEvent = new NH.nav.Shortcut(
       'n',
       'Next entry in collection',
       () => {
@@ -10387,7 +10381,7 @@
       }
     );
 
-    prevEvent = new Shortcut(
+    prevEvent = new NH.nav.Shortcut(
       'p',
       'Previous entry in collection',
       () => {
@@ -10395,7 +10389,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first item',
       () => {
@@ -10403,7 +10397,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last item',
       () => {
@@ -10411,7 +10405,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -10419,7 +10413,7 @@
       }
     );
 
-    shareItem = new Shortcut(
+    shareItem = new NH.nav.Shortcut(
       'S',
       'Share the current item, if available',
       () => {
@@ -10638,7 +10632,7 @@
       return this.#sectionsScroller;
     }
 
-    nextSection = new Shortcut(
+    nextSection = new NH.nav.Shortcut(
       'j',
       'Next section',
       () => {
@@ -10646,7 +10640,7 @@
       }
     );
 
-    prevSection = new Shortcut(
+    prevSection = new NH.nav.Shortcut(
       'k',
       'Previous section',
       () => {
@@ -10654,7 +10648,7 @@
       }
     );
 
-    nextEntry = new Shortcut(
+    nextEntry = new NH.nav.Shortcut(
       'n',
       'Next entry in a section',
       () => {
@@ -10662,7 +10656,7 @@
       }
     );
 
-    prevEntry = new Shortcut(
+    prevEntry = new NH.nav.Shortcut(
       'p',
       'Previous entry in a section',
       () => {
@@ -10670,7 +10664,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to the first section or entry',
       () => {
@@ -10678,7 +10672,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to the last section or entry',
       () => {
@@ -10686,7 +10680,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -10694,7 +10688,7 @@
       }
     );
 
-    showComments = new Shortcut(
+    showComments = new NH.nav.Shortcut(
       'c',
       'Show more comments (pre-load them)',
       () => {
@@ -10705,7 +10699,7 @@
       }
     );
 
-    showMore = new Shortcut(
+    showMore = new NH.nav.Shortcut(
       'm',
       'Show more of current item (perhaps with toggling)',
       () => {
@@ -10716,7 +10710,7 @@
       }
     );
 
-    openMeatballMenu = new Shortcut(
+    openMeatballMenu = new NH.nav.Shortcut(
       '=',
       'Open the <button>⋯</button> menu',
       () => {
@@ -11097,7 +11091,7 @@
       return this.#resultsScroller;
     }
 
-    nextResult = new Shortcut(
+    nextResult = new NH.nav.Shortcut(
       'j',
       'Next result',
       () => {
@@ -11105,7 +11099,7 @@
       }
     );
 
-    prevResult = new Shortcut(
+    prevResult = new NH.nav.Shortcut(
       'k',
       'Previous result',
       () => {
@@ -11113,7 +11107,7 @@
       }
     );
 
-    nextResultsPage = new Shortcut(
+    nextResultsPage = new NH.nav.Shortcut(
       'N',
       'Next results page',
       () => {
@@ -11121,7 +11115,7 @@
       }
     );
 
-    prevResultsPage = new Shortcut(
+    prevResultsPage = new NH.nav.Shortcut(
       'P',
       'Previous results page',
       () => {
@@ -11129,7 +11123,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to the first item',
       () => {
@@ -11137,7 +11131,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to the last item',
       () => {
@@ -11145,7 +11139,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
@@ -11153,7 +11147,7 @@
       }
     );
 
-    engageIndividual = new Shortcut(
+    engageIndividual = new NH.nav.Shortcut(
       'E',
       'Engage with an individual in the Networking view' +
         ' (Message, Follow, Connect)',
@@ -11164,7 +11158,7 @@
       }
     );
 
-    gotoFilter = new Shortcut(
+    gotoFilter = new NH.nav.Shortcut(
       'F',
       'Move focus to the search filters',
       () => {
@@ -11370,7 +11364,7 @@
       return this.#secondaryScroller;
     }
 
-    nextItem = new Shortcut(
+    nextItem = new NH.nav.Shortcut(
       'j',
       'Next item',
       () => {
@@ -11378,7 +11372,7 @@
       }
     );
 
-    prevItem = new Shortcut(
+    prevItem = new NH.nav.Shortcut(
       'k',
       'Previous item',
       () => {
@@ -11386,7 +11380,7 @@
       }
     );
 
-    nextNestedItem = new Shortcut(
+    nextNestedItem = new NH.nav.Shortcut(
       'n',
       'Next nested item',
       () => {
@@ -11394,7 +11388,7 @@
       }
     );
 
-    prevNestedItem = new Shortcut(
+    prevNestedItem = new NH.nav.Shortcut(
       'p',
       'Previous nested item',
       () => {
@@ -11402,7 +11396,7 @@
       }
     );
 
-    firstItem = new Shortcut(
+    firstItem = new NH.nav.Shortcut(
       '<',
       'Go to first item',
       () => {
@@ -11410,7 +11404,7 @@
       }
     );
 
-    lastItem = new Shortcut(
+    lastItem = new NH.nav.Shortcut(
       '>',
       'Go to last item',
       () => {
@@ -11418,7 +11412,7 @@
       }
     );
 
-    focusBrowser = new Shortcut(
+    focusBrowser = new NH.nav.Shortcut(
       'f',
       'Change browser focus to current item',
       () => {
