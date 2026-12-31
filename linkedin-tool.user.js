@@ -5845,21 +5845,26 @@
       const me = this.#uniqueCardsIdentifier.name;
       this.logger.entered(me, element);
 
+      let mode = '';
       let content = '';
       const href = element.href;
       const h2 = LinkedIn.h2(element);
 
       if (href) {
+        mode = 'href';
         content = new URL(href).pathname;
       }
       if (h2) {
+        mode = 'h2';
         content = h2;
       }
       if (!content) {
-        content = [
-          'default',
-          scroller.defaultUid(element),
-        ].join('-');
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+
+      if (mode) {
+        content = [mode, content].join('-');
       }
 
       this.logger.leaving(me, content);
