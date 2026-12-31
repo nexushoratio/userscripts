@@ -289,7 +289,7 @@
     ),
     ish('303', 'Keys are captured while editing text', '2026-12-21'),
     ish('360', 'Support **Search Results All** page', '2026-12-03'),
-    ish('386', 'Support **Games** pages', '2026-11-29'),
+    ish('386', 'Support **Games** pages', '2026-12-29'),
     ish(
       '396',
       '**Profile**: *Suggested for You* scroller is failing',
@@ -306,15 +306,15 @@
     ish('425', 'Make more use of `LinkedIn` selectors', '2026-10-25'),
     ish('428', 'Support **Profile Viewers** page', '2026-12-25'),
     ish('436', 'Many icons have changed names', '2026-10-29'),
-    ish('437', 'Support **Recruiter Views** page', '2026-11-30'),
+    ish('437', 'Support **Recruiter Views** page', '2026-12-30'),
     ish(
       '438',
       'Support **Profile key skill suggestions** page',
-      '2026-11-29'
+      '2026-12-29'
     ),
     ish('439', 'Support **Explorer Career Insights** page', '2026-12-28'),
     ish('440', 'Support **Resumes and application data** page', '2026-12-27'),
-    ish('443', 'Support **Manage events** page', '2026-12-01'),
+    ish('443', 'Support **Manage events** page', '2027-01-01'),
     ish('446', 'Support **Creator Dashboard: Content** page', '2026-12-05'),
     ish('447', 'Support **Creator: Monetization** page', '2026-12-05'),
     ish('448', 'Support **Analytics: Audience** page', '2026-12-08'),
@@ -364,9 +364,46 @@
     ish('315', '`Shortcut`: Factor out of LIT', '2026-12-21'),
     ish('263', 'Support **Post View** Page', '2026-12-22'),
     ish('264', 'Support **Saved Posts and Articles** Page', '2026-12-26'),
+    ish('481', 'Rename related scrollers for consistency', '2026-12-30'),
+    ish(
+      '487',
+      '`Scroller`: Find better solution `watchForClicks` and' +
+        ' nested scrollers',
+      '2026-12-30'
+    ),
+    ish(
+      '485',
+      'Make badges less dependent on browser configuration',
+      '2026-12-30'
+    ),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-30',
+      issues: ['481'],
+      subject: 'Normalize descriptions for **Feed** shortcuts',
+    },
+    {
+      date: '2026-12-30',
+      issues: ['477', '487'],
+      subject: 'Disable `watchForClicks` on the primary scroller',
+    },
+    {
+      date: '2026-12-30',
+      issues: ['315'],
+      subject: 'Replace all uses of `Shortcut` with `NH.nav.Shortcut`',
+    },
+    {
+      date: '2026-12-30',
+      issues: ['485'],
+      subject: 'Ignore a couple of more properties when comparing styles',
+    },
+    {
+      date: '2026-12-30',
+      issues: ['264'],
+      subject: 'Introduce Style-1.5 selectors',
+    },
     {
       date: '2026-12-28',
       issues: ['477'],
@@ -817,31 +854,6 @@
       date: '2026-12-02',
       issues: ['449'],
       subject: 'Migrate the common menu to an `:is(...)` selector after all',
-    },
-    {
-      date: '2026-12-01',
-      issues: ['464'],
-      subject: 'Update to latest `lib/nav` to pick up a fix',
-    },
-    {
-      date: '2026-12-01',
-      issues: ['449'],
-      subject: 'Migrate all users to `floatingUiPortalSelector`',
-    },
-    {
-      date: '2026-11-29',
-      issues: ['464'],
-      subject: 'Update to latest `lib/nav`',
-    },
-    {
-      date: '2026-11-29',
-      issues: ['449'],
-      subject: 'Fix the names of some properties introduced with 3ed5ee8',
-    },
-    {
-      date: '2026-11-29',
-      issues: [''],
-      subject: 'Update stale shortcut descriptions',
     },
   ];
 
