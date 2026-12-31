@@ -149,6 +149,7 @@ ccc
 cdn
 centerOfElement
 CertificationTopLevel
+chameleonResultUrn
 checkAssertionCounts
 checkForNews
 checkingPartialOrder
@@ -436,7 +437,6 @@ failMsgs
 fakeErrorRate
 falsy
 FeedType
-FetchResult
 fff
 fieldName
 filterItem
@@ -454,7 +454,6 @@ firstChild
 firstInvite
 firstItem
 firstNotification
-floatingUiPortalSelector
 focusBrowser
 focusin
 focusOnAside
@@ -715,6 +714,7 @@ litLabel
 litOptions
 LitPageTestCase
 loadedVersion
+loadMoreButton
 loadMoreComments
 LoadMoreComments
 loadMoreConversations
@@ -1122,6 +1122,7 @@ returnToPost
 returnToPrimary
 returnToSection
 returnToSections
+reusables
 RoCallback
 rowClassesFunc
 RowClassesFunc
@@ -1179,6 +1180,7 @@ selectorIsPageReady
 selectorIsPrimaryContent
 selectorIsPrimaryNav
 selectorIsSidebar
+selectorLoadMoreButton
 selectorLoadMoreComments
 selectorMenuString
 selectorNavbarProfileItemString
@@ -1614,11 +1616,9 @@ uniqueCommentIdentifier
 uniqueConvoCardsIdentifier
 uniqueDetailsIdentifier
 uniqueEntriesIdentifier
-uniqueEntriesIdPeople
 uniqueEntriesIdPost
 uniqueEntriesIdSpeaker
 uniqueEntriesIdTopcard
-uniqueEntriesIdUrn
 uniqueEntryIdentifier
 uniqueEventsIdentifier
 uniqueIdentifier
