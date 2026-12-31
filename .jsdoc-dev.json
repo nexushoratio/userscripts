@@ -5,7 +5,7 @@
     "private": true
   },
   "source": {
-    "include": [".", "lib"]
+    "include": [".", "lib", "lit"]
   },
   "plugins": ["plugins/markdown"],
   "markdown": {
