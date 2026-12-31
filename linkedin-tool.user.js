@@ -381,9 +381,34 @@
       'Make badges less dependent on browser configuration',
       '2026-12-30'
     ),
+    ish(
+      '483',
+      'Update all `Scroller~uidCallback` to include a *mode*',
+      '2026-12-31'
+    ),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2026-12-31',
+      issues: ['483'],
+      subject: 'Migrate `ManageEvents` to include a *mode* in UIDs',
+    },
+    {
+      date: '2026-12-31',
+      issues: ['481'],
+      subject: 'Migrate names from `post` to `primary` in `Feed`',
+    },
+    {
+      date: '2026-12-31',
+      issues: ['264'],
+      subject: 'Implement primary scroller',
+    },
+    {
+      date: '2026-12-31',
+      issues: ['468'],
+      subject: 'Initial work on factoring app specific code',
+    },
     {
       date: '2026-12-30',
       issues: ['481'],
