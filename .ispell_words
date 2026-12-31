@@ -490,6 +490,9 @@ getOwnPropertyNames
 getPostFooter
 getPostHeader
 getPostStatusBar
+getPrimaryFooter
+getPrimaryHeader
+getPrimaryStatusBar
 getPropertyValue
 getPrototypeOf
 getReprFunc
@@ -843,6 +846,7 @@ nextEvent
 nextIndividual
 nextInvite
 nextItem
+nextItemPlus
 nextJob
 nextJobPlus
 nextLabel
@@ -944,6 +948,7 @@ onPaginatorActivated
 onPaginatorChanged
 onPostActivated
 onPostChanged
+onPrimaryActivated
 onPrimaryChanged
 onPrimaryOutOfRange
 onResultsChanged
@@ -1186,6 +1191,7 @@ selectorMenuString
 selectorNavbarProfileItemString
 selectorPageReadyArray
 selectorPageReadyString
+selectorPrimaryContainer
 selectorPrimaryContentArray
 selectorPrimaryContentString
 selectorPrimaryNavArray
@@ -1601,6 +1607,7 @@ uidDetailsClassRE
 UidMode
 uidModeHrefs
 uidPostRE
+uidPrimaryRE
 uids
 UIDs
 uint

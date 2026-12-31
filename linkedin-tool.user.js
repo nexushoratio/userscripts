@@ -4259,7 +4259,7 @@
 
     /** @type {NexusHoratio.nav.Scroller} */
     get comments() {
-      if (!this.#commentScroller && this.posts.item) {
+      if (!this.#commentScroller && this.primary.item) {
         this.#initCommentScroller();
       }
 
@@ -4267,23 +4267,23 @@
     }
 
     /** @type {NexusHoratio.nav.Scroller} */
-    get posts() {
-      return this.#postScroller;
+    get primary() {
+      return this.#primaryScroller;
     }
 
-    nextPost = new NH.nav.Shortcut(
+    nextItem = new NH.nav.Shortcut(
       'j',
       'Next post',
       () => {
-        this.posts.next();
+        this.primary.next();
       }
     );
 
-    prevPost = new NH.nav.Shortcut(
+    prevItem = new NH.nav.Shortcut(
       'k',
       'Previous post',
       () => {
-        this.posts.prev();
+        this.primary.prev();
       }
     );
 
@@ -4331,7 +4331,7 @@
       'c',
       'Show comments',
       () => {  // eslint-disable-line max-lines-per-function
-        let el = this.posts.item;
+        let el = this.primary.item;
         // If current post style includes comment counts, bail if 0.
         const count = el?.querySelector('svg[id^="comment"] ~ div');
         if (count && !parseInt(count.innerText, 10)) {
@@ -4404,7 +4404,7 @@
         const me = this.loadMorePosts.name;
         this.logger.entered(me);
 
-        const posts = this.posts;
+        const posts = this.primary;
         let clicked = false;
 
         /** Trigger function for {@link NexusHoratio.web.otrot2}. */
@@ -4428,7 +4428,7 @@
 
         const what = {
           name: `${this.id} ${me}`,
-          base: document.querySelector(this.#postScrollerContainerSelector),
+          base: document.querySelector(this.#selectorPrimaryContainer),
         };
         const how = {
           trigger: trigger,
@@ -4485,7 +4485,7 @@
       'R',
       'Repost current post',
       () => {
-        const el = this.#getPostFooter();
+        const el = this.#getPrimaryFooter();
         NH.web.clickElement(el, [':has(> * > svg[id^="arrows-swap"])']);
       }
     );
@@ -4494,7 +4494,7 @@
       'S',
       'Send current post privately',
       () => {
-        const el = this.#getPostFooter();
+        const el = this.#getPrimaryFooter();
         NH.web.clickElement(el, [':has(> * > svg[id^="paper-plane"])']);
       }
     );
@@ -4552,23 +4552,23 @@
       }
     );
 
-    nextPostPlus = new NH.nav.Shortcut(
+    nextItemPlus = new NH.nav.Shortcut(
       'J',
       'Toggle hiding current post, then next post',
       async () => {
-        this.#returnToPost();
+        this.#returnToPrimary();
         await this.toggleItem();
-        this.nextPost();
+        this.nextItem();
       }
     );
 
-    prevPostPlus = new NH.nav.Shortcut(
+    nextItemPlus = new NH.nav.Shortcut(
       'K',
       'Toggle hiding current post, then previous post',
       async () => {
-        this.#returnToPost();
+        this.#returnToPrimary();
         await this.toggleItem();
-        this.prevPost();
+        this.prevItem();
       }
     );
 
@@ -4576,28 +4576,28 @@
 
     #commentScroller
     #lastScroller
-    #postScroller
-    #postScrollerContainerSelector = `${LinkedIn.selectorIsPrimaryContent}` +
+    #primaryScroller
+    #selectorPrimaryContainer = `${LinkedIn.selectorIsPrimaryContent}` +
       ' [data-testid="mainFeed"]';
 
     #uidCommentRE =
     /^(?:replaceableComment_urn:li:comment:\()?(?<body>.*)\)/u;
 
     // The "expanded" bit may be outdated with #426.
-    #uidPostRE =
+    #uidPrimaryRE =
     /^(?:expanded|collapsed|update-card-focus)?(?<body>.*)FeedType/u;
 
     #initScrollers = () => {
       this.initNavbarAndFriendsStyleService();
-      this.#initPostScroller();
+      this.#initPrimaryScroller();
     }
 
-    #initPostScroller = () => {
+    #initPrimaryScroller = () => {
       const what = {
-        name: `${this.name} posts`,
+        name: `${this.name} primary`,
         containerItems: [
           {
-            container: this.#postScrollerContainerSelector,
+            container: this.#selectorPrimaryContainer,
             items: [
               // Regular items
               '[role="listitem"]',
@@ -4609,7 +4609,7 @@
       };
 
       const how = {
-        uidCallback: this.#uniquePostIdentifier,
+        uidCallback: this.#uniquePrimaryIdentifier,
         classes: [
           LinkedIn.scrollerPrimaryClassName,
           this.scrollerClassName,
@@ -4618,21 +4618,21 @@
         watchForClicks: false,
       };
 
-      this.#postScroller = new NH.nav.Scroller(what, how);
+      this.#primaryScroller = new NH.nav.Scroller(what, how);
       this.addService(NH.nav.ScrollerService)
-        .setScroller(this.#postScroller);
-      this.#postScroller.dispatcher
-        .on('activated', this.#onPostActivated)
-        .on('changed', this.#onPostChanged)
+        .setScroller(this.#primaryScroller);
+      this.#primaryScroller.dispatcher
+        .on('activated', this.#onPrimaryActivated)
+        .on('changed', this.#onPrimaryChanged)
         .on('out-of-range', this.spa.details.focusOnSidebar);
 
-      this.#lastScroller = this.#postScroller;
+      this.#lastScroller = this.#primaryScroller;
     }
 
     #initCommentScroller = () => {
       const what = {
         name: `${this.name} comments`,
-        base: this.posts.item,
+        base: this.primary.item,
         selectors: [
           [
             // Regular
@@ -4654,7 +4654,7 @@
       this.#commentScroller = new NH.nav.Scroller(what, how);
       this.#commentScroller.dispatcher
         .on('changed', this.#onCommentChanged)
-        .on('out-of-range', this.#returnToPost);
+        .on('out-of-range', this.#returnToPrimary);
     }
 
     /**
@@ -4665,13 +4665,13 @@
      * @param {external:Element} element - Element to examine.
      * @returns {string} A value unique to this element.
      */
-    #uniquePostIdentifier = (scroller, element) => {
-      const me = this.#uniquePostIdentifier.name;
+    #uniquePrimaryIdentifier = (scroller, element) => {
+      const me = this.#uniquePrimaryIdentifier.name;
       this.logger.entered(me, element);
 
       let content = '';
       const key = LinkedIn.ckeyIdentifier(element);
-      const groups = this.#uidPostRE.exec(key)?.groups;
+      const groups = this.#uidPrimaryRE.exec(key)?.groups;
 
       if (key) {
         content = key;
@@ -4719,13 +4719,13 @@
 
     /**
      * @method
-     * @returns {external:Element} Header container for current post.
+     * @returns {external:Element} Header container for current primary item.
      */
-    #getPostHeader = () => {
-      const me = this.#getPostHeader.name;
+    #getPrimaryHeader = () => {
+      const me = this.#getPrimaryHeader.name;
       this.logger.entered(me);
 
-      const el = this.posts.item?.querySelector([
+      const el = this.primary.item?.querySelector([
         // Regular
         'h2 + div',
         // Dismissed
@@ -4759,7 +4759,7 @@
       const me = this.#getItemHeader.name;
       this.logger.entered(me);
 
-      const el = this.#getCommentHeader() || this.#getPostHeader();
+      const el = this.#getCommentHeader() || this.#getPrimaryHeader();
 
       this.logger.leaving(me, el);
       return el;
@@ -4767,13 +4767,13 @@
 
     /**
      * @method
-     * @returns {external:Element} Footer container for current post.
+     * @returns {external:Element} Footer container for current primary item.
      */
-    #getPostFooter = () => {
-      const me = this.#getPostFooter.name;
+    #getPrimaryFooter = () => {
+      const me = this.#getPrimaryFooter.name;
       this.logger.entered(me);
 
-      const el = this.posts.item
+      const el = this.primary.item
         ?.querySelector('div:has(> h2) > div:last-of-type');
 
       this.logger.leaving(me, el);
@@ -4804,7 +4804,7 @@
       const me = this.#getItemFooter.name;
       this.logger.entered(me);
 
-      const el = this.#getCommentFooter() || this.#getPostFooter();
+      const el = this.#getCommentFooter() || this.#getPrimaryFooter();
 
       this.logger.leaving(me, el);
       return el;
@@ -4812,13 +4812,14 @@
 
     /**
      * @method
-     * @returns {external:Element} StatusBar container for current post.
+     * @returns {external:Element} StatusBar container for current primary
+     * item.
      */
-    #getPostStatusBar = () => {
-      const me = this.#getPostStatusBar.name;
+    #getPrimaryStatusBar = () => {
+      const me = this.#getPrimaryStatusBar.name;
       this.logger.entered(me);
 
-      const el = this.posts.item
+      const el = this.primary.item
         ?.querySelector('div:has(> a [role="presentation"])');
 
       this.logger.leaving(me, el);
@@ -4849,14 +4850,14 @@
       const me = this.#getItemStatusBar.name;
       this.logger.entered(me);
 
-      const el = this.#getCommentStatusBar() || this.#getPostStatusBar();
+      const el = this.#getCommentStatusBar() || this.#getPrimaryStatusBar();
 
       this.logger.leaving(me, el);
       return el;
     }
 
-    #onPostActivated = () => {  // eslint-disable-line max-lines-per-function
-      const me = this.#onPostActivated.name;
+    #onPrimaryActivated = () => {  // eslint-disable-line max-lines-per-function
+      const me = this.#onPrimaryActivated.name;
       this.logger.entered(me);
 
       // Defeat LinkedIn's `focusin` listener on `#root`.
@@ -4866,28 +4867,28 @@
       // happens when mouse moves in/out of the browser and when LIT itself
       // navigates around, changing focus.  This particular element seems to
       // get replaced, so no current need to remove it.
-      const el = document.querySelector(this.#postScrollerContainerSelector);
+      const el = document.querySelector(this.#selectorPrimaryContainer);
       el?.addEventListener('focusin', (evt) => {
         evt.stopPropagation();
       });
 
       /**
-       * Wait for the post to be reloaded.
+       * Wait for the item to be reloaded.
        *
        * @implements {NexusHoratio.web~Monitor}
        * @returns {NexusHoratio.web~Continuation} Indicate whether done
        * monitoring.
        */
       const monitor = () => {
-        this.logger.log('monitor item classes:', this.posts.item.classList);
+        this.logger.log('monitor item classes:', this.primary.item.classList);
         return {
-          done: !this.posts.item.classList.contains('has-occluded-height'),
+          done: !this.primary.item.classList.contains('has-occluded-height'),
         };
       };
-      if (this.posts.item) {
+      if (this.primary.item) {
         const what = {
           name: `${this.id} ${me}`,
-          base: this.posts.item,
+          base: this.primary.item,
         };
         const how = {
           observeOptions: {
@@ -4899,20 +4900,17 @@
         };
         NH.web.otmot(what, how)
           .finally(() => {
-            this.posts.shine();
-            this.posts.show();
+            this.primary.shine();
+            this.primary.show();
           });
       }
 
       this.logger.leaving(me);
     }
 
-    /**
-     * Resets the comments {@link NexusHoratio.nav.Scroller Scroller}.
-     */
-    #onPostChanged = () => {
+    #onPrimaryChanged = () => {
       this.#resetComments();
-      this.#lastScroller = this.posts;
+      this.#lastScroller = this.primary;
     }
 
     /**
@@ -4930,13 +4928,8 @@
       this.#lastScroller = this.comments;
     }
 
-    /**
-     * Reselects current post, triggering same actions as initial selection.
-     *
-     * @method
-     */
-    #returnToPost = () => {
-      this.posts.item = this.posts.item;
+    #returnToPrimary = () => {
+      this.primary.item = this.primary.item;
     }
 
   }
