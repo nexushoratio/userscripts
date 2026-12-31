@@ -227,7 +227,12 @@
 
   }
 
-  /** Encapsulate a GitHub (or similar) issue. */
+  /**
+   * Encapsulate a GitHub (or similar) issue.
+   *
+   * @todo [(#468)](https://github.com/nexushoratio/userscripts/issues/468)
+   * Migrating to `lit/base`.
+   */
   class GitHubIssue {
 
     /**
