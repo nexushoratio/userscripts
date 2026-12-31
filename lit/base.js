@@ -18,7 +18,7 @@
 window.LinkedInTool ??= {};
 
 /**
- * Blah blah blah.
+ * A base library for LIT specific code.
  *
  * Depends on:
  * - {@link NexusHoratio.base}
@@ -30,7 +30,9 @@ window.LinkedInTool.base = (function _() {
   'use strict';
 
   /**
-   * @const {number} - Bumped per release.
+   * Bumped per release.
+   *
+   * @const {number}
    * @memberof LinkedInTool.base
    * @default
    */
@@ -44,7 +46,11 @@ window.LinkedInTool.base = (function _() {
   const APP_SHORT = APP_LONG.split(' ')
     .at(NH.base.LAST_ITEM);
 
-  /** Encapsulate a GitHub (or similar) issue. */
+  /**
+   * Encapsulate a GitHub (or similar) issue.
+   *
+   * @memberof LinkedInTool.base
+   */
   class GitHubIssue {
 
     /**
