@@ -4288,7 +4288,7 @@
 
     firstItem = new NH.nav.Shortcut(
       '<',
-      'Go to first post or comment',
+      'Go to first item',
       () => {
         this.#lastScroller.first();
       }
@@ -4296,7 +4296,7 @@
 
     lastItem = new NH.nav.Shortcut(
       '>',
-      'Go to last post or comment currently loaded',
+      'Go to last item currently loaded',
       () => {
         this.#lastScroller.last();
       }
@@ -4372,7 +4372,7 @@
 
     showMore = new NH.nav.Shortcut(
       'm',
-      'Show more of current post or comment',
+      'Show more of current item',
       () => {
         const el = this.#lastScroller.item;
         NH.web.clickElement(el, ['[data-testid="expandable-text-button"]']);
@@ -4426,7 +4426,7 @@
 
     viewReactions = new NH.nav.Shortcut(
       'v r',
-      'View reactions on current post or comment',
+      'View reactions on current item',
       () => {
         const el = this.#getItemStatusBar();
         NH.web.clickElement(el, ['a:has(> div > ul)']);
@@ -4443,7 +4443,7 @@
 
     likeItem = new NH.nav.Shortcut(
       'L',
-      'Like current post or comment',
+      'Like current item',
       () => {
         const el = this.#getItemFooter();
         NH.web.clickElement(el, [':has(> * > svg[id^="chevron-up"])']);
@@ -4452,7 +4452,7 @@
 
     commentOnItem = new NH.nav.Shortcut(
       'C',
-      'Comment on current post or comment',
+      'Comment on current item',
       () => {
         const el = this.#getItemFooter();
         NH.web.clickElement(el, [
