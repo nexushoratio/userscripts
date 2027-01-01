@@ -1,6 +1,6 @@
 {
   "opts": {
-    "template": "node_modules/kung-foodoc/template",
+    // "template": "node_modules/kung-foodoc/template",
     "private": true
   },
   "source": {
