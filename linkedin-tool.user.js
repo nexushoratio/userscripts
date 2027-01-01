@@ -11661,21 +11661,26 @@
       const me = this.#uniquePrimaryIdentifier.name;
       this.logger.entered(me, element);
 
+      let mode = '';
       let content = '';
       const h1 = LinkedIn.h1(element);
       const h2 = LinkedIn.h2(element);
 
       if (h2) {
+        mode = 'h2';
         content = h2;
       }
       if (h1) {
+        mode = 'h1';
         content = h1;
       }
       if (!content) {
-        content = [
-          'default',
-          scroller.defaultUid(element),
-        ].join('-');
+        mode = 'default';
+        content = scroller.defaultUid(element);
+      }
+
+      if (mode) {
+        content = [mode, content].join('-');
       }
 
       this.logger.leaving(me, content);
