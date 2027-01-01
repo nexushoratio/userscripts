@@ -18,6 +18,15 @@
 window.LinkedInTool ??= {};
 
 /**
+ * Bumped per release.
+ *
+ * @const {number} version1
+ * @memberof LinkedInTool.base
+ * @default
+ */
+const version1 = 0;
+
+/**
  * A base library for LIT specific code.
  *
  * Depends on:
