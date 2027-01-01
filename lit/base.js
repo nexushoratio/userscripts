@@ -34,7 +34,7 @@ window.LinkedInTool.base = (function _() {
    *
    * @memberof LinkedInTool.base
    * @const {number}
-   * @default
+   * @default 0
    */
   const version = 0;
 
