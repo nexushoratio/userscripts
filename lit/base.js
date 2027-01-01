@@ -33,7 +33,7 @@ window.LinkedInTool.base = (function _() {
    * Bumped per release.
    *
    * @memberof LinkedInTool.base
-   * @const {number} version
+   * @const {number}
    * @default
    */
   const version = 0;
