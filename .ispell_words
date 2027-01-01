@@ -946,7 +946,6 @@ onPaginationActivated
 onPaginationChanged
 onPaginatorActivated
 onPaginatorChanged
-onPostActivated
 onPostChanged
 onPrimaryActivated
 onPrimaryChanged
@@ -991,6 +990,7 @@ outerHTML
 Outros
 overlayUrl
 OverrideDeets
+paddingBottom
 paddingTop
 padEnd
 padStart
@@ -1045,7 +1045,6 @@ prevNestedItem
 prevNotification
 prevNotificationPlus
 prevPost
-prevPostPlus
 prevResult
 prevResultsPage
 prevSection

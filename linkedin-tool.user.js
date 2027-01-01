@@ -3654,7 +3654,14 @@
             break;
           case 'content':
             if (value) {
-              tops.push(getComputedStyle(value).marginTop);
+              if (value.className === 'grid') {
+                // Style-1.5
+                tops.push(
+                  getComputedStyle(value.parentElement).paddingBottom
+                );
+              } else {
+                tops.push(getComputedStyle(value).marginTop);
+              }
             }
             break;
           default:
