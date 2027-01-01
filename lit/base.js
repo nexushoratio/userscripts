@@ -30,9 +30,7 @@ window.LinkedInTool.base = (function _() {
   'use strict';
 
   /**
-   * Bumped per release.
-   *
-   * @const {number} version
+   * @const {number} version - Bumped per release.
    * @default
    */
   const version = 0;
