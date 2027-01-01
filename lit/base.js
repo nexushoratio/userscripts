@@ -32,9 +32,9 @@ window.LinkedInTool.base = (function _() {
   /**
    * @const {number} - Bumped per release.
    * @memberof LinkedInTool.base
-   * @default -0.1
+   * @default
    */
-  const version = -0.1;
+  const version = 0;
 
   const NH = window.NexusHoratio.base.ensure(
     [{name: 'base', minVersion: 79}]
