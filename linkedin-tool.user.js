@@ -73,6 +73,7 @@
    * @todo [(#456)](https://github.com/nexushoratio/userscripts/issues/456)
    * Get rid of this nasty hack.
    *
+   * @memberof module:linkedin-tool~
    * @param {string} s - HTML to make trusted.
    * @returns {TrustedHTML} The passed through HTML.
    */
