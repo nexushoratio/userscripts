@@ -2,7 +2,7 @@
 // ==UserLibrary==
 // @name        LIT_base
 // @description A base library for LIT specific code.
-// @version     0
+// @version     0.1
 // @author      Mike Castle
 // @license     GPL-3.0-or-later; https://www.gnu.org/licenses/gpl-3.0-standalone.html
 // @homepageURL https://github.com/nexushoratio/userscripts
@@ -23,7 +23,7 @@ window.LinkedInTool ??= {};
  *
  * Depends on:
  * - {@link NexusHoratio.base}
- * @version 0
+ * @version 0.1
  * @license [GPL-3.0-or-later]{@link https://www.gnu.org/licenses/gpl-3.0-standalone.html}
  * @namespace LinkedInTool.base
  */
@@ -35,7 +35,7 @@ window.LinkedInTool.base = (function _() {
    * @memberof LinkedInTool.base
    * @default
    */
-  const version = 0;
+  const version = 0.1;
 
   const NH = window.NexusHoratio.base.ensure(
     [{name: 'base', minVersion: 79}]
