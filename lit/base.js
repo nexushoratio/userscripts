@@ -36,7 +36,7 @@ window.LinkedInTool.base = (function _() {
    * @const {number}
    * @default
    */
-  const version = 0;
+  const version = 0.1;
 
   const NH = window.NexusHoratio.base.ensure(
     [{name: 'base', minVersion: 79}]
