@@ -62,7 +62,7 @@
   /**
    * Save options to storage.
    *
-   * @function saveOptions
+   * @memberof module:linkedin-tool
    * @param {object} options - Options key/value pairs.
    */
   function saveOptions(options) {
