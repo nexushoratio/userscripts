@@ -33,7 +33,8 @@ window.LinkedInTool.base = (function _() {
    * Bumped per release.
    *
    * @memberof LinkedInTool.base
-   * @const {number}
+   * @const
+   * @default
    */
   const version = 0.1;
 
@@ -41,6 +42,13 @@ window.LinkedInTool.base = (function _() {
     [{name: 'base', minVersion: 79}]
   );
 
+  /**
+   * Application name.
+   *
+   * @memberof LinkedInTool.base
+   * @const {string}
+   * @default
+   */
   const APP_LONG = GM.info.script.name;
   const APP_SHORT = APP_LONG.split(' ')
     .at(NH.base.LAST_ITEM);
