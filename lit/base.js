@@ -30,26 +30,26 @@ window.LinkedInTool.base = (function _() {
   'use strict';
 
   /**
-   * Bumped per release.
-   *
+   * @const {number} - Bumped per release.
    * @memberof LinkedInTool.base
-   * @const
    * @default
    */
-  const version = 0.1;
+  const version = -0.1;
 
   const NH = window.NexusHoratio.base.ensure(
     [{name: 'base', minVersion: 79}]
   );
 
   /**
-   * Application name.
-   *
+   * @const {string} - Full application name.
    * @memberof LinkedInTool.base
-   * @const {string}
-   * @default
    */
   const APP_LONG = GM.info.script.name;
+
+  /**
+   * @memberof LinkedInTool.base
+   * @const {string} - Short application name.
+   */
   const APP_SHORT = APP_LONG.split(' ')
     .at(NH.base.LAST_ITEM);
 
