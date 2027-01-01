@@ -18,7 +18,7 @@
 window.LinkedInTool ??= {};
 
 /**
- * Blah blah blah.
+ * A base library for LIT specific code.
  *
  * Depends on:
  * - {@link NexusHoratio.base}
@@ -40,11 +40,24 @@ window.LinkedInTool.base = (function _() {
     [{name: 'base', minVersion: 79}]
   );
 
+  /**
+   * @const {string} - Full application name.
+   * @memberof LinkedInTool.base
+   */
   const APP_LONG = GM.info.script.name;
+
+  /**
+   * @memberof LinkedInTool.base
+   * @const {string} - Short application name.
+   */
   const APP_SHORT = APP_LONG.split(' ')
     .at(NH.base.LAST_ITEM);
 
-  /** Encapsulate a GitHub (or similar) issue. */
+  /**
+   * Encapsulate a GitHub (or similar) issue.
+   *
+   * @memberof LinkedInTool.base
+   */
   class GitHubIssue {
 
     /**
