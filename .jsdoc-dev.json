@@ -19,7 +19,7 @@
     "systemSummary": "A userscript library<br>(developer docs)",
     "copyright": "",
     "dateFormat": "YYYY-MM-DD HH:mm",
-    "inlineNav": true,
-    "showTableOfContents": false
+    "inlineNav": false,
+    "showTableOfContents": true
   }
 }
