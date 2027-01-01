@@ -487,7 +487,6 @@ getItems
 getItemStatusBar
 getModifierState
 getOwnPropertyNames
-getPostFooter
 getPostHeader
 getPostStatusBar
 getPrimaryFooter
@@ -498,6 +497,9 @@ getPrototypeOf
 getReprFunc
 getResourceText
 getResourceUrl
+getSecondaryFooter
+getSecondaryHeader
+getSecondaryStatusBar
 getTabControls
 getType
 getValue
@@ -616,7 +618,6 @@ initNavbarAndFriendsStyleService
 initNotificationScroller
 initPaginationScroller
 initPaginatorScroller
-initPostScroller
 initPrimaryScroller
 initResultsScroller
 initScrollers
@@ -1122,7 +1123,6 @@ resultsScrollerContainerSelector
 returnToCard
 returnToCollection
 returnToCollections
-returnToPost
 returnToPrimary
 returnToSection
 returnToSections
@@ -1609,6 +1609,7 @@ uidPostRE
 uidPrimaryRE
 uids
 UIDs
+uidSecondaryRE
 uint
 ul
 undef

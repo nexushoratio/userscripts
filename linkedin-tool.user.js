@@ -4298,17 +4298,17 @@
     }
 
     /** @type {NexusHoratio.nav.Scroller} */
-    get comments() {
-      if (!this.#commentScroller && this.primary.item) {
-        this.#initCommentScroller();
-      }
-
-      return this.#commentScroller;
+    get primary() {
+      return this.#primaryScroller;
     }
 
     /** @type {NexusHoratio.nav.Scroller} */
-    get primary() {
-      return this.#primaryScroller;
+    get secondary() {
+      if (!this.#secondaryScroller && this.primary.item) {
+        this.#initSecondaryScroller();
+      }
+
+      return this.#secondaryScroller;
     }
 
     nextItem = new NH.nav.Shortcut(
@@ -4327,19 +4327,19 @@
       }
     );
 
-    nextComment = new NH.nav.Shortcut(
+    nextNestedItem = new NH.nav.Shortcut(
       'n',
       'Next comment',
       () => {
-        this.comments?.next();
+        this.secondary?.next();
       }
     );
 
-    prevComment = new NH.nav.Shortcut(
+    prevNestedItem = new NH.nav.Shortcut(
       'p',
       'Previous comment',
       () => {
-        this.comments?.prev();
+        this.secondary?.prev();
       }
     );
 
@@ -4614,18 +4614,19 @@
 
     static #tabSnippet = VMKeyboardService.parseSeq('tab');
 
-    #commentScroller
     #lastScroller
     #primaryScroller
+    #secondaryScroller
+
     #selectorPrimaryContainer = `${LinkedIn.selectorIsPrimaryContent}` +
       ' [data-testid="mainFeed"]';
-
-    #uidCommentRE =
-    /^(?:replaceableComment_urn:li:comment:\()?(?<body>.*)\)/u;
 
     // The "expanded" bit may be outdated with #426.
     #uidPrimaryRE =
     /^(?:expanded|collapsed|update-card-focus)?(?<body>.*)FeedType/u;
+
+    #uidSecondaryRE =
+    /^(?:replaceableComment_urn:li:comment:\()?(?<body>.*)\)/u;
 
     #initScrollers = () => {
       this.initNavbarAndFriendsStyleService();
@@ -4669,9 +4670,9 @@
       this.#lastScroller = this.#primaryScroller;
     }
 
-    #initCommentScroller = () => {
+    #initSecondaryScroller = () => {
       const what = {
-        name: `${this.name} comments`,
+        name: `${this.name} secondary`,
         base: this.primary.item,
         selectors: [
           [
@@ -4682,7 +4683,7 @@
       };
 
       const how = {
-        uidCallback: this.#uniqueCommentIdentifier,
+        uidCallback: this.#uniqueSecondaryIdentifier,
         classes: [
           LinkedIn.scrollerSecondaryClassName,
           this.scrollerClassName,
@@ -4691,9 +4692,9 @@
         snapToTop: false,
       };
 
-      this.#commentScroller = new NH.nav.Scroller(what, how);
-      this.#commentScroller.dispatcher
-        .on('changed', this.#onCommentChanged)
+      this.#secondaryScroller = new NH.nav.Scroller(what, how);
+      this.#secondaryScroller.dispatcher
+        .on('changed', this.#onSecondaryChanged)
         .on('out-of-range', this.#returnToPrimary);
     }
 
@@ -4735,13 +4736,13 @@
      * @param {external:Element} element - Element to examine.
      * @returns {string} A value unique to this element.
      */
-    #uniqueCommentIdentifier = (scroller, element) => {
-      const me = this.#uniqueCommentIdentifier.name;
+    #uniqueSecondaryIdentifier = (scroller, element) => {
+      const me = this.#uniqueSecondaryIdentifier.name;
       this.logger.entered(me, element);
 
       let content = '';
       const key = LinkedIn.ckeyIdentifier(element);
-      const groups = this.#uidCommentRE.exec(key)?.groups;
+      const groups = this.#uidSecondaryRE.exec(key)?.groups;
 
       if (key) {
         content = key;
@@ -4778,13 +4779,14 @@
 
     /**
      * @method
-     * @returns {external:Element} Header container for current comment.
+     * @returns {external:Element} Header container for current secondary
+     * item.
      */
-    #getCommentHeader = () => {
-      const me = this.#getCommentHeader.name;
+    #getSecondaryHeader = () => {
+      const me = this.#getSecondaryHeader.name;
       this.logger.entered(me);
 
-      const el = this.comments?.item
+      const el = this.secondary?.item
         ?.querySelector('div:has(> div ~ button)');
 
       this.logger.leaving(me, el);
@@ -4799,7 +4801,7 @@
       const me = this.#getItemHeader.name;
       this.logger.entered(me);
 
-      const el = this.#getCommentHeader() || this.#getPrimaryHeader();
+      const el = this.#getSecondaryHeader() || this.#getPrimaryHeader();
 
       this.logger.leaving(me, el);
       return el;
@@ -4822,14 +4824,15 @@
 
     /**
      * @method
-     * @returns {external:Element} Footer container for current comment.
+     * @returns {external:Element} Footer container for current secondary
+     * item.
      */
-    #getCommentFooter = () => {
-      const me = this.#getCommentFooter.name;
+    #getSecondaryFooter = () => {
+      const me = this.#getSecondaryFooter.name;
       this.logger.entered(me);
 
-      // Comment Footer and StatusBar use the same query.
-      const el = this.comments?.item
+      // Secondary Footer and StatusBar use the same query.
+      const el = this.secondary?.item
         ?.querySelector('div:has(> hr)');
 
       this.logger.leaving(me, el);
@@ -4844,7 +4847,7 @@
       const me = this.#getItemFooter.name;
       this.logger.entered(me);
 
-      const el = this.#getCommentFooter() || this.#getPrimaryFooter();
+      const el = this.#getSecondaryFooter() || this.#getPrimaryFooter();
 
       this.logger.leaving(me, el);
       return el;
@@ -4868,14 +4871,15 @@
 
     /**
      * @method
-     * @returns {external:Element} StatusBar container for current comment.
+     * @returns {external:Element} StatusBar container for current secondary
+     * item.
      */
-    #getCommentStatusBar = () => {
-      const me = this.#getCommentStatusBar.name;
+    #getSecondaryStatusBar = () => {
+      const me = this.#getSecondaryStatusBar.name;
       this.logger.entered(me);
 
-      // Comment Footer and StatusBar use the same query.
-      const el = this.comments?.item
+      // Secondary Footer and StatusBar use the same query.
+      const el = this.secondary?.item
         ?.querySelector('div:has(> hr)');
 
       this.logger.leaving(me, el);
@@ -4890,7 +4894,7 @@
       const me = this.#getItemStatusBar.name;
       this.logger.entered(me);
 
-      const el = this.#getCommentStatusBar() || this.#getPrimaryStatusBar();
+      const el = this.#getSecondaryStatusBar() || this.#getPrimaryStatusBar();
 
       this.logger.leaving(me, el);
       return el;
@@ -4949,23 +4953,18 @@
     }
 
     #onPrimaryChanged = () => {
-      this.#resetComments();
+      this.#resetSecondary();
       this.#lastScroller = this.primary;
     }
 
-    /**
-     * Reset the comment scroller.
-     *
-     * @method
-     */
-    #resetComments = () => {
-      this.#commentScroller?.destroy();
-      this.#commentScroller = null;
-      this.comments;
+    #resetSecondary = () => {
+      this.#secondaryScroller?.destroy();
+      this.#secondaryScroller = null;
+      this.secondary;
     }
 
-    #onCommentChanged = () => {
-      this.#lastScroller = this.comments;
+    #onSecondaryChanged = () => {
+      this.#lastScroller = this.secondary;
     }
 
     #returnToPrimary = () => {
