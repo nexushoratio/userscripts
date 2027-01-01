@@ -21,7 +21,7 @@ window.LinkedInTool ??= {};
  * Bumped per release.
  *
  * @const {number} version1
- * @memberof LinkedInTool.base
+ * @memberof LinkedInTool.base~
  * @default
  */
 const version1 = 0;
@@ -42,7 +42,7 @@ window.LinkedInTool.base = (function _() {
    * Bumped per release.
    *
    * @const {number} version
-   * @memberof LinkedInTool.base
+   * @memberof LinkedInTool.base~
    * @default
    */
   const version = 0;
