@@ -18,14 +18,6 @@
 window.LinkedInTool ??= {};
 
 /**
- * Bumped per release.
- *
- * @const {number} LinkedInTool.base.version1
- * @default 0
- */
-const version1 = 0;
-
-/**
  * A base library for LIT specific code.
  *
  * Depends on:
@@ -38,10 +30,8 @@ window.LinkedInTool.base = (function _() {
   'use strict';
 
   /**
-   * Bumped per release.
-   *
-   * @const {number} LinkedInTool.base.version
-   * @default 0
+   * @const {number} - Bumped per release.
+   * @default
    */
   const version = 0;
 

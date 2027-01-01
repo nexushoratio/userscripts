@@ -62,7 +62,7 @@
   /**
    * Save options to storage.
    *
-   * @memberof module:linkedin-tool
+   * @memberof module:linkedin-tool~
    * @param {object} options - Options key/value pairs.
    */
   function saveOptions(options) {
@@ -87,10 +87,12 @@
   /**
    * Load options from storage.
    *
+   * Saved options will be augmented by any new defaults and resaved.
+   *
    * @todo Over engineer this into having a schema that could be used for
    * building an edit widget.
    *
-   * Saved options will be augmented by any new defaults and resaved.
+   * @memberof module:linkedin-tool~
    * @returns {object} Options key/value pairs.
    */
   async function loadOptions() {
@@ -138,7 +140,10 @@
 
   const issuesForLinkedIn = new NH.base.MessageQueue();
 
-  /** @param {...object} items - Posted issues. */
+  /**
+   * @memberof module:linkedin-tool~
+   * @param {...object} items - Posted issues.
+   */
   function issueListener(...issues) {
     issuesForLinkedIn.post(...issues);
   }
@@ -276,6 +281,7 @@
   }
 
   /**
+   * @memberof module:linkedin-tool~
    * @param {string} issueId - Issue identifier, usually a GitHub number.
    * @param {string} title - The GitHub issue title.
    * @param {string} date - A Date parsable string of the last time the
