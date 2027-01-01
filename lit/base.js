@@ -30,6 +30,7 @@ window.LinkedInTool.base = (function _() {
   'use strict';
 
   /**
+   * @memberof LinkedInTool.base
    * @const {number} version - Bumped per release.
    * @default
    */
