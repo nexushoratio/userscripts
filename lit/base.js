@@ -11,7 +11,8 @@
 // ==/UserScript==
 
 /**
- * The namespace contains LIT specific code from outside of the main
+ * The namespace contains code specific to the [LinkedIn
+ * Tool](https://github.com/nexushoratio/userscripts/blob/main/linkedin-tool.md)
  * userscript.
  * @namespace LinkedInTool
  */
