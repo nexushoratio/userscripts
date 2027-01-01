@@ -394,9 +394,46 @@
       'Update all `Scroller~uidCallback` to include a *mode*',
       '2026-12-31'
     ),
+    ish('488', 'Retire `badPolicy()`', '2027-01-01'),
   ];
 
   const globalNewsContent = [
+    {
+      date: '2027-01-01',
+      issues: ['456', '488'],
+      subject: 'Update `@todo`',
+    },
+    {
+      date: '2027-01-01',
+      issues: ['456'],
+      subject: 'Update `@inject-into` to use `page`',
+    },
+    {
+      date: '2027-01-01',
+      issues: ['483'],
+      subject: 'Migrate `SuggestionsForYouFollowPage` to include a *mode*' +
+        ' in UIDs',
+    },
+    {
+      date: '2027-01-01',
+      issues: ['483'],
+      subject: 'Reorder lines simply for consistency',
+    },
+    {
+      date: '2027-01-01',
+      issues: ['481'],
+      subject: 'Migrate names from `comment` to `secondary` in `Feed`',
+    },
+    {
+      date: '2027-01-01',
+      issues: ['264'],
+      subject: 'Support Style-1.5 in `navbarAndFriendsElementsProcessor()`',
+    },
+    {
+      date: '2027-01-01',
+      issues: [''],
+      subject: 'JSDoc: Add some `@memberof`s',
+    },
     {
       date: '2026-12-31',
       issues: ['483'],
@@ -887,11 +924,6 @@
       date: '2026-12-03',
       issues: ['449'],
       subject: 'Migrate `openCommonMenu()` to using `selectorIsMenu`',
-    },
-    {
-      date: '2026-12-02',
-      issues: ['449'],
-      subject: 'Migrate the common menu to an `:is(...)` selector after all',
     },
   ];
 
