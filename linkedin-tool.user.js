@@ -70,7 +70,7 @@
   }
 
   /**
-   * @todo [(#456)](https://github.com/nexushoratio/userscripts/issues/456)
+   * @todo [(#488)](https://github.com/nexushoratio/userscripts/issues/488)
    * Get rid of this nasty hack.
    *
    * @memberof module:linkedin-tool~
