@@ -11043,8 +11043,8 @@
         content = 'top-card';
       }
       if (!content) {
-        content = scroller.defaultUid(element);
         mode = 'default';
+        content = scroller.defaultUid(element);
       }
 
       if (mode) {
