@@ -20,6 +20,6 @@
     "copyright": "",
     "dateFormat": "YYYY-MM-DD HH:mm",
     "inlineNav": false,
-    "showTableOfContents": true
+    "showTableOfContents": false
   }
 }
